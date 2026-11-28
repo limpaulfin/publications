@@ -231,7 +231,10 @@
         pinDots() { return "\u25CF".repeat(this.pin.length) + "\u25CB".repeat(Math.max(0, 4 - this.pin.length)); }
       },
       methods: {
-        open(p) { this.current = p; window.scrollTo(0, 0); },
+        open(p) { this.current = p; window.scrollTo(0, 0);
+          const kind = POSTS.includes(p) ? "post" : "draft";
+          history.replaceState(null, "", "#" + kind + "=" + p.id);
+        },
         askPass() { this.pin = ""; this.pinError = false; this.showPad = true; },
         closePad() { this.showPad = false; this.pin = ""; },
         press(n) {
@@ -252,6 +255,11 @@
           else if (e.key === "Escape") { this.closePad(); }
         },
         openFromHash() {
+          const mp = location.hash.match(/#post=([a-z0-9-]+)/i);
+          if (mp) {
+            const p = POSTS.find(x => x.id === mp[1]);
+            if (p) { this.open(p); return; }
+          }
           const m = location.hash.match(/#draft=([a-z0-9-]+)/i);
           if (m && this.unlocked) {
             const d = DRAFTS.find(x => x.id === m[1]);
