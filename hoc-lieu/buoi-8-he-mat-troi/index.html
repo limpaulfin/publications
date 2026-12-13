@@ -109,7 +109,7 @@ h1,#planet-name{font-family:"Space Grotesk","Be Vietnam Pro",sans-serif}
 button{font-family:"Be Vietnam Pro",system-ui,sans-serif}
 .logo{width:44px;height:44px;vertical-align:-8px;filter:drop-shadow(0 0 10px rgba(111,183,255,.6))}
 
-/* v3.3.0 một màn hình ngang, đồ thị ưu tiên */
+/* v3.4.0 một màn hình ngang, đồ thị ưu tiên */
 .viz-row{display:grid;grid-template-columns:118px 1fr;gap:10px;align-items:center;margin:8px 0}
 #donut{width:118px;height:118px}
 .viz-bars{display:grid;gap:9px}
@@ -118,7 +118,7 @@ button{font-family:"Be Vietnam Pro",system-ui,sans-serif}
 .track{height:12px;border-radius:999px;background:rgba(255,255,255,.09);overflow:hidden}
 .track i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#37d67a,#ffd94d,#ff8a5c);transition:width .6s cubic-bezier(.2,.8,.2,1)}
 @media(min-width:900px){
- /* v3.3.0 cân bằng: ưu tiên một màn hình, thiếu chiều cao thì cuộn mượt, không khóa cứng, không overlap */
+ /* v3.4.0 cân bằng: ưu tiên một màn hình, thiếu chiều cao thì cuộn mượt, không khóa cứng, không overlap */
  html,body{height:auto;overflow-x:hidden;overflow-y:auto}
  body{display:block}
  header{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px 14px;padding:7px 14px 4px}
@@ -166,19 +166,36 @@ button{font-family:"Be Vietnam Pro",system-ui,sans-serif}
 }
 @media(max-width:899px){.viz-row{grid-template-columns:104px 1fr}#donut{width:104px;height:104px}}
 
-/* v3.3.0 nút QR rõ + overlay full màn hình */
+/* v3.4.0 nút QR rõ + overlay full màn hình */
 #btn-qr{background:linear-gradient(180deg,#ffd94d,#f59f00);color:#231600;border-color:#fff3bf;box-shadow:0 8px 28px rgba(245,159,0,.55)}
 #qr-overlay{position:fixed;inset:0;z-index:1000;background:rgba(2,6,18,.96);display:none;align-items:center;justify-content:center;flex-direction:column;gap:16px;padding:24px;text-align:center}
 #qr-overlay.open{display:flex}
 #qr-overlay img{width:min(82vmin,560px);height:auto;background:#fff;padding:18px;border-radius:24px;box-shadow:0 24px 80px rgba(0,0,0,.6)}
 #qr-overlay a{color:#fff;font-size:17px;word-break:break-all}
 #qr-close{position:absolute;top:18px;right:18px;width:52px;height:52px;border-radius:999px;font-size:26px;line-height:1;background:#e03131;border-color:#fff}
+
+/* v3.4.0 cảnh cao thêm, điều khiển một hàng, bỏ hàng tốc độ */
+.toolbar{display:flex;flex-wrap:nowrap;gap:5px;align-items:center;margin-top:7px;overflow-x:auto;overflow-y:hidden;padding-bottom:3px;scrollbar-width:thin}
+.toolbar button{flex:0 0 auto;min-height:36px;padding:4px 9px;font-size:12.5px;border-radius:999px;white-space:nowrap}
+.toolbar .chips{display:contents}
+.toolbar #clock{flex:0 0 auto;font-size:11.5px;white-space:nowrap}
+.slider-row{margin-top:0;gap:6px}
+.slider-row input[type=range]{min-height:22px;height:22px}
+@media(min-width:900px){
+ #scene-wrap{height:clamp(390px,63dvh,660px);min-height:390px}
+ main{padding-bottom:4px}
+ footer{padding:2px 10px 6px}
+}
+@media(min-width:900px) and (max-height:820px){
+ #scene-wrap{height:clamp(350px,60dvh,520px);min-height:350px}
+}
+@media(max-width:899px){#scene-wrap{height:min(60dvh,560px);min-height:340px}}
 </style>
 </head>
 <body>
 <header>
 <h1><svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="10" fill="#ffd94d"/><ellipse cx="32" cy="32" rx="26" ry="11" fill="none" stroke="#6fb7ff" stroke-width="3" transform="rotate(-18 32 32)"/><circle cx="52" cy="22" r="6" fill="#3a7bd5" stroke="#fff" stroke-width="2"/></svg> Hệ Mặt Trời tương tác</h1>
-<p class="sub">Buổi 8 · Vibe Coding · v3.3.0</p>
+<p class="sub">Buổi 8 · Vibe Coding · v3.4.0</p>
 <span class="badge">Dữ liệu minh họa</span>
 </header>
 <main>
@@ -189,21 +206,16 @@ button{font-family:"Be Vietnam Pro",system-ui,sans-serif}
 <button id="btn-exit-full" type="button">✕ Thoát toàn màn hình (Esc)</button>
 <div id="nogl">Trình duyệt hoặc thiết bị chưa hỗ trợ WebGL nên cảnh 3D chưa hiển thị được. Hãy thử mở bằng Safari hoặc Chrome phiên bản mới. Thẻ thông tin và đồ thị bên cạnh vẫn dùng được.</div>
 </div>
-<div class="controls">
+<div class="toolbar" aria-label="Điều khiển demo">
 <button id="btn-earth" class="warn">🌍 Trái Đất</button>
 <button id="btn-overview" class="ghost">⟲ Toàn cảnh</button>
 <button id="btn-full" aria-label="Toàn màn hình">⛶ Full</button>
 <button id="btn-qr" type="button" aria-label="Hiện mã QR toàn màn hình">▦ QR</button>
 <button id="btn-play" class="ghost" aria-label="Phát hoặc tạm dừng">⏸</button>
-</div>
-<div class="chips" id="planet-chips" aria-label="Chọn nhanh hành tinh"></div>
-<div class="controls" id="speeds" aria-label="Tốc độ thời gian">
-<button data-speed="1" class="ghost">1x</button>
-<button data-speed="10" class="on">10x</button>
-<button data-speed="100" class="ghost">100x</button>
-<button data-speed="1000" class="ghost">1000x</button>
-<button id="btn-now" class="ghost">⌂ Hôm nay</button>
+<button id="btn-speed" class="ghost" aria-label="Đổi tốc độ thời gian">⚡10x</button>
+<button id="btn-now" class="ghost" aria-label="Về hôm nay">⌂</button>
 <span id="clock"></span>
+<div class="chips" id="planet-chips" aria-label="Chọn nhanh hành tinh"></div>
 </div>
 <div class="slider-row">
 <label for="time-slider">⏱</label>
@@ -357,14 +369,12 @@ $("btn-play").onclick=()=>{
   playing=!playing;
   $("btn-play").textContent=playing?"⏸":"▶";
 };
-document.querySelectorAll("#speeds button[data-speed]").forEach(b=>{
-  b.onclick=()=>{
-    speedMult=+b.dataset.speed;playing=true;$("btn-play").textContent="⏸";
-    document.querySelectorAll("#speeds button[data-speed]").forEach(x=>{
-      x.className=x===b?"on":"ghost";
-    });
-  };
-});
+$("btn-speed").onclick=()=>{
+  const steps=[1,10,100,1000];
+  speedMult=steps[(steps.indexOf(speedMult)+1)%steps.length];
+  playing=true;$("btn-play").textContent="⏸";
+  $("btn-speed").textContent="⚡"+speedMult+"x";
+};
 $("btn-now").onclick=()=>{simDays=0;$("time-slider").value=0;};
 $("time-slider").addEventListener("input",e=>{simDays=+e.target.value;});
 document.querySelectorAll("#metric-tabs button").forEach(b=>{
