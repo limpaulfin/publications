@@ -4,19 +4,22 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Hệ Mặt Trời tương tác - Demo Buổi 8 Vibe Coding</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&family=Space+Grotesk:wght@500;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:"Segoe UI",system-ui,-apple-system,sans-serif;background:#f4f7fb;color:#16233a;line-height:1.5}
+body{font-family:"Be Vietnam Pro","Segoe UI",system-ui,-apple-system,sans-serif;background:radial-gradient(1200px 700px at 50% -10%,#16295e 0%,#050914 55%,#02040a 100%);color:#e8eefc;min-height:100vh;line-height:1.5}
 header{padding:16px 16px 6px;text-align:center}
-h1{font-size:clamp(22px,4.5vw,34px);color:#0b3d91}
-.sub{color:#4a5a75;font-size:15px;margin-top:4px}
-.badge{display:inline-block;background:#fff3cd;border:1px solid #e6c34a;color:#7a5b00;border-radius:999px;padding:2px 12px;font-size:13px;margin:8px 4px 0}
-.badge.blue{background:#e3edfd;border-color:#9db9dd;color:#0b3d91}
+h1{font-size:clamp(26px,5vw,40px);background:linear-gradient(92deg,#ffd94d,#ff8a5c 38%,#6fb7ff 72%,#b18cff);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:.2px;text-shadow:none;filter:drop-shadow(0 0 18px rgba(111,183,255,.25))}
+.sub{color:#a9b8d8;font-size:15px;margin-top:4px}
+.badge{display:inline-block;background:rgba(255,217,77,.12);border:1px solid rgba(255,217,77,.55);color:#ffe9a8;backdrop-filter:blur(8px);border-radius:999px;padding:2px 12px;font-size:13px;margin:8px 4px 0}
+.badge.blue{background:rgba(111,183,255,.12);border-color:rgba(111,183,255,.5);color:#bcd9ff}
 main{max-width:1220px;margin:0 auto;padding:10px 14px 24px;display:grid;grid-template-columns:1fr;gap:14px}
 @media(min-width:960px){main{grid-template-columns:1.6fr 1fr}}
-.card{background:#fff;border:1px solid #dbe4f0;border-radius:16px;box-shadow:0 4px 18px rgba(11,61,145,.08);padding:14px}
+.card{background:linear-gradient(160deg,rgba(22,36,74,.82),rgba(8,14,34,.88));border:1px solid rgba(140,175,255,.28);border-radius:18px;box-shadow:0 18px 50px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.08),0 0 0 1px rgba(0,0,0,.2);backdrop-filter:blur(14px);padding:14px}
 #scene-wrap{position:relative;height:min(64vh,580px);min-height:360px;border-radius:12px;overflow:hidden;background:radial-gradient(circle at 50% 45%,#122a57 0%,#050f26 72%)}
 #scene-wrap:fullscreen{height:100%;border-radius:0}
 #scene{position:absolute;inset:0;touch-action:none;cursor:grab;outline:none}
@@ -30,74 +33,113 @@ main{max-width:1220px;margin:0 auto;padding:10px 14px 24px;display:grid;grid-tem
 #scene-wrap:fullscreen #btn-exit-full{display:block}
 #scene-wrap:fullscreen #guide{right:190px}
 .controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
-button{min-height:44px;padding:8px 14px;border:1px solid #0b3d91;background:#0b3d91;color:#fff;border-radius:10px;font-size:14.5px;cursor:pointer;font-weight:600}
-button.ghost{background:#fff;color:#0b3d91}
-button.warn{background:#e03131;border-color:#e03131}
+button{min-height:44px;padding:8px 14px;border:1px solid rgba(111,183,255,.55);background:linear-gradient(180deg,#1d5fd1,#0b3d91);color:#fff;border-radius:12px;font-size:14.5px;cursor:pointer;font-weight:700;box-shadow:0 6px 18px rgba(11,61,145,.45),inset 0 1px 0 rgba(255,255,255,.25);transition:transform .15s,box-shadow .15s,filter .15s}button:hover{filter:brightness(1.18);box-shadow:0 8px 24px rgba(80,150,255,.55)}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #ffd94d;outline-offset:2px}
+button.ghost{background:rgba(255,255,255,.06);color:#cfe2ff;border-color:rgba(160,190,255,.4);box-shadow:none}
+button.warn{background:linear-gradient(180deg,#ff5c5c,#c81e1e);border-color:#ffb3b3;box-shadow:0 8px 26px rgba(224,49,49,.5)}
 button.on{background:#f59f00;border-color:#f59f00;color:#231600}
 button:active{transform:scale(.97)}
-#clock{font-weight:800;color:#0b3d91;font-size:16px}
-.hint{color:#4a5a75;font-size:13px;margin-top:8px}
+#clock{font-weight:800;color:#ffd94d;text-shadow:0 0 12px rgba(255,217,77,.45);font-size:16px}
+.hint{color:#93a5c9;font-size:13px;margin-top:8px}
 .slider-row{display:flex;gap:10px;align-items:center;margin-top:10px}
-.slider-row label{font-size:13px;font-weight:700;color:#0b3d91;white-space:nowrap}
-input[type=range]{flex:1;min-height:44px;accent-color:#0b3d91}
-#planet-name{font-size:26px;color:#0b3d91}
-#planet-dot{display:inline-block;width:18px;height:18px;border-radius:50%;margin-right:8px;vertical-align:-2px;border:2px solid #dbe4f0}
+.slider-row label{font-size:13px;font-weight:700;color:#bcd9ff;white-space:nowrap}
+input[type=range]{flex:1;min-height:44px;accent-color:#ffd94d}
+#planet-name{font-size:28px;background:linear-gradient(92deg,#fff,#bcd9ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+#planet-dot{display:inline-block;width:18px;height:18px;border-radius:50%;margin-right:8px;vertical-align:-2px;border:2px solid rgba(255,255,255,.65);box-shadow:0 0 14px rgba(255,255,255,.35)}
 .facts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
-.fact{background:#eef3fb;border-radius:10px;padding:8px 10px}
-.fact b{display:block;font-size:16.5px;color:#0b3d91}
-.fact span{font-size:12.5px;color:#4a5a75}
-.fact.live{background:#fff7db;border:1px solid #f0d98c}
-#funfact{background:#eaf7ee;border-left:5px solid #2b9a4b;border-radius:10px;padding:10px 12px;font-size:14.5px;margin:10px 0}
+.fact{background:rgba(255,255,255,.055);border:1px solid rgba(150,180,255,.18);border-radius:12px;padding:8px 10px}
+.fact b{display:block;font-size:16.5px;color:#fff}
+.fact span{font-size:12.5px;color:#9db1d6}
+.fact.live{background:rgba(255,217,77,.10);border:1px solid rgba(255,217,77,.45);box-shadow:inset 0 0 18px rgba(255,217,77,.06)}
+#funfact{background:rgba(43,154,75,.14);border:1px solid rgba(80,220,140,.25);border-left:5px solid #37d67a;color:#dff7e8;border-radius:10px;padding:10px 12px;font-size:14.5px;margin:10px 0}
 .tabs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
 .tabs button{min-height:40px;padding:6px 11px;font-size:13.5px}
-select{min-height:44px;border:1px solid #9db9dd;border-radius:10px;padding:6px 10px;font-size:14.5px;background:#fff;color:#16233a}
+select{min-height:44px;border:1px solid rgba(160,190,255,.45);border-radius:12px;padding:6px 10px;font-size:14.5px;background:#0b1736;color:#e8eefc}
 #chart,#livechart{width:100%;height:auto}
-.bar{fill:#9db9dd;cursor:pointer}
+.bar{fill:#4f7fc9;cursor:pointer}
 .bar.sel{fill:#e03131;stroke:#7a0d0d;stroke-width:2.5}
 .bar.cmp{fill:#f59f00;stroke:#8a5a00;stroke-width:2.5}
-.bar:hover{fill:#5b8fd6}
-.axis text{font-size:11px;fill:#33415c}
-.axis path,.axis line{stroke:#b9c6da}
-#tooltip{position:fixed;pointer-events:none;background:#16233a;color:#fff;border-radius:8px;padding:6px 10px;font-size:13px;opacity:0;transition:opacity .15s;z-index:99}
-footer{text-align:center;color:#4a5a75;font-size:13px;padding:14px 16px 30px;max-width:920px;margin:0 auto}
+.bar:hover{fill:#7fb2ff}
+.axis text{font-size:11px;fill:#b9c9e8}
+.axis path,.axis line{stroke:rgba(160,190,255,.35)}
+#tooltip{position:fixed;pointer-events:none;background:rgba(10,20,48,.95);border:1px solid rgba(140,175,255,.5);color:#fff;border-radius:8px;padding:6px 10px;font-size:13px;opacity:0;transition:opacity .15s;z-index:99}
+footer{text-align:center;color:#8fa3c9;font-size:13px;padding:14px 16px 30px;max-width:920px;margin:0 auto}
 #nogl{display:none;padding:40px 20px;text-align:center;color:#ffd9d9;font-size:16px}
-h3.sec{color:#0b3d91;font-size:16px;margin-top:14px}
+h3.sec{color:#bcd9ff;font-size:16px;margin-top:14px}
+
+#scene-wrap{border:1px solid rgba(140,175,255,.35);box-shadow:0 0 0 1px rgba(0,0,0,.4),0 0 42px rgba(60,120,255,.22),inset 0 0 80px rgba(0,0,0,.35)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chips button{min-height:40px;padding:6px 11px;font-size:13px;border-radius:999px}
+@media(max-width:560px){main{padding:8px 8px 18px}.card{padding:10px}#scene-wrap{height:min(58vh,520px)}button{font-size:14px;padding:8px 11px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(600px 300px at 15% 0%,rgba(255,138,92,.16),transparent 60%),radial-gradient(700px 380px at 90% 10%,rgba(111,183,255,.18),transparent 60%),radial-gradient(500px 300px at 50% 110%,rgba(177,140,255,.14),transparent 60%);z-index:-1}
+.fact b{font-size:20px;letter-spacing:.2px}
+.fact.live b{color:#ffd94d}
+#planet-name{font-size:34px}
+.card{border-color:rgba(140,200,255,.45)}
+button.warn{animation:pulseGlow 2.4s ease-in-out infinite}
+@keyframes pulseGlow{0%,100%{box-shadow:0 8px 26px rgba(224,49,49,.45)}50%{box-shadow:0 8px 38px rgba(255,92,92,.85)}}
+@media(prefers-reduced-motion:reduce){button.warn{animation:none}}
+
+@media(min-width:960px){
+ header{padding:8px 16px 2px}h1{font-size:30px}.sub{font-size:13.5px}.badge{font-size:12px;padding:1px 10px;margin-top:5px}
+ main{padding:6px 12px 10px;gap:10px}
+ #scene-wrap{height:min(56vh,500px);min-height:320px}
+ .facts{gap:6px;margin:8px 0}.fact{padding:6px 8px}.fact b{font-size:17px}
+ #funfact{font-size:13.5px;padding:8px 10px;margin:6px 0}
+ h3.sec{margin-top:8px;font-size:14.5px}
+ #livechart{max-height:110px}#chart{max-height:170px}
+ .controls{margin-top:8px;gap:6px}button{min-height:40px}
+ footer{padding:6px 16px 14px}
+}
+@media(max-width:959px){#scene-wrap{height:min(52vh,460px);min-height:300px}#livechart{max-height:120px}#chart{max-height:190px}}
+
+@media(min-width:960px){
+ #info{max-height:calc(100vh - 118px);overflow-y:auto;scrollbar-width:thin;scrollbar-color:#3a5a9a transparent}
+ #scene-wrap{height:min(50vh,460px)}
+ .facts{grid-template-columns:1fr 1fr}
+ #funfact{font-size:13px}
+}
+.bar{transition:fill .25s}
+h1,#planet-name{font-family:"Space Grotesk","Be Vietnam Pro",sans-serif}
+.fact b,#clock{font-family:"IBM Plex Mono","Space Grotesk",monospace;font-variant-numeric:tabular-nums}
+button{font-family:"Be Vietnam Pro",system-ui,sans-serif}
 </style>
 </head>
 <body>
 <header>
 <h1>Hệ Mặt Trời tương tác</h1>
-<p class="sub">Demo Buổi 8 Vibe Coding v2.1.0: Three.js dựng cảnh 3D, D3.js vẽ đồ thị thời gian thực, một file index.html duy nhất.</p>
-<span class="badge">Dữ liệu minh họa cho mục đích học tập</span>
-<span class="badge blue">Vị trí hành tinh gần đúng theo chu kỳ quỹ đạo, không phải tọa độ thiên văn chính xác</span>
+<p class="sub">Buổi 8 · Vibe Coding · v3.0.0</p>
+<span class="badge">Dữ liệu minh họa</span>
 </header>
 <main>
 <section class="card">
 <div id="scene-wrap">
 <div id="scene" tabindex="0" aria-label="Cảnh 3D hệ Mặt Trời. Phím 1 tới 8 chọn hành tinh, phím mũi tên xoay cảnh, dấu cộng trừ phóng to thu nhỏ."></div>
-<div id="guide">👆 <b>Chạm hành tinh</b> để bay tới. Kéo xoay, chụm hoặc lăn chuột zoom.</div>
+<div id="guide">👆 Chạm hành tinh · Kéo xoay · Chụm zoom</div>
 <button id="btn-exit-full" type="button">✕ Thoát toàn màn hình (Esc)</button>
 <div id="nogl">Trình duyệt hoặc thiết bị chưa hỗ trợ WebGL nên cảnh 3D chưa hiển thị được. Hãy thử mở bằng Safari hoặc Chrome phiên bản mới. Thẻ thông tin và đồ thị bên cạnh vẫn dùng được.</div>
 </div>
 <div class="controls">
-<button id="btn-earth" class="warn">🌍 Tập trung Trái Đất</button>
-<button id="btn-overview" class="ghost">⟲ Đặt lại zoom · Toàn cảnh</button>
-<button id="btn-full">⛶ Toàn màn hình</button>
-<button id="btn-play" class="ghost">⏸ Tạm dừng</button>
+<button id="btn-earth" class="warn">🌍 Trái Đất</button>
+<button id="btn-overview" class="ghost">⟲ Toàn cảnh</button>
+<button id="btn-full" aria-label="Toàn màn hình">⛶ Full</button>
+<button id="btn-play" class="ghost" aria-label="Phát hoặc tạm dừng">⏸</button>
 </div>
+<div class="chips" id="planet-chips" aria-label="Chọn nhanh hành tinh"></div>
 <div class="controls" id="speeds" aria-label="Tốc độ thời gian">
 <button data-speed="1" class="ghost">1x</button>
 <button data-speed="10" class="on">10x</button>
 <button data-speed="100" class="ghost">100x</button>
 <button data-speed="1000" class="ghost">1000x</button>
-<button id="btn-now" class="ghost">Về hôm nay</button>
+<button id="btn-now" class="ghost">⌂ Hôm nay</button>
 <span id="clock"></span>
 </div>
 <div class="slider-row">
-<label for="time-slider">Kéo thời gian</label>
+<label for="time-slider">⏱</label>
 <input type="range" id="time-slider" min="-1826" max="1826" step="1" value="0" aria-label="Kéo để tua thời gian mô phỏng, đơn vị ngày">
 </div>
-<p class="hint">Thanh trượt tua tới lui 5 năm. Tốc độ 1x là 1 ngày mô phỏng mỗi giây thật. Phím tắt: 1 tới 8 chọn hành tinh, mũi tên xoay, + và - zoom, F toàn màn hình, Space phát hoặc tạm dừng.</p>
+
 </section>
 <section class="card" id="info">
 <h2><span id="planet-dot"></span><span id="planet-name">Trái Đất</span></h2>
@@ -113,13 +155,13 @@ h3.sec{color:#0b3d91;font-size:16px;margin-top:14px}
 </div>
 <div id="funfact"></div>
 <div class="controls">
-<button id="btn-prev" class="ghost">← Hành tinh trước</button>
-<button id="btn-next">Khám phá tiếp →</button>
-<button id="btn-sound" class="ghost">🔇 Âm thanh: tắt</button>
+<button id="btn-prev" class="ghost">← Trước</button>
+<button id="btn-next">Tiếp →</button>
+<button id="btn-sound" class="ghost" aria-label="Âm thanh bật tắt">🔇</button>
 </div>
-<h3 class="sec">Đồ thị thời gian thực: góc vị trí theo ngày mô phỏng</h3>
+<h3 class="sec">📈 Góc vị trí · realtime</h3>
 <svg id="livechart" role="img" aria-label="Đồ thị chạy thời gian thực góc vị trí hành tinh đang chọn"></svg>
-<h3 class="sec" id="chart-title">So sánh các hành tinh</h3>
+<h3 class="sec" id="chart-title">📊 So sánh</h3>
 <div class="tabs" id="metric-tabs">
 <button data-metric="dia" class="on">Đường kính</button>
 <button data-metric="dist" class="ghost">Khoảng cách</button>
@@ -128,17 +170,16 @@ h3.sec{color:#0b3d91;font-size:16px;margin-top:14px}
 <button data-metric="moons" class="ghost">Vệ tinh</button>
 </div>
 <div class="controls">
-<label for="compare" style="font-weight:700;color:#0b3d91">So sánh với</label>
+<label for="compare" style="font-weight:700;color:#bcd9ff">⚖</label>
 <select id="compare" aria-label="Chọn hành tinh thứ hai để so sánh"></select>
 </div>
 <svg id="chart" role="img" aria-label="Đồ thị cột so sánh các hành tinh"></svg>
-<p class="hint">Chạm cột để bay tới hành tinh đó. Cột đỏ viền đậm là hành tinh đang chọn, cột vàng là hành tinh so sánh. Chỉ số chênh lệch lớn dùng thang logarit để cột nhỏ vẫn nhìn thấy.</p>
+
 </section>
 </main>
 <div id="tooltip"></div>
 <footer>
-<p>© 2026 Tiến sĩ Trần Việt Tâm. Học liệu Buổi 8, Kỹ năng ứng dụng AI trong học tập và nghiên cứu. Demo v2.1.0, cập nhật 13/12/2026.</p>
-<p>Khai báo AI: trang demo được sản xuất với hỗ trợ của AI trong soạn mã nguồn và nội dung. Nội dung đã được giảng viên kiểm duyệt. Số liệu hành tinh là dữ liệu minh họa rút gọn từ kiến thức phổ thông kiểu NASA Solar System Exploration, số vệ tinh theo công bố đã biết tại thời điểm soạn và có thể thay đổi khi phát hiện thêm. Vị trí và pha ban đầu là gần đúng minh họa theo chu kỳ quỹ đạo, kích thước và khoảng cách đã nén để vừa khung hình.</p>
+<p>© 2026 Lâm Thanh Phong · Tiến sĩ Trần Việt Tâm · Hỗ trợ AI, giảng viên kiểm duyệt · Dữ liệu minh họa</p>
 </footer>
 <script>
 "use strict";
@@ -166,24 +207,29 @@ const fmt=n=>Number(n).toLocaleString("vi-VN",{maximumFractionDigits:1});
 const $=id=>document.getElementById(id);
 const tooltip=$("tooltip");
 const reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-if(reduced){playing=false;$("btn-play").textContent="▶ Phát";}
+if(reduced){playing=false;$("btn-play").textContent="▶";}
 
 // Âm thanh tùy chọn, tắt mặc định
 let audioCtx=null;
-function beep(freq){
+function tone(f0,f1,dur,type,vol){
   if(!soundOn)return;
   try{
     audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
-    const o=audioCtx.createOscillator(),g=audioCtx.createGain();
-    o.type="sine";o.frequency.value=freq||660;
-    g.gain.setValueAtTime(.12,audioCtx.currentTime);
-    g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+.35);
-    o.connect(g).connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+.36);
+    if(audioCtx.state==="suspended")audioCtx.resume();
+    const t=audioCtx.currentTime,o=audioCtx.createOscillator(),g=audioCtx.createGain();
+    o.type=type||"sine";o.frequency.setValueAtTime(f0,t);
+    o.frequency.exponentialRampToValueAtTime(Math.max(40,f1),t+dur);
+    g.gain.setValueAtTime(vol||.10,t);
+    g.gain.exponentialRampToValueAtTime(.001,t+dur);
+    o.connect(g).connect(audioCtx.destination);o.start(t);o.stop(t+dur+.02);
   }catch(e){}
 }
+function beep(freq){tone(freq||660,(freq||660)*1.5,.32,"sine",.10);tone((freq||660)*2,(freq||660)*2.4,.18,"triangle",.04);}
+function whoosh(){tone(220,980,.45,"sawtooth",.035);tone(440,1560,.4,"sine",.05);}
+function zoomSfx(up){tone(up?520:880,up?1040:440,.22,"triangle",.06);}
 $("btn-sound").onclick=()=>{
   soundOn=!soundOn;
-  $("btn-sound").textContent=soundOn?"🔊 Âm thanh: bật":"🔇 Âm thanh: tắt";
+  $("btn-sound").textContent=soundOn?"🔊":"🔇";
   if(soundOn)beep(880);
 };
 
@@ -211,28 +257,28 @@ function selectPlanet(i,fly){
   if(window.__focusPlanet&&fly!==false)window.__focusPlanet(i);
   else if(window.__highlight)window.__highlight(i);
   if(navigator.vibrate)navigator.vibrate(18);
-  beep(520+i*60);
+  beep(520+i*60);whoosh();
 }
 $("btn-next").onclick=()=>selectPlanet((selected+1)%PLANETS.length);
 $("btn-prev").onclick=()=>selectPlanet((selected+PLANETS.length-1)%PLANETS.length);
 $("btn-earth").onclick=()=>selectPlanet(2);
-$("btn-overview").onclick=()=>{if(window.__overview)window.__overview();beep(440);};
+$("btn-overview").onclick=()=>{if(window.__overview)window.__overview();zoomSfx(false);};
 $("btn-full").onclick=()=>{
   const w=$("scene-wrap");
   if(document.fullscreenElement)document.exitFullscreen();
-  else if(w.requestFullscreen)w.requestFullscreen();
+  else if(w.requestFullscreen){w.requestFullscreen();tone(660,1320,.35,"triangle",.08);}
 };
 $("btn-exit-full").onclick=()=>{if(document.fullscreenElement)document.exitFullscreen();};
 document.addEventListener("fullscreenchange",()=>{
-  $("btn-full").textContent=document.fullscreenElement?"⛶ Thoát toàn màn hình (Esc)":"⛶ Toàn màn hình";
+  $("btn-full").textContent=document.fullscreenElement?"⛶ Thoát toàn màn hình (Esc)":"⛶ Full";
 });
 $("btn-play").onclick=()=>{
   playing=!playing;
-  $("btn-play").textContent=playing?"⏸ Tạm dừng":"▶ Phát";
+  $("btn-play").textContent=playing?"⏸":"▶";
 };
 document.querySelectorAll("#speeds button[data-speed]").forEach(b=>{
   b.onclick=()=>{
-    speedMult=+b.dataset.speed;playing=true;$("btn-play").textContent="⏸ Tạm dừng";
+    speedMult=+b.dataset.speed;playing=true;$("btn-play").textContent="⏸";
     document.querySelectorAll("#speeds button[data-speed]").forEach(x=>{
       x.className=x===b?"on":"ghost";
     });
@@ -301,7 +347,7 @@ function drawChart(animate){
   const labels=svg.selectAll("text.val").data(PLANETS,d=>d.name);
   labels.join("text").attr("class","val")
     .attr("x",d=>x(d.name)+x.bandwidth()/2).attr("text-anchor","middle")
-    .style("font-size","10px").style("fill","#33415c").style("font-weight","700")
+    .style("font-size","10px").style("fill","#cfe2ff").style("font-weight","700")
     .text(d=>M.get(d)>=10000?Math.round(M.get(d)/1000)+"k":fmt(M.get(d)))
     .transition().duration(animate&&!reduced?600:0)
     .attr("y",d=>Math.min(y(M.get(d)),zeroY)-5);
@@ -329,7 +375,7 @@ function drawLive(angleDeg){
       .attr("fill","#e03131").attr("stroke","#fff").attr("stroke-width",2);
     svg.append("text")
       .attr("x",Math.min(W-70,x(liveHistory.length-1)+8)).attr("y",Math.max(16,y(angleDeg)-8))
-      .style("font-size","12px").style("font-weight","800").style("fill","#b01e1e")
+      .style("font-size","12px").style("font-weight","800").style("fill","#ff8a8a")
       .text(PLANETS[selected].name+" "+Math.round(angleDeg)+"°");
   }
 }
@@ -682,6 +728,8 @@ const TEXTURES=[
   requestAnimationFrame(animate);
 })();
 
+
+PLANETS.forEach((pl,i)=>{const b=document.createElement("button");b.className="ghost";b.textContent=pl.name;b.onclick=()=>selectPlanet(i);document.getElementById("planet-chips").appendChild(b);});
 selectPlanet(2,false);
 window.__highlight&&window.__highlight(2);
 </script>
