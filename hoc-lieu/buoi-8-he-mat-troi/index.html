@@ -64,7 +64,7 @@ h3.sec{color:#0b3d91;font-size:16px;margin-top:14px}
 <body>
 <header>
 <h1>Hệ Mặt Trời tương tác</h1>
-<p class="sub">Demo Buổi 8 Vibe Coding v2.0.0: Three.js dựng cảnh 3D, D3.js vẽ đồ thị thời gian thực, một file index.html duy nhất.</p>
+<p class="sub">Demo Buổi 8 Vibe Coding v2.1.0: Three.js dựng cảnh 3D, D3.js vẽ đồ thị thời gian thực, một file index.html duy nhất.</p>
 <span class="badge">Dữ liệu minh họa cho mục đích học tập</span>
 <span class="badge blue">Vị trí hành tinh gần đúng theo chu kỳ quỹ đạo, không phải tọa độ thiên văn chính xác</span>
 </header>
@@ -72,12 +72,12 @@ h3.sec{color:#0b3d91;font-size:16px;margin-top:14px}
 <section class="card">
 <div id="scene-wrap">
 <div id="scene" tabindex="0" aria-label="Cảnh 3D hệ Mặt Trời. Phím 1 tới 8 chọn hành tinh, phím mũi tên xoay cảnh, dấu cộng trừ phóng to thu nhỏ."></div>
-<div id="guide">👆 <b>Chạm vào một hành tinh</b> để camera bay sát tới nơi. Kéo để xoay, chụm hai ngón để zoom. Bấm <b>Tập trung Trái Đất</b> để xem Mặt Trăng quay quanh Trái Đất.</div>
+<div id="guide">👆 <b>Chạm vào một hành tinh</b> để camera bay sát tới nơi. Kéo để xoay quanh điểm đang nhìn. Lăn chuột hoặc chụm hai ngón để zoom ngay vào vị trí đang chỉ. Bấm <b>Tập trung Trái Đất</b> để xem Mặt Trăng quay quanh Trái Đất.</div>
 <div id="nogl">Trình duyệt hoặc thiết bị chưa hỗ trợ WebGL nên cảnh 3D chưa hiển thị được. Hãy thử mở bằng Safari hoặc Chrome phiên bản mới. Thẻ thông tin và đồ thị bên cạnh vẫn dùng được.</div>
 </div>
 <div class="controls">
 <button id="btn-earth" class="warn">🌍 Tập trung Trái Đất</button>
-<button id="btn-overview" class="ghost">🪐 Toàn cảnh hệ Mặt Trời</button>
+<button id="btn-overview" class="ghost">⟲ Đặt lại zoom · Toàn cảnh</button>
 <button id="btn-full">⛶ Toàn màn hình</button>
 <button id="btn-play" class="ghost">⏸ Tạm dừng</button>
 </div>
@@ -133,7 +133,7 @@ h3.sec{color:#0b3d91;font-size:16px;margin-top:14px}
 </main>
 <div id="tooltip"></div>
 <footer>
-<p>© 2026 Tiến sĩ Trần Việt Tâm. Học liệu Buổi 8, Kỹ năng ứng dụng AI trong học tập và nghiên cứu. Demo v2.0.0, cập nhật 13/12/2026.</p>
+<p>© 2026 Tiến sĩ Trần Việt Tâm. Học liệu Buổi 8, Kỹ năng ứng dụng AI trong học tập và nghiên cứu. Demo v2.1.0, cập nhật 13/12/2026.</p>
 <p>Khai báo AI: trang demo được sản xuất với hỗ trợ của AI trong soạn mã nguồn và nội dung. Nội dung đã được giảng viên kiểm duyệt. Số liệu hành tinh là dữ liệu minh họa rút gọn từ kiến thức phổ thông kiểu NASA Solar System Exploration, số vệ tinh theo công bố đã biết tại thời điểm soạn và có thể thay đổi khi phát hiện thêm. Vị trí và pha ban đầu là gần đúng minh họa theo chu kỳ quỹ đạo, kích thước và khoảng cách đã nén để vừa khung hình.</p>
 </footer>
 <script>
@@ -378,7 +378,7 @@ const TEXTURES=[
   const scene=new THREE.Scene();
   const camera=new THREE.PerspectiveCamera(50,1,.1,600);
   const homeDist=()=>wrap.clientWidth<560?88:58;
-  let camDist=homeDist(),rotX=.62,rotY=.4;
+  let camDist=homeDist(),rotX=.62,rotY=.4,desiredRotX=.62,desiredRotY=.4;
   const camTarget=new THREE.Vector3(0,0,0);
   const desiredTarget=new THREE.Vector3(0,0,0);
   let desiredDist=camDist,followIndex=-1;
@@ -499,12 +499,13 @@ const TEXTURES=[
   };
   window.__overview=()=>{
     followIndex=-1;desiredTarget.set(0,0,0);desiredDist=homeDist();
+    desiredRotX=.62;desiredRotY=.4;
   };
   window.__keys=key=>{
-    if(key==="ArrowLeft")rotY+=.14;
-    else if(key==="ArrowRight")rotY-=.14;
-    else if(key==="ArrowUp")rotX=Math.max(.08,rotX-.08);
-    else if(key==="ArrowDown")rotX=Math.min(1.35,rotX+.08);
+    if(key==="ArrowLeft")desiredRotY+=.14;
+    else if(key==="ArrowRight")desiredRotY-=.14;
+    else if(key==="ArrowUp")desiredRotX=Math.max(.08,desiredRotX-.08);
+    else if(key==="ArrowDown")desiredRotX=Math.min(1.35,desiredRotX+.08);
     else if(key==="+"||key==="=")desiredDist=Math.max(5,desiredDist*.85);
     else if(key==="-"||key==="_")desiredDist=Math.min(120,desiredDist*1.18);
   };
@@ -518,6 +519,29 @@ const TEXTURES=[
   document.addEventListener("fullscreenchange",()=>setTimeout(resize,80));
 
   const ray=new THREE.Raycaster(),ndc=new THREE.Vector2();
+  const orbitPlane=new THREE.Plane(new THREE.Vector3(0,1,0),0);
+  const planeHit=new THREE.Vector3();
+  // Zoom vào đúng điểm đang chỉ: target dịch về điểm trên mặt phẳng quỹ đạo
+  // dưới con trỏ hoặc tâm hai ngón, không kéo về Mặt Trời.
+  function zoomAt(clientX,clientY,factor){
+    const oldDist=desiredDist;
+    const newDist=Math.max(4.5,Math.min(130,oldDist*factor));
+    if(newDist===oldDist)return;
+    desiredDist=newDist;
+    if(followIndex>=0)return; // đang bám hành tinh: zoom quanh hành tinh đó
+    const r=host.getBoundingClientRect();
+    ndc.set(((clientX-r.left)/r.width)*2-1,-((clientY-r.top)/r.height)*2+1);
+    ray.setFromCamera(ndc,camera);
+    if(ray.ray.intersectPlane(orbitPlane,planeHit)){
+      const k=1-newDist/oldDist;
+      desiredTarget.x+=(planeHit.x-desiredTarget.x)*k;
+      desiredTarget.z+=(planeHit.z-desiredTarget.z)*k;
+      desiredTarget.y=0;
+      const rad=Math.hypot(desiredTarget.x,desiredTarget.z);
+      if(rad>72){desiredTarget.x*=72/rad;desiredTarget.z*=72/rad;}
+    }
+  }
+  window.__zoomState=()=>({target:desiredTarget.toArray(),camTarget:camTarget.toArray(),dist:desiredDist,camDist,followIndex,rotX,rotY,desiredRotX,desiredRotY});
   const pointers=new Map();let moved=0,lastPinch=0,pinchLockUntil=0;
   host.addEventListener("pointerdown",e=>{
     host.setPointerCapture(e.pointerId);
@@ -530,12 +554,12 @@ const TEXTURES=[
     pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
     moved+=Math.abs(dx)+Math.abs(dy);
     if(pointers.size===1){
-      rotY-=dx*.006;rotX=Math.max(.08,Math.min(1.35,rotX+dy*.005));
+      rotY-=dx*.006;desiredRotY=rotY;rotX=Math.max(.08,Math.min(1.35,rotX+dy*.005));desiredRotX=rotX;
     }else if(pointers.size===2){
       pinchLockUntil=performance.now()+350;
       const [a,b]=[...pointers.values()];
       const d=Math.hypot(a.x-b.x,a.y-b.y);
-      if(lastPinch)desiredDist=Math.max(5,Math.min(120,desiredDist*lastPinch/d));
+      if(lastPinch&&d>0)zoomAt((a.x+b.x)/2,(a.y+b.y)/2,lastPinch/d);
       lastPinch=d;
     }
   });
@@ -553,7 +577,7 @@ const TEXTURES=[
   host.addEventListener("pointercancel",e=>{pointers.delete(e.pointerId);lastPinch=0;});
   host.addEventListener("wheel",e=>{
     e.preventDefault();
-    desiredDist=Math.max(5,Math.min(120,desiredDist*(e.deltaY>0?1.1:.9)));
+    zoomAt(e.clientX,e.clientY,e.deltaY>0?1.12:.89);
   },{passive:false});
 
   const clockEl=$("clock"),slider=$("time-slider");
@@ -610,6 +634,7 @@ const TEXTURES=[
     const ease=reduced?1:Math.min(1,dt*4.2);
     camTarget.lerp(desiredTarget,ease);
     camDist+=(desiredDist-camDist)*ease;
+    rotX+=(desiredRotX-rotX)*ease;rotY+=(desiredRotY-rotY)*ease;
     placeCamera();
     renderer.render(scene,camera);
 
