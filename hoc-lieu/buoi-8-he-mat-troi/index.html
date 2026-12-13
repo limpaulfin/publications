@@ -108,12 +108,59 @@ h1,#planet-name{font-family:"Space Grotesk","Be Vietnam Pro",sans-serif}
 .fact b,#clock{font-family:"IBM Plex Mono","Space Grotesk",monospace;font-variant-numeric:tabular-nums}
 button{font-family:"Be Vietnam Pro",system-ui,sans-serif}
 .logo{width:44px;height:44px;vertical-align:-8px;filter:drop-shadow(0 0 10px rgba(111,183,255,.6))}
+
+/* v3.1.0 một màn hình ngang, đồ thị ưu tiên */
+.viz-row{display:grid;grid-template-columns:118px 1fr;gap:10px;align-items:center;margin:8px 0}
+#donut{width:118px;height:118px}
+.viz-bars{display:grid;gap:9px}
+.vbar{display:grid;grid-template-columns:92px 1fr 74px;gap:8px;align-items:center;font-size:12px;color:#bcd9ff}
+.vbar b{font-family:"IBM Plex Mono",monospace;color:#fff;font-size:11.5px;text-align:right;white-space:nowrap}
+.track{height:12px;border-radius:999px;background:rgba(255,255,255,.09);overflow:hidden}
+.track i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#37d67a,#ffd94d,#ff8a5c);transition:width .6s cubic-bezier(.2,.8,.2,1)}
+@media(min-width:900px){
+ html,body{height:100dvh;overflow:hidden}
+ body{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+ header{display:flex;align-items:center;justify-content:center;gap:14px;padding:5px 14px 3px}
+ h1{font-size:25px}.logo{width:32px;height:32px;vertical-align:-6px}
+ .sub{margin:0;font-size:12.5px}.badge{margin:0;padding:1px 9px;font-size:11.5px}
+ main{width:100%;max-width:none;min-height:0;height:100%;padding:5px 10px 6px;gap:10px;grid-template-columns:58fr 42fr}
+ .card{padding:9px 11px;min-height:0;overflow:hidden}
+ main>section:first-child{display:flex;flex-direction:column}
+ #scene-wrap{flex:1;min-height:0;height:auto}
+ #guide{padding:5px 9px;font-size:12.5px}
+ .controls{margin-top:6px;gap:5px;flex-wrap:nowrap}
+ button{min-height:36px;padding:5px 10px;font-size:13px;border-radius:10px}
+ .chips{margin-top:6px;gap:5px;flex-wrap:nowrap;overflow:hidden}
+ .chips button{min-height:32px;padding:4px 8px;font-size:12px;white-space:nowrap}
+ #speeds{margin-top:6px}
+ #clock{font-size:13.5px;white-space:nowrap}
+ .slider-row{margin-top:2px}.slider-row input[type=range]{min-height:28px}
+ #info{display:flex;flex-direction:column;overflow:hidden;max-height:none}
+ #info h2{font-size:24px;line-height:1.1}
+ #planet-name{font-size:27px}#planet-dot{width:14px;height:14px}
+ .facts{grid-template-columns:1fr 1fr;gap:6px;margin:7px 0 2px}
+ .fact{display:none;padding:6px 9px}
+ .fact.live{display:block}
+ .fact b{font-size:21px}.fact span{font-size:11px}
+ #funfact{display:none}
+ .viz-row{grid-template-columns:104px 1fr;margin:4px 0 2px}
+ #donut{width:104px;height:104px}
+ #info .controls{margin-top:4px}
+ h3.sec{margin-top:5px;font-size:13.5px}
+ #livechart{height:104px;max-height:104px}
+ .tabs{margin:5px 0;gap:5px;flex-wrap:nowrap}
+ .tabs button{min-height:32px;padding:4px 8px;font-size:12px;white-space:nowrap}
+ select{min-height:34px;padding:3px 8px;font-size:13px}
+ #chart{flex:1;min-height:0;height:100%;max-height:none}
+ footer{padding:2px 10px 5px;font-size:11.5px}
+}
+@media(max-width:899px){.viz-row{grid-template-columns:104px 1fr}#donut{width:104px;height:104px}}
 </style>
 </head>
 <body>
 <header>
 <h1><svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="10" fill="#ffd94d"/><ellipse cx="32" cy="32" rx="26" ry="11" fill="none" stroke="#6fb7ff" stroke-width="3" transform="rotate(-18 32 32)"/><circle cx="52" cy="22" r="6" fill="#3a7bd5" stroke="#fff" stroke-width="2"/></svg> Hệ Mặt Trời tương tác</h1>
-<p class="sub">Buổi 8 · Vibe Coding · v3.0.0</p>
+<p class="sub">Buổi 8 · Vibe Coding · v3.1.0</p>
 <span class="badge">Dữ liệu minh họa</span>
 </header>
 <main>
@@ -156,6 +203,14 @@ button{font-family:"Be Vietnam Pro",system-ui,sans-serif}
 <div class="fact"><b id="f-temp"></b><span>Nhiệt độ trung bình</span></div>
 <div class="fact"><b id="f-moons"></b><span>Số vệ tinh tự nhiên đã biết</span></div>
 <div class="fact"><b id="f-day"></b><span>Độ dài một ngày</span></div>
+</div>
+<div class="viz-row">
+<svg id="donut" role="img" aria-label="Vòng tròn góc vị trí hành tinh"></svg>
+<div class="viz-bars">
+<div class="vbar"><span>🚀 Tốc độ</span><div class="track"><i id="bar-speed"></i></div><b id="bar-speed-v"></b></div>
+<div class="vbar"><span>📏 Khoảng cách</span><div class="track"><i id="bar-dist"></i></div><b id="bar-dist-v"></b></div>
+<div class="vbar"><span>🌡️ Nhiệt độ</span><div class="track"><i id="bar-temp"></i></div><b id="bar-temp-v"></b></div>
+</div>
 </div>
 <div id="funfact"></div>
 <div class="controls">
@@ -256,6 +311,9 @@ function selectPlanet(i,fly){
   $("f-day").textContent=p.day;
   $("f-speed").textContent=fmt(p.speed)+" km/giây";
   $("funfact").textContent="✨ "+p.fact;
+  $("bar-speed").style.width=Math.min(100,p.speed/47.4*100)+"%";$("bar-speed-v").textContent=fmt(p.speed)+" km/s";
+  $("bar-dist").style.width=Math.max(4,Math.log10(p.dist)/Math.log10(4495)*100)+"%";$("bar-dist-v").textContent=fmt(p.dist)+" tr km";
+  $("bar-temp").style.width=Math.max(3,(p.temp+200)/664*100)+"%";$("bar-temp-v").textContent=fmt(p.temp)+" °C";
   liveHistory.length=0;
   drawChart(true);
   if(window.__focusPlanet&&fly!==false)window.__focusPlanet(i);
@@ -311,7 +369,7 @@ function drawChart(animate){
   const M=METRICS[metric];
   $("chart-title").textContent="So sánh: "+M.label;
   const svg=d3.select("#chart");
-  const W=Math.max(280,$("info").clientWidth-28),H=260,m={t:16,r:8,b:54,l:54};
+  const W=Math.max(280,$("info").clientWidth-28),H=window.innerWidth>=900?196:260,m={t:14,r:8,b:42,l:46};
   svg.attr("viewBox",`0 0 ${W} ${H}`);
   const x=d3.scaleBand().domain(PLANETS.map(p=>p.name)).range([m.l,W-m.r]).padding(.2);
   const vals=PLANETS.map(M.get);
@@ -361,7 +419,7 @@ function drawChart(animate){
 const liveHistory=[];
 function drawLive(angleDeg){
   const svg=d3.select("#livechart");
-  const W=Math.max(280,$("info").clientWidth-28),H=130,m={t:10,r:10,b:24,l:38};
+  const W=Math.max(280,$("info").clientWidth-28),H=window.innerWidth>=900?104:130,m={t:8,r:10,b:20,l:38};
   svg.attr("viewBox",`0 0 ${W} ${H}`);
   const x=d3.scaleLinear().domain([0,Math.max(30,liveHistory.length-1)]).range([m.l,W-m.r]);
   const y=d3.scaleLinear().domain([0,360]).range([H-m.b,m.t]);
@@ -382,6 +440,20 @@ function drawLive(angleDeg){
       .style("font-size","12px").style("font-weight","800").style("fill","#ff8a8a")
       .text(PLANETS[selected].name+" "+Math.round(angleDeg)+"°");
   }
+  drawDonut(angleDeg);
+}
+
+function drawDonut(angleDeg){
+  const svg=d3.select("#donut");const W=118,H=118,R=48,r=34;
+  svg.attr("viewBox",`0 0 ${W} ${H}`);svg.selectAll("*").remove();
+  const g=svg.append("g").attr("transform",`translate(${W/2},${H/2})`);
+  g.append("circle").attr("r",R).attr("fill","none").attr("stroke","rgba(140,175,255,.22)").attr("stroke-width",R-r);
+  const arc=d3.arc().innerRadius(r).outerRadius(R).startAngle(0).endAngle(angleDeg*Math.PI/180).cornerRadius(6);
+  g.append("path").attr("d",arc()).attr("fill","#ffd94d").attr("opacity",.95);
+  const a=angleDeg*Math.PI/180-Math.PI/2;
+  g.append("circle").attr("cx",Math.cos(a)*(r+R)/2).attr("cy",Math.sin(a)*(r+R)/2).attr("r",7).attr("fill",PLANETS[selected].css).attr("stroke","#fff").attr("stroke-width",2);
+  g.append("text").attr("text-anchor","middle").attr("dy","-2").style("font-size","19px").style("font-weight","800").style("fill","#fff").text(Math.round(angleDeg)+"°");
+  g.append("text").attr("text-anchor","middle").attr("dy","16").style("font-size","10px").style("fill","#9db1d6").text("góc vị trí");
 }
 let resizeTimer;
 window.addEventListener("resize",()=>{
