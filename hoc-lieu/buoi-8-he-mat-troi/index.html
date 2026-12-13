@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hệ Mặt Trời tương tác - Demo Buổi 8 Vibe Coding</title>
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI",system-ui,-apple-system,sans-serif;background:#f4f7fb;color:#16233a;line-height:1.5}
+header{padding:18px 16px 8px;text-align:center}
+h1{font-size:clamp(22px,4.5vw,34px);color:#0b3d91}
+.sub{color:#4a5a75;font-size:15px;margin-top:4px}
+.badge{display:inline-block;background:#fff3cd;border:1px solid #e6c34a;color:#7a5b00;border-radius:999px;padding:2px 12px;font-size:13px;margin-top:8px}
+main{max-width:1180px;margin:0 auto;padding:10px 14px 24px;display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:900px){main{grid-template-columns:1.55fr 1fr}}
+.card{background:#fff;border:1px solid #dbe4f0;border-radius:16px;box-shadow:0 4px 18px rgba(11,61,145,.08);padding:14px}
+#scene-wrap{position:relative;height:min(62vh,560px);min-height:340px;border-radius:12px;overflow:hidden;background:radial-gradient(circle at 50% 45%,#10264d 0%,#07142e 70%)}
+#scene{position:absolute;inset:0;touch-action:none;cursor:grab}
+#scene:active{cursor:grabbing}
+.label{position:absolute;transform:translate(-50%,-140%);color:#fff;font-size:12px;font-weight:600;text-shadow:0 1px 4px #000;pointer-events:none;white-space:nowrap}
+.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+button{min-height:44px;padding:8px 16px;border:1px solid #0b3d91;background:#0b3d91;color:#fff;border-radius:10px;font-size:15px;cursor:pointer}
+button.ghost{background:#fff;color:#0b3d91}
+button:active{transform:scale(.97)}
+#clock{font-weight:700;color:#0b3d91;font-size:16px}
+.hint{color:#4a5a75;font-size:13px;margin-top:8px}
+#planet-name{font-size:26px;color:#0b3d91}
+#planet-dot{display:inline-block;width:18px;height:18px;border-radius:50%;margin-right:8px;vertical-align:-2px;border:2px solid #dbe4f0}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.fact{background:#eef3fb;border-radius:10px;padding:8px 10px}
+.fact b{display:block;font-size:17px;color:#0b3d91}
+.fact span{font-size:12.5px;color:#4a5a75}
+#chart{width:100%;height:auto}
+.bar{fill:#9db9dd;cursor:pointer}
+.bar.sel{fill:#e03131}
+.bar:hover{fill:#5b8fd6}
+.axis text{font-size:11px;fill:#33415c}
+.axis path,.axis line{stroke:#b9c6da}
+#tooltip{position:fixed;pointer-events:none;background:#16233a;color:#fff;border-radius:8px;padding:6px 10px;font-size:13px;opacity:0;transition:opacity .15s;z-index:9}
+footer{text-align:center;color:#4a5a75;font-size:13px;padding:14px 16px 30px;max-width:900px;margin:0 auto}
+#nogl{display:none;padding:40px 20px;text-align:center;color:#7a1f1f;font-size:16px}
+</style>
+</head>
+<body>
+<header>
+<h1>Hệ Mặt Trời tương tác</h1>
+<p class="sub">Demo Buổi 8 Vibe Coding: Three.js dựng cảnh 3D, D3.js vẽ đồ thị, một file index.html duy nhất.</p>
+<span class="badge">Dữ liệu minh họa cho mục đích học tập</span>
+</header>
+<main>
+<section class="card">
+<div id="scene-wrap"><div id="scene"></div><div id="nogl">Trình duyệt hoặc thiết bị chưa hỗ trợ WebGL nên cảnh 3D chưa hiển thị được. Hãy thử mở bằng Safari hoặc Chrome phiên bản mới. Thẻ thông tin và đồ thị bên cạnh vẫn dùng được.</div></div>
+<div class="controls">
+<button id="btn-slow" class="ghost" aria-label="Giảm tốc độ">Chậm hơn</button>
+<button id="btn-fast" aria-label="Tăng tốc độ">Nhanh hơn</button>
+<button id="btn-now" class="ghost">Về thời gian thực</button>
+<span id="clock"></span>
+</div>
+<p class="hint">Kéo để xoay cảnh, lăn chuột hoặc chụm hai ngón để phóng to thu nhỏ, chạm vào hành tinh để xem thông tin và đồ thị. Tốc độ hiện tại: <b id="speed-label">1 ngày mỗi giây</b>.</p>
+</section>
+<section class="card" id="info">
+<h2><span id="planet-dot"></span><span id="planet-name">Trái Đất</span></h2>
+<div class="facts">
+<div class="fact"><b id="f-dist"></b><span>Khoảng cách tới Mặt Trời</span></div>
+<div class="fact"><b id="f-period"></b><span>Chu kỳ quỹ đạo</span></div>
+<div class="fact"><b id="f-dia"></b><span>Đường kính</span></div>
+<div class="fact"><b id="f-temp"></b><span>Nhiệt độ trung bình</span></div>
+<div class="fact"><b id="f-moons"></b><span>Số vệ tinh tự nhiên</span></div>
+<div class="fact"><b id="f-day"></b><span>Độ dài một ngày</span></div>
+</div>
+<h3 style="color:#0b3d91;font-size:16px">So sánh đường kính các hành tinh (km)</h3>
+<svg id="chart" role="img" aria-label="Đồ thị cột so sánh đường kính các hành tinh"></svg>
+<p class="hint">Chạm vào cột để chọn hành tinh tương ứng. Cột đỏ là hành tinh đang chọn. Trục tung dùng thang logarit vì Sao Mộc lớn hơn Sao Thủy gần 29 lần.</p>
+</section>
+</main>
+<div id="tooltip"></div>
+<footer>
+<p>© 2026 Tiến sĩ Trần Việt Tâm. Học liệu Buổi 8, Kỹ năng ứng dụng AI trong học tập và nghiên cứu.</p>
+<p>Khai báo AI: trang demo được sản xuất với hỗ trợ của AI trong soạn mã nguồn và nội dung. Nội dung đã được giảng viên kiểm duyệt. Số liệu hành tinh là dữ liệu minh họa rút gọn từ kiến thức phổ thông, vị trí hành tinh tính gần đúng theo chu kỳ quỹ đạo.</p>
+</footer>
+<script>
+"use strict";
+// Số liệu minh họa rút gọn: khoảng cách triệu km, chu kỳ ngày Trái Đất,
+// đường kính km, nhiệt độ trung bình độ C, số vệ tinh, độ dài ngày giờ.
+const PLANETS=[
+{name:"Sao Thủy",color:0xb8a89a,css:"#b8a89a",dist:57.9,period:88,dia:4879,temp:167,moons:0,day:"59 ngày",phase:4.1},
+{name:"Sao Kim",color:0xe8c47a,css:"#e8c47a",dist:108.2,period:225,dia:12104,temp:464,moons:0,day:"243 ngày",phase:1.7},
+{name:"Trái Đất",color:0x3a7bd5,css:"#3a7bd5",dist:149.6,period:365.25,dia:12742,temp:15,moons:1,day:"24 giờ",phase:0.4},
+{name:"Sao Hỏa",color:0xd1603d,css:"#d1603d",dist:227.9,period:687,dia:6779,temp:-65,moons:2,day:"24,6 giờ",phase:2.9},
+{name:"Sao Mộc",color:0xd8b48f,css:"#d8b48f",dist:778.5,period:4333,dia:139820,temp:-110,moons:95,day:"9,9 giờ",phase:5.3},
+{name:"Sao Thổ",color:0xe3d0a7,css:"#e3d0a7",dist:1434,period:10759,dia:116460,temp:-140,moons:146,day:"10,7 giờ",phase:3.6,ring:true},
+{name:"Sao Thiên Vương",color:0x8fd1d4,css:"#8fd1d4",dist:2871,period:30687,dia:50724,temp:-195,moons:28,day:"17,2 giờ",phase:0.9},
+{name:"Sao Hải Vương",color:0x4169c9,css:"#4169c9",dist:4495,period:60190,dia:49244,temp:-200,moons:16,day:"16,1 giờ",phase:2.2}
+];
+let selected=2;
+const fmt=n=>n.toLocaleString("vi-VN");
+
+// ---------- Thẻ thông tin + đồ thị D3 ----------
+const tooltip=document.getElementById("tooltip");
+function selectPlanet(i){
+  selected=i;const p=PLANETS[i];
+  document.getElementById("planet-name").textContent=p.name;
+  document.getElementById("planet-dot").style.background=p.css;
+  document.getElementById("f-dist").textContent=fmt(p.dist)+" triệu km";
+  document.getElementById("f-period").textContent=p.period<1000?fmt(p.period)+" ngày":(p.period/365.25).toLocaleString("vi-VN",{maximumFractionDigits:1})+" năm";
+  document.getElementById("f-dia").textContent=fmt(p.dia)+" km";
+  document.getElementById("f-temp").textContent=fmt(p.temp)+" °C";
+  document.getElementById("f-moons").textContent=fmt(p.moons);
+  document.getElementById("f-day").textContent=p.day;
+  drawChart();
+  if(window.__highlight)window.__highlight(i);
+}
+function drawChart(){
+  const svg=d3.select("#chart");svg.selectAll("*").remove();
+  const W=Math.max(280,document.getElementById("info").clientWidth-28),H=250;
+  svg.attr("viewBox",`0 0 ${W} ${H}`);
+  const m={t:14,r:8,b:52,l:52};
+  const x=d3.scaleBand().domain(PLANETS.map(p=>p.name)).range([m.l,W-m.r]).padding(.22);
+  const y=d3.scaleLog().domain([4000,160000]).range([H-m.b,m.t]);
+  svg.append("g").attr("class","axis").attr("transform",`translate(0,${H-m.b})`)
+    .call(d3.axisBottom(x)).selectAll("text")
+    .attr("transform","rotate(-32)").style("text-anchor","end");
+  svg.append("g").attr("class","axis").attr("transform",`translate(${m.l},0)`)
+    .call(d3.axisLeft(y).ticks(4,"~s"));
+  svg.selectAll("rect.bar").data(PLANETS).join("rect")
+    .attr("class",(d,i)=>"bar"+(i===selected?" sel":""))
+    .attr("x",d=>x(d.name)).attr("width",x.bandwidth())
+    .attr("y",d=>y(d.dia)).attr("height",d=>H-m.b-y(d.dia)).attr("rx",4)
+    .on("click",(e,d)=>selectPlanet(PLANETS.indexOf(d)))
+    .on("pointerdown",(e,d)=>{
+      tooltip.textContent=d.name+": "+fmt(d.dia)+" km";
+      tooltip.style.left=(e.clientX+12)+"px";tooltip.style.top=(e.clientY-34)+"px";
+      tooltip.style.opacity=1;setTimeout(()=>tooltip.style.opacity=0,1600);
+    });
+  svg.selectAll("text.val").data(PLANETS).join("text")
+    .attr("x",d=>x(d.name)+x.bandwidth()/2).attr("y",d=>y(d.dia)-5)
+    .attr("text-anchor","middle").style("font-size","10.5px").style("fill","#33415c")
+    .text(d=>d.dia>=10000?Math.round(d.dia/1000)+"k":fmt(d.dia));
+}
+let resizeTimer;
+window.addEventListener("resize",()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(drawChart,150);});
+
+// ---------- Cảnh Three.js ----------
+let simDays=0;              // số ngày mô phỏng tính từ mốc hiện tại
+let speed=1;                // ngày mô phỏng mỗi giây thật
+const epoch=Date.now();
+const speeds=[0.1,0.5,1,5,20,80];let speedIdx=2;
+const speedLabel=document.getElementById("speed-label");
+function applySpeed(){speed=speeds[speedIdx];speedLabel.textContent=(speed<1?String(speed).replace(".",","):speed)+" ngày mỗi giây";}
+document.getElementById("btn-fast").onclick=()=>{speedIdx=Math.min(speeds.length-1,speedIdx+1);applySpeed();};
+document.getElementById("btn-slow").onclick=()=>{speedIdx=Math.max(0,speedIdx-1);applySpeed();};
+document.getElementById("btn-now").onclick=()=>{simDays=0;speedIdx=2;applySpeed();};
+applySpeed();
+
+function orbitRadius(p){return 7+Math.log10(p.dist)*11;}       // nén khoảng cách cho vừa khung
+function planetSize(p){return Math.max(.34,Math.log10(p.dia)*.42-1.15);}
+
+(function initScene(){
+  const wrap=document.getElementById("scene-wrap"),host=document.getElementById("scene");
+  let renderer;
+  try{
+    renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+    if(!renderer.getContext())throw new Error("no webgl");
+  }catch(e){
+    document.getElementById("nogl").style.display="block";host.style.display="none";return;
+  }
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+  host.appendChild(renderer.domElement);
+  renderer.domElement.addEventListener("webglcontextlost",e=>{
+    e.preventDefault();document.getElementById("nogl").style.display="block";
+  });
+
+  const scene=new THREE.Scene();
+  const camera=new THREE.PerspectiveCamera(50,1,.1,500);
+  let camDist=wrap.clientWidth<560?86:58,rotX=.62,rotY=.4;
+  function placeCamera(){
+    camera.position.set(
+      camDist*Math.sin(rotY)*Math.cos(rotX),
+      camDist*Math.sin(rotX),
+      camDist*Math.cos(rotY)*Math.cos(rotX));
+    camera.lookAt(0,0,0);
+  }
+  scene.add(new THREE.AmbientLight(0xffffff,.75));
+  const sunLight=new THREE.PointLight(0xfff2cc,2.2,0,0);scene.add(sunLight);
+
+  const sun=new THREE.Mesh(new THREE.SphereGeometry(3.1,40,40),
+    new THREE.MeshBasicMaterial({color:0xffc93c}));
+  scene.add(sun);
+  const glow=new THREE.Mesh(new THREE.SphereGeometry(3.9,40,40),
+    new THREE.MeshBasicMaterial({color:0xffdf8a,transparent:true,opacity:.28}));
+  scene.add(glow);
+
+  // Sao nền
+  const starGeo=new THREE.BufferGeometry(),starPos=[];
+  for(let i=0;i<900;i++){
+    const r=140+Math.random()*120,t=Math.random()*Math.PI*2,ph=Math.acos(2*Math.random()-1);
+    starPos.push(r*Math.sin(ph)*Math.cos(t),r*Math.cos(ph)*.6,r*Math.sin(ph)*Math.sin(t));
+  }
+  starGeo.setAttribute("position",new THREE.Float32BufferAttribute(starPos,3));
+  scene.add(new THREE.Points(starGeo,new THREE.PointsMaterial({color:0xcfe0ff,size:.55})));
+
+  const meshes=[],labels=[];
+  PLANETS.forEach((p,i)=>{
+    const R=orbitRadius(p);
+    const pts=[];
+    for(let a=0;a<=128;a++){const t=a/128*Math.PI*2;pts.push(new THREE.Vector3(R*Math.cos(t),0,R*Math.sin(t)));}
+    const orbit=new THREE.Line(
+      new THREE.BufferGeometry().setFromPoints(pts),
+      new THREE.LineBasicMaterial({color:0x5b7fb8,transparent:true,opacity:.55}));
+    scene.add(orbit);
+    const mesh=new THREE.Mesh(new THREE.SphereGeometry(planetSize(p),32,32),
+      new THREE.MeshStandardMaterial({color:p.color,roughness:.75,metalness:.05}));
+    mesh.userData.index=i;scene.add(mesh);meshes.push(mesh);
+    if(p.ring){
+      const ring=new THREE.Mesh(new THREE.RingGeometry(planetSize(p)*1.45,planetSize(p)*2.25,48),
+        new THREE.MeshBasicMaterial({color:0xe8dcbb,side:THREE.DoubleSide,transparent:true,opacity:.85}));
+      ring.rotation.x=Math.PI/2.35;mesh.add(ring);
+    }
+    const lab=document.createElement("div");lab.className="label";lab.textContent=p.name;
+    wrap.appendChild(lab);labels.push(lab);
+  });
+  const sunLab=document.createElement("div");sunLab.className="label";sunLab.textContent="Mặt Trời";
+  wrap.appendChild(sunLab);
+
+  const halo=new THREE.Mesh(new THREE.RingGeometry(1,1.16,48),
+    new THREE.MeshBasicMaterial({color:0xff5252,side:THREE.DoubleSide,transparent:true,opacity:.95}));
+  halo.rotation.x=-Math.PI/2;scene.add(halo);
+  window.__highlight=i=>{
+    const s=planetSize(PLANETS[i])*1.75;halo.scale.set(s,s,s);
+  };
+
+  function resize(){
+    const w=wrap.clientWidth,h=wrap.clientHeight;
+    renderer.setSize(w,h);camera.aspect=w/h;camera.updateProjectionMatrix();
+  }
+  new ResizeObserver(resize).observe(wrap);resize();
+
+  // Xoay, phóng to và chọn hành tinh bằng Pointer Events, không OrbitControls
+  const ray=new THREE.Raycaster(),ndc=new THREE.Vector2();
+  const pointers=new Map();let moved=0,lastPinch=0;
+  host.addEventListener("pointerdown",e=>{
+    host.setPointerCapture(e.pointerId);
+    pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});moved=0;
+  });
+  host.addEventListener("pointermove",e=>{
+    if(!pointers.has(e.pointerId))return;
+    const prev=pointers.get(e.pointerId);
+    const dx=e.clientX-prev.x,dy=e.clientY-prev.y;
+    pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    moved+=Math.abs(dx)+Math.abs(dy);
+    if(pointers.size===1){
+      rotY-=dx*.006;rotX=Math.max(.08,Math.min(1.35,rotX+dy*.005));
+    }else if(pointers.size===2){
+      const [a,b]=[...pointers.values()];
+      const d=Math.hypot(a.x-b.x,a.y-b.y);
+      if(lastPinch)camDist=Math.max(22,Math.min(110,camDist*lastPinch/d));
+      lastPinch=d;
+    }
+  });
+  function endPointer(e){
+    const wasTap=pointers.size===1&&moved<7;
+    pointers.delete(e.pointerId);if(pointers.size<2)lastPinch=0;
+    if(!wasTap)return;
+    const r=host.getBoundingClientRect();
+    ndc.set(((e.clientX-r.left)/r.width)*2-1,-((e.clientY-r.top)/r.height)*2+1);
+    ray.setFromCamera(ndc,camera);
+    const hit=ray.intersectObjects(meshes)[0];
+    if(hit)selectPlanet(hit.object.userData.index);
+  }
+  host.addEventListener("pointerup",endPointer);
+  host.addEventListener("pointercancel",e=>{pointers.delete(e.pointerId);lastPinch=0;});
+  host.addEventListener("wheel",e=>{
+    e.preventDefault();
+    camDist=Math.max(22,Math.min(110,camDist*(e.deltaY>0?1.09:.92)));
+  },{passive:false});
+
+  const clockEl=document.getElementById("clock");
+  const v=new THREE.Vector3();
+  let last=performance.now(),clockTick=0;
+  function animate(now){
+    requestAnimationFrame(animate);
+    const dt=Math.min(.1,(now-last)/1000);last=now;
+    simDays+=speed*dt;
+    const simDate=new Date(epoch+simDays*86400000);
+    if(now-clockTick>200){
+      clockTick=now;
+      clockEl.textContent=simDate.toLocaleString("vi-VN",{day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"});
+    }
+    // Góc ban đầu suy từ thời gian thực hiện tại, sau đó quay theo chu kỳ thật
+    const baseDays=epoch/86400000;
+    PLANETS.forEach((p,i)=>{
+      const ang=p.phase+((baseDays+simDays)/p.period)*Math.PI*2;
+      const R=orbitRadius(p);
+      meshes[i].position.set(R*Math.cos(ang),0,R*Math.sin(ang));
+      meshes[i].rotation.y+=dt*.6;
+    });
+    halo.position.copy(meshes[selected].position);
+    placeCamera();
+    renderer.render(scene,camera);
+    const w=wrap.clientWidth,h=wrap.clientHeight;
+    const project=(pos,el)=>{
+      v.copy(pos).project(camera);
+      el.style.left=Math.max(52,Math.min(w-52,(v.x*.5+.5)*w))+"px";
+      el.style.top=((-v.y*.5+.5)*h)+"px";
+      el.style.display=v.z<1?"block":"none";
+    };
+    meshes.forEach((mesh,i)=>project(mesh.position,labels[i]));
+    project(sun.position,sunLab);
+  }
+  requestAnimationFrame(animate);
+})();
+
+selectPlanet(2);
+</script>
+</body>
+</html>
