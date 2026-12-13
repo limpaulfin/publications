@@ -26,6 +26,9 @@ main{max-width:1220px;margin:0 auto;padding:10px 14px 24px;display:grid;grid-tem
 @media(max-width:560px){#guide{font-size:12px;padding:6px 9px}}
 #guide{position:absolute;left:10px;right:10px;top:10px;background:rgba(5,18,42,.78);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:12px;padding:8px 12px;font-size:13.5px;text-align:center;pointer-events:none;z-index:5}
 #guide b{color:#ffd94d}
+#btn-exit-full{display:none;position:absolute;top:10px;right:10px;z-index:20;background:#e03131;border-color:#fff;box-shadow:0 4px 16px rgba(0,0,0,.45)}
+#scene-wrap:fullscreen #btn-exit-full{display:block}
+#scene-wrap:fullscreen #guide{right:190px}
 .controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
 button{min-height:44px;padding:8px 14px;border:1px solid #0b3d91;background:#0b3d91;color:#fff;border-radius:10px;font-size:14.5px;cursor:pointer;font-weight:600}
 button.ghost{background:#fff;color:#0b3d91}
@@ -72,7 +75,8 @@ h3.sec{color:#0b3d91;font-size:16px;margin-top:14px}
 <section class="card">
 <div id="scene-wrap">
 <div id="scene" tabindex="0" aria-label="Cảnh 3D hệ Mặt Trời. Phím 1 tới 8 chọn hành tinh, phím mũi tên xoay cảnh, dấu cộng trừ phóng to thu nhỏ."></div>
-<div id="guide">👆 <b>Chạm vào một hành tinh</b> để camera bay sát tới nơi. Kéo để xoay quanh điểm đang nhìn. Lăn chuột hoặc chụm hai ngón để zoom ngay vào vị trí đang chỉ. Bấm <b>Tập trung Trái Đất</b> để xem Mặt Trăng quay quanh Trái Đất.</div>
+<div id="guide">👆 <b>Chạm hành tinh</b> để bay tới. Kéo xoay, chụm hoặc lăn chuột zoom.</div>
+<button id="btn-exit-full" type="button">✕ Thoát toàn màn hình (Esc)</button>
 <div id="nogl">Trình duyệt hoặc thiết bị chưa hỗ trợ WebGL nên cảnh 3D chưa hiển thị được. Hãy thử mở bằng Safari hoặc Chrome phiên bản mới. Thẻ thông tin và đồ thị bên cạnh vẫn dùng được.</div>
 </div>
 <div class="controls">
@@ -218,8 +222,9 @@ $("btn-full").onclick=()=>{
   if(document.fullscreenElement)document.exitFullscreen();
   else if(w.requestFullscreen)w.requestFullscreen();
 };
+$("btn-exit-full").onclick=()=>{if(document.fullscreenElement)document.exitFullscreen();};
 document.addEventListener("fullscreenchange",()=>{
-  $("btn-full").textContent=document.fullscreenElement?"⛶ Thoát toàn màn hình":"⛶ Toàn màn hình";
+  $("btn-full").textContent=document.fullscreenElement?"⛶ Thoát toàn màn hình (Esc)":"⛶ Toàn màn hình";
 });
 $("btn-play").onclick=()=>{
   playing=!playing;
