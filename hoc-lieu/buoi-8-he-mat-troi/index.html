@@ -218,6 +218,10 @@ button{font-family:"Be Vietnam Pro",system-ui,sans-serif}
 @keyframes metricPulse{0%{box-shadow:0 0 0 0 rgba(255,217,77,.0)}50%{box-shadow:0 0 18px 2px rgba(255,217,77,.55)}100%{box-shadow:0 0 0 0 rgba(255,217,77,0)}}
 .vbar span{font-size:13px}
 #btn-prev,#btn-next{min-width:52px;font-size:19px}
+
+.scale-note{grid-column:1/-1}
+@media(max-width:1100px){.toolbar button{padding:4px 7px;font-size:11.5px}}
+@media(max-width:700px){#guide{max-width:46%;font-size:10.5px}}
 </style>
 </head>
 <body>
@@ -493,7 +497,7 @@ function drawLive(angleDeg){
   svg.append("circle").attr("cx",cx).attr("cy",cy).attr("r",7).attr("fill","#ffd94d").attr("stroke","#fff2b0").attr("stroke-width",2);
   PLANETS.forEach((p,i)=>{
     const k=(Math.log10(p.dist)-Math.log10(57.9))/(Math.log10(4495)-Math.log10(57.9));
-    const rx=26+k*(maxRx-26),ry=8+k*(maxRy-8);
+    const rx=26+Math.sqrt(k)*(maxRx-26),ry=10+Math.sqrt(k)*(maxRy-10);
     const ang=p.phase+((baseDays+simDays)/p.period)*Math.PI*2;
     const x=cx+rx*Math.cos(ang),y=cy+ry*Math.sin(ang);
     svg.append("ellipse").attr("cx",cx).attr("cy",cy).attr("rx",rx).attr("ry",ry)
@@ -874,7 +878,7 @@ const TEXTURES=[
 })();
 
 
-PLANETS.forEach((pl,i)=>{const b=document.createElement("button");b.className="ghost";b.textContent=pl.name;b.onclick=()=>selectPlanet(i);document.getElementById("planet-chips").appendChild(b);});
+PLANETS.forEach((pl,i)=>{const b=document.createElement("button");b.className="ghost";b.textContent=pl.name.replace("Sao ","");b.title=pl.name;b.setAttribute("aria-label",pl.name);b.onclick=()=>selectPlanet(i);document.getElementById("planet-chips").appendChild(b);});
 selectPlanet(2,false);
 window.__highlight&&window.__highlight(2);
 </script>
