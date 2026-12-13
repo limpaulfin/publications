@@ -109,7 +109,7 @@ h1,#planet-name{font-family:"Space Grotesk","Be Vietnam Pro",sans-serif}
 button{font-family:"Be Vietnam Pro",system-ui,sans-serif}
 .logo{width:44px;height:44px;vertical-align:-8px;filter:drop-shadow(0 0 10px rgba(111,183,255,.6))}
 
-/* v3.2.0 một màn hình ngang, đồ thị ưu tiên */
+/* v3.3.0 một màn hình ngang, đồ thị ưu tiên */
 .viz-row{display:grid;grid-template-columns:118px 1fr;gap:10px;align-items:center;margin:8px 0}
 #donut{width:118px;height:118px}
 .viz-bars{display:grid;gap:9px}
@@ -118,7 +118,7 @@ button{font-family:"Be Vietnam Pro",system-ui,sans-serif}
 .track{height:12px;border-radius:999px;background:rgba(255,255,255,.09);overflow:hidden}
 .track i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#37d67a,#ffd94d,#ff8a5c);transition:width .6s cubic-bezier(.2,.8,.2,1)}
 @media(min-width:900px){
- /* v3.2.0 cân bằng: ưu tiên một màn hình, thiếu chiều cao thì cuộn mượt, không khóa cứng, không overlap */
+ /* v3.3.0 cân bằng: ưu tiên một màn hình, thiếu chiều cao thì cuộn mượt, không khóa cứng, không overlap */
  html,body{height:auto;overflow-x:hidden;overflow-y:auto}
  body{display:block}
  header{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px 14px;padding:7px 14px 4px}
@@ -165,12 +165,20 @@ button{font-family:"Be Vietnam Pro",system-ui,sans-serif}
  .fact b{font-size:18px}
 }
 @media(max-width:899px){.viz-row{grid-template-columns:104px 1fr}#donut{width:104px;height:104px}}
+
+/* v3.3.0 nút QR rõ + overlay full màn hình */
+#btn-qr{background:linear-gradient(180deg,#ffd94d,#f59f00);color:#231600;border-color:#fff3bf;box-shadow:0 8px 28px rgba(245,159,0,.55)}
+#qr-overlay{position:fixed;inset:0;z-index:1000;background:rgba(2,6,18,.96);display:none;align-items:center;justify-content:center;flex-direction:column;gap:16px;padding:24px;text-align:center}
+#qr-overlay.open{display:flex}
+#qr-overlay img{width:min(82vmin,560px);height:auto;background:#fff;padding:18px;border-radius:24px;box-shadow:0 24px 80px rgba(0,0,0,.6)}
+#qr-overlay a{color:#fff;font-size:17px;word-break:break-all}
+#qr-close{position:absolute;top:18px;right:18px;width:52px;height:52px;border-radius:999px;font-size:26px;line-height:1;background:#e03131;border-color:#fff}
 </style>
 </head>
 <body>
 <header>
 <h1><svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="10" fill="#ffd94d"/><ellipse cx="32" cy="32" rx="26" ry="11" fill="none" stroke="#6fb7ff" stroke-width="3" transform="rotate(-18 32 32)"/><circle cx="52" cy="22" r="6" fill="#3a7bd5" stroke="#fff" stroke-width="2"/></svg> Hệ Mặt Trời tương tác</h1>
-<p class="sub">Buổi 8 · Vibe Coding · v3.2.0</p>
+<p class="sub">Buổi 8 · Vibe Coding · v3.3.0</p>
 <span class="badge">Dữ liệu minh họa</span>
 </header>
 <main>
@@ -185,6 +193,7 @@ button{font-family:"Be Vietnam Pro",system-ui,sans-serif}
 <button id="btn-earth" class="warn">🌍 Trái Đất</button>
 <button id="btn-overview" class="ghost">⟲ Toàn cảnh</button>
 <button id="btn-full" aria-label="Toàn màn hình">⛶ Full</button>
+<button id="btn-qr" type="button" aria-label="Hiện mã QR toàn màn hình">▦ QR</button>
 <button id="btn-play" class="ghost" aria-label="Phát hoặc tạm dừng">⏸</button>
 </div>
 <div class="chips" id="planet-chips" aria-label="Chọn nhanh hành tinh"></div>
@@ -818,6 +827,20 @@ const TEXTURES=[
 PLANETS.forEach((pl,i)=>{const b=document.createElement("button");b.className="ghost";b.textContent=pl.name;b.onclick=()=>selectPlanet(i);document.getElementById("planet-chips").appendChild(b);});
 selectPlanet(2,false);
 window.__highlight&&window.__highlight(2);
+</script>
+
+<div id="qr-overlay" role="dialog" aria-modal="true" aria-label="Mã QR mở demo hệ Mặt Trời">
+<button id="qr-close" type="button" aria-label="Đóng mã QR">✕</button>
+<img src="qr-demo-buoi-8.png" alt="Mã QR lớn mở demo hệ Mặt Trời Buổi 8">
+<a href="https://limpaulfin.github.io/publications/hoc-lieu/buoi-8-he-mat-troi/">https://limpaulfin.github.io/publications/hoc-lieu/buoi-8-he-mat-troi/</a>
+</div>
+<script>
+(function(){var o=document.getElementById('qr-overlay'),b=document.getElementById('btn-qr'),c=document.getElementById('qr-close');
+function open(){o.classList.add('open');c.focus();}
+function close(){o.classList.remove('open');b.focus();}
+b.addEventListener('click',open);c.addEventListener('click',close);
+o.addEventListener('click',function(e){if(e.target===o)close();});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&o.classList.contains('open'))close();});})();
 </script>
 </body>
 </html>
