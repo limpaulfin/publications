@@ -109,7 +109,7 @@ h1,#planet-name{font-family:"Space Grotesk","Be Vietnam Pro",sans-serif}
 button{font-family:"Be Vietnam Pro",system-ui,sans-serif}
 .logo{width:44px;height:44px;vertical-align:-8px;filter:drop-shadow(0 0 10px rgba(111,183,255,.6))}
 
-/* v3.4.0 một màn hình ngang, đồ thị ưu tiên */
+/* v3.5.0 một màn hình ngang, đồ thị ưu tiên */
 .viz-row{display:grid;grid-template-columns:118px 1fr;gap:10px;align-items:center;margin:8px 0}
 #donut{width:118px;height:118px}
 .viz-bars{display:grid;gap:9px}
@@ -118,7 +118,7 @@ button{font-family:"Be Vietnam Pro",system-ui,sans-serif}
 .track{height:12px;border-radius:999px;background:rgba(255,255,255,.09);overflow:hidden}
 .track i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#37d67a,#ffd94d,#ff8a5c);transition:width .6s cubic-bezier(.2,.8,.2,1)}
 @media(min-width:900px){
- /* v3.4.0 cân bằng: ưu tiên một màn hình, thiếu chiều cao thì cuộn mượt, không khóa cứng, không overlap */
+ /* v3.5.0 cân bằng: ưu tiên một màn hình, thiếu chiều cao thì cuộn mượt, không khóa cứng, không overlap */
  html,body{height:auto;overflow-x:hidden;overflow-y:auto}
  body{display:block}
  header{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px 14px;padding:7px 14px 4px}
@@ -166,7 +166,7 @@ button{font-family:"Be Vietnam Pro",system-ui,sans-serif}
 }
 @media(max-width:899px){.viz-row{grid-template-columns:104px 1fr}#donut{width:104px;height:104px}}
 
-/* v3.4.0 nút QR rõ + overlay full màn hình */
+/* v3.5.0 nút QR rõ + overlay full màn hình */
 #btn-qr{background:linear-gradient(180deg,#ffd94d,#f59f00);color:#231600;border-color:#fff3bf;box-shadow:0 8px 28px rgba(245,159,0,.55)}
 #qr-overlay{position:fixed;inset:0;z-index:1000;background:rgba(2,6,18,.96);display:none;align-items:center;justify-content:center;flex-direction:column;gap:16px;padding:24px;text-align:center}
 #qr-overlay.open{display:flex}
@@ -174,7 +174,7 @@ button{font-family:"Be Vietnam Pro",system-ui,sans-serif}
 #qr-overlay a{color:#fff;font-size:17px;word-break:break-all}
 #qr-close{position:absolute;top:18px;right:18px;width:52px;height:52px;border-radius:999px;font-size:26px;line-height:1;background:#e03131;border-color:#fff}
 
-/* v3.4.0 cảnh cao thêm, điều khiển một hàng, bỏ hàng tốc độ */
+/* v3.5.0 cảnh cao thêm, điều khiển một hàng, bỏ hàng tốc độ */
 .toolbar{display:flex;flex-wrap:nowrap;gap:5px;align-items:center;margin-top:7px;overflow-x:auto;overflow-y:hidden;padding-bottom:3px;scrollbar-width:thin}
 .toolbar button{flex:0 0 auto;min-height:36px;padding:4px 9px;font-size:12.5px;border-radius:999px;white-space:nowrap}
 .toolbar .chips{display:contents}
@@ -190,12 +190,40 @@ button{font-family:"Be Vietnam Pro",system-ui,sans-serif}
  #scene-wrap{height:clamp(350px,60dvh,520px);min-height:350px}
 }
 @media(max-width:899px){#scene-wrap{height:min(60dvh,560px);min-height:340px}}
+
+/* v3.5.0 nút điều khiển trên cảnh, dưới chỉ chip hành tinh */
+#scene-controls{position:absolute;top:8px;right:8px;z-index:15;display:flex;gap:5px;align-items:center;max-width:68%;overflow-x:auto;padding:2px;scrollbar-width:none}
+#scene-controls button{flex:0 0 auto;min-height:38px;min-width:42px;padding:4px 9px;border-radius:999px;font-size:13px;white-space:nowrap;background:rgba(8,20,48,.82);backdrop-filter:blur(8px)}
+#scene-controls #btn-earth{background:linear-gradient(180deg,#ff5c5c,#c81e1e)}
+#scene-controls #btn-qr{background:linear-gradient(180deg,#ffd94d,#f59f00);color:#231600}
+#guide{right:auto;max-width:31%;text-align:left}
+#clock{position:absolute;left:10px;bottom:8px;z-index:12;background:rgba(5,18,42,.72);border-radius:999px;padding:3px 9px;font-size:11.5px}
+#scene-wrap:fullscreen #btn-exit-full{display:block;top:54px;right:10px}
+#scene-wrap:fullscreen #guide{right:auto}
+.toolbar{justify-content:flex-start}
+@media(max-width:700px){#guide{max-width:42%;font-size:11px}#scene-controls{max-width:56%}#scene-controls button{min-width:38px;padding:4px 7px}}
+
+/* v3.5.0 audit panel: bỏ số lặp, đồ thị thay chữ, vùng an toàn nút nổi */
+.facts,#funfact,.compare-row{display:none!important}
+.vbar span{white-space:nowrap}
+.vbar{grid-template-columns:96px minmax(40px,1fr) 78px}
+.scale-note{font-size:10.5px;color:#8fa8cf;margin:2px 0 0;text-align:right}
+@media(max-width:1100px){#info{padding-right:62px}}
+#livechart{width:100%}
+
+/* v3.6.0 icon nhiều hơn chữ + vòng tự chuyển chỉ số */
+#metric-tabs button{font-size:13px;padding:5px 10px}
+#metric-tabs button .ic{font-size:19px;line-height:1;vertical-align:-3px;margin-right:4px}
+#metric-tabs button.on{animation:metricPulse 3.5s linear infinite}
+@keyframes metricPulse{0%{box-shadow:0 0 0 0 rgba(255,217,77,.0)}50%{box-shadow:0 0 18px 2px rgba(255,217,77,.55)}100%{box-shadow:0 0 0 0 rgba(255,217,77,0)}}
+.vbar span{font-size:13px}
+#btn-prev,#btn-next{min-width:52px;font-size:19px}
 </style>
 </head>
 <body>
 <header>
 <h1><svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="10" fill="#ffd94d"/><ellipse cx="32" cy="32" rx="26" ry="11" fill="none" stroke="#6fb7ff" stroke-width="3" transform="rotate(-18 32 32)"/><circle cx="52" cy="22" r="6" fill="#3a7bd5" stroke="#fff" stroke-width="2"/></svg> Hệ Mặt Trời tương tác</h1>
-<p class="sub">Buổi 8 · Vibe Coding · v3.4.0</p>
+<p class="sub">Buổi 8 · Vibe Coding · v3.6.0</p>
 <span class="badge">Dữ liệu minh họa</span>
 </header>
 <main>
@@ -203,25 +231,28 @@ button{font-family:"Be Vietnam Pro",system-ui,sans-serif}
 <div id="scene-wrap">
 <div id="scene" tabindex="0" aria-label="Cảnh 3D hệ Mặt Trời. Phím 1 tới 8 chọn hành tinh, phím mũi tên xoay cảnh, dấu cộng trừ phóng to thu nhỏ."></div>
 <div id="guide">👆 Chạm hành tinh · Kéo xoay · Chụm zoom</div>
+<div id="scene-controls" aria-label="Điều khiển trên cảnh">
+<button id="btn-earth" class="warn" aria-label="Tập trung Trái Đất" title="Trái Đất">🌍</button>
+<button id="btn-overview" class="ghost" aria-label="Toàn cảnh đặt lại zoom" title="Toàn cảnh · Đặt lại zoom">⟲</button>
+<button id="btn-qr" type="button" aria-label="Hiện mã QR toàn màn hình" title="Mã QR">▦ QR</button>
+<button id="btn-sound" class="ghost" aria-label="Âm thanh bật tắt" title="Âm thanh">🔇</button>
+<button id="btn-full" aria-label="Toàn màn hình" title="Toàn màn hình">⛶</button>
+<button id="btn-play" class="ghost" aria-label="Phát hoặc tạm dừng" title="Phát / tạm dừng">⏸</button>
+<button id="btn-speed" class="ghost" aria-label="Đổi tốc độ thời gian" title="Tốc độ">⚡10x</button>
+<button id="btn-now" class="ghost" aria-label="Về hôm nay" title="Hôm nay">⌂</button>
+</div>
+<span id="clock"></span>
 <button id="btn-exit-full" type="button">✕ Thoát toàn màn hình (Esc)</button>
 <div id="nogl">Trình duyệt hoặc thiết bị chưa hỗ trợ WebGL nên cảnh 3D chưa hiển thị được. Hãy thử mở bằng Safari hoặc Chrome phiên bản mới. Thẻ thông tin và đồ thị bên cạnh vẫn dùng được.</div>
 </div>
-<div class="toolbar" aria-label="Điều khiển demo">
-<button id="btn-earth" class="warn">🌍 Trái Đất</button>
-<button id="btn-overview" class="ghost">⟲ Toàn cảnh</button>
-<button id="btn-full" aria-label="Toàn màn hình">⛶ Full</button>
-<button id="btn-qr" type="button" aria-label="Hiện mã QR toàn màn hình">▦ QR</button>
-<button id="btn-play" class="ghost" aria-label="Phát hoặc tạm dừng">⏸</button>
-<button id="btn-speed" class="ghost" aria-label="Đổi tốc độ thời gian">⚡10x</button>
-<button id="btn-now" class="ghost" aria-label="Về hôm nay">⌂</button>
-<span id="clock"></span>
-<div class="chips" id="planet-chips" aria-label="Chọn nhanh hành tinh"></div>
+
+<div class="toolbar" aria-label="Chọn nhanh hành tinh">
+<div class="chips" id="planet-chips"></div>
 </div>
 <div class="slider-row">
 <label for="time-slider">⏱</label>
 <input type="range" id="time-slider" min="-1826" max="1826" step="1" value="0" aria-label="Kéo để tua thời gian mô phỏng, đơn vị ngày">
 </div>
-
 </section>
 <section class="card" id="info">
 <h2><span id="planet-dot"></span><span id="planet-name">Trái Đất</span></h2>
@@ -239,27 +270,26 @@ button{font-family:"Be Vietnam Pro",system-ui,sans-serif}
 <svg id="donut" role="img" aria-label="Vòng tròn góc vị trí hành tinh"></svg>
 <div class="viz-bars">
 <div class="vbar"><span>🚀 Tốc độ</span><div class="track"><i id="bar-speed"></i></div><b id="bar-speed-v"></b></div>
-<div class="vbar"><span>📏 Khoảng cách</span><div class="track"><i id="bar-dist"></i></div><b id="bar-dist-v"></b></div>
+<div class="vbar"><span>↔ Khoảng cách</span><div class="track"><i id="bar-dist"></i></div><b id="bar-dist-v"></b></div>
 <div class="vbar"><span>🌡️ Nhiệt độ</span><div class="track"><i id="bar-temp"></i></div><b id="bar-temp-v"></b></div>
 </div>
-</div>
+<p class="scale-note">Thanh tốc độ so với 47,4 km/s · khoảng cách thang log · nhiệt độ -200 tới 464 °C</p></div>
 <div id="funfact"></div>
 <div class="controls">
-<button id="btn-prev" class="ghost">← Trước</button>
-<button id="btn-next">Tiếp →</button>
-<button id="btn-sound" class="ghost" aria-label="Âm thanh bật tắt">🔇</button>
+<button id="btn-prev" class="ghost" aria-label="Hành tinh trước" title="Trước">←</button>
+<button id="btn-next" aria-label="Hành tinh tiếp" title="Tiếp">→</button>
 </div>
-<h3 class="sec">📈 Góc vị trí · realtime</h3>
-<svg id="livechart" role="img" aria-label="Đồ thị chạy thời gian thực góc vị trí hành tinh đang chọn"></svg>
+<h3 class="sec">🛰 Quỹ đạo nhìn từ trên · realtime</h3>
+<svg id="livechart" role="img" aria-label="Bản đồ quỹ đạo nhìn từ trên, vị trí 8 hành tinh cập nhật thời gian thực"></svg>
 <h3 class="sec" id="chart-title">📊 So sánh</h3>
 <div class="tabs" id="metric-tabs">
-<button data-metric="dia" class="on">Đường kính</button>
-<button data-metric="dist" class="ghost">Khoảng cách</button>
-<button data-metric="period" class="ghost">Chu kỳ</button>
-<button data-metric="temp" class="ghost">Nhiệt độ</button>
-<button data-metric="moons" class="ghost">Vệ tinh</button>
+<button data-metric="dia" class="on" aria-label="Đường kính"><span class="ic">⌀</span>Đường kính</button>
+<button data-metric="dist" class="ghost" aria-label="Khoảng cách"><span class="ic">↔</span>Khoảng cách</button>
+<button data-metric="period" class="ghost" aria-label="Chu kỳ"><span class="ic">🔄</span>Chu kỳ</button>
+<button data-metric="temp" class="ghost" aria-label="Nhiệt độ"><span class="ic">🌡️</span>Nhiệt</button>
+<button data-metric="moons" class="ghost" aria-label="Vệ tinh"><span class="ic">🌙</span>Vệ tinh</button>
 </div>
-<div class="controls">
+<div class="controls compare-row">
 <label for="compare" style="font-weight:700;color:#bcd9ff">⚖</label>
 <select id="compare" aria-label="Chọn hành tinh thứ hai để so sánh"></select>
 </div>
@@ -363,7 +393,7 @@ $("btn-full").onclick=()=>{
 };
 $("btn-exit-full").onclick=()=>{if(document.fullscreenElement)document.exitFullscreen();};
 document.addEventListener("fullscreenchange",()=>{
-  $("btn-full").textContent=document.fullscreenElement?"⛶ Thoát toàn màn hình (Esc)":"⛶ Full";
+  $("btn-full").textContent=document.fullscreenElement?"✕":"⛶";
 });
 $("btn-play").onclick=()=>{
   playing=!playing;
@@ -377,13 +407,21 @@ $("btn-speed").onclick=()=>{
 };
 $("btn-now").onclick=()=>{simDays=0;$("time-slider").value=0;};
 $("time-slider").addEventListener("input",e=>{simDays=+e.target.value;});
+const METRIC_ORDER=["dia","dist","period","temp","moons"];
+let metricPauseUntil=0;
+function setMetric(m){
+  metric=m;
+  document.querySelectorAll("#metric-tabs button").forEach(x=>x.className=x.dataset.metric===m?"on":"ghost");
+  drawChart(true);
+}
 document.querySelectorAll("#metric-tabs button").forEach(b=>{
-  b.onclick=()=>{
-    metric=b.dataset.metric;
-    document.querySelectorAll("#metric-tabs button").forEach(x=>x.className=x===b?"on":"ghost");
-    drawChart(true);
-  };
+  b.onclick=()=>{metricPauseUntil=Date.now()+12000;setMetric(b.dataset.metric);};
 });
+// Tự chuyển vòng chỉ số mỗi 3,5 giây, chạm chip dừng 12 giây rồi tiếp tục
+setInterval(()=>{
+  if(document.hidden||reduced||Date.now()<metricPauseUntil)return;
+  setMetric(METRIC_ORDER[(METRIC_ORDER.indexOf(metric)+1)%METRIC_ORDER.length]);
+},3500);
 document.addEventListener("keydown",e=>{
   if(e.target.tagName==="INPUT"||e.target.tagName==="SELECT")return;
   if(e.key>="1"&&e.key<="8")selectPlanet(+e.key-1);
@@ -396,7 +434,7 @@ document.addEventListener("keydown",e=>{
 let chartBuilt=false;
 function drawChart(animate){
   const M=METRICS[metric];
-  $("chart-title").textContent="So sánh: "+M.label;
+  $("chart-title").textContent="📊 "+M.label+(M.log?" · thang log":"");
   const svg=d3.select("#chart");
   const W=Math.max(280,$("info").clientWidth-28),H=window.innerWidth>=900?196:260,m={t:14,r:8,b:42,l:46};
   svg.attr("viewBox",`0 0 ${W} ${H}`);
@@ -416,14 +454,14 @@ function drawChart(animate){
     chartBuilt=true;
   }
   svg.select(".xaxis").attr("transform",`translate(0,${H-m.b})`)
-    .call(d3.axisBottom(x)).selectAll("text")
+    .call(d3.axisBottom(x).tickFormat(n=>({"Sao Thủy":"Thủy","Sao Kim":"Kim","Trái Đất":"Trái Đất","Sao Hỏa":"Hỏa","Sao Mộc":"Mộc","Sao Thổ":"Thổ","Sao Thiên Vương":"Thiên Vương","Sao Hải Vương":"Hải Vương"})[n]||n)).selectAll("text")
     .attr("transform","rotate(-32)").style("text-anchor","end");
   svg.select(".yaxis").attr("transform",`translate(${m.l},0)`)
     .transition().duration(animate&&!reduced?550:0)
     .call(d3.axisLeft(y).ticks(4,"~s"));
   const bars=svg.selectAll("rect.bar").data(PLANETS,d=>d.name);
   bars.join("rect")
-    .attr("class",(d,i)=>"bar"+(i===selected?" sel":i===compareIdx?" cmp":""))
+    .attr("class",(d,i)=>"bar"+(i===selected?" sel":""))
     .attr("x",d=>x(d.name)).attr("width",x.bandwidth()).attr("rx",4)
     .on("click",(e,d)=>selectPlanet(PLANETS.indexOf(d)))
     .on("pointerdown",(e,d)=>{
@@ -448,27 +486,29 @@ function drawChart(animate){
 const liveHistory=[];
 function drawLive(angleDeg){
   const svg=d3.select("#livechart");
-  const W=Math.max(280,$("info").clientWidth-28),H=window.innerWidth>=900?104:130,m={t:8,r:10,b:20,l:38};
-  svg.attr("viewBox",`0 0 ${W} ${H}`);
-  const x=d3.scaleLinear().domain([0,Math.max(30,liveHistory.length-1)]).range([m.l,W-m.r]);
-  const y=d3.scaleLinear().domain([0,360]).range([H-m.b,m.t]);
-  svg.selectAll("*").remove();
-  svg.append("g").attr("class","axis").attr("transform",`translate(${m.l},0)`)
-    .call(d3.axisLeft(y).ticks(4).tickFormat(d=>d+"°"));
-  svg.append("g").attr("class","axis").attr("transform",`translate(0,${H-m.b})`)
-    .call(d3.axisBottom(x).ticks(4).tickFormat(()=> ""));
-  const line=d3.line().x((d,i)=>x(i)).y(d=>y(d)).curve(d3.curveMonotoneX);
-  svg.append("path").datum(liveHistory).attr("fill","none")
-    .attr("stroke","#e03131").attr("stroke-width",2.5).attr("d",line);
-  if(liveHistory.length){
-    svg.append("circle")
-      .attr("cx",x(liveHistory.length-1)).attr("cy",y(angleDeg)).attr("r",4.5)
-      .attr("fill","#e03131").attr("stroke","#fff").attr("stroke-width",2);
-    svg.append("text")
-      .attr("x",Math.min(W-70,x(liveHistory.length-1)+8)).attr("y",Math.max(16,y(angleDeg)-8))
-      .style("font-size","12px").style("font-weight","800").style("fill","#ff8a8a")
-      .text(PLANETS[selected].name+" "+Math.round(angleDeg)+"°");
-  }
+  const W=Math.max(280,$("info").clientWidth-90),H=window.innerWidth>=900?104:130;
+  svg.attr("viewBox",`0 0 ${W} ${H}`);svg.selectAll("*").remove();
+  const cx=W/2,cy=H/2+4,maxRx=W/2-34,maxRy=H/2-14;
+  const baseDays=epoch/86400000;
+  svg.append("circle").attr("cx",cx).attr("cy",cy).attr("r",7).attr("fill","#ffd94d").attr("stroke","#fff2b0").attr("stroke-width",2);
+  PLANETS.forEach((p,i)=>{
+    const k=(Math.log10(p.dist)-Math.log10(57.9))/(Math.log10(4495)-Math.log10(57.9));
+    const rx=26+k*(maxRx-26),ry=8+k*(maxRy-8);
+    const ang=p.phase+((baseDays+simDays)/p.period)*Math.PI*2;
+    const x=cx+rx*Math.cos(ang),y=cy+ry*Math.sin(ang);
+    svg.append("ellipse").attr("cx",cx).attr("cy",cy).attr("rx",rx).attr("ry",ry)
+      .attr("fill","none").attr("stroke",i===selected?"rgba(255,217,77,.75)":"rgba(130,170,255,.20)")
+      .attr("stroke-width",i===selected?1.8:1);
+    if(i===selected){
+      svg.append("circle").attr("cx",x).attr("cy",y).attr("r",11).attr("fill","none").attr("stroke","#ffd94d").attr("stroke-width",2);
+      svg.append("text").attr("x",Math.max(34,Math.min(W-34,x))).attr("y",y<cy?y-15:y+22)
+        .attr("text-anchor","middle").style("font-size","12px").style("font-weight","800").style("fill","#ffe27a")
+        .text(p.name+" "+Math.round(angleDeg)+"°");
+    }
+    svg.append("circle").attr("cx",x).attr("cy",y).attr("r",i===selected?6:3.6)
+      .attr("fill",p.css).attr("stroke","#fff").attr("stroke-width",1.2)
+      .style("cursor","pointer").on("click",()=>selectPlanet(i));
+  });
   drawDonut(angleDeg);
 }
 
