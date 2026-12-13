@@ -42,15 +42,30 @@
     <div class="card-body">
       <h2>Buổi 8 - Hệ Mặt Trời tương tác v3.1 một màn hình đồ thị D3</h2>
       <p class="date"><time datetime="2026-12-14">Buổi 8 ngày 14/12/2026</time></p>
-      <p>Bản v3.1 một màn hình đồ thị D3 một màn hình, biểu đồ D3.js animation, âm thanh, zoom theo khu vực, Tập trung Trái Đất xem Mặt Trăng, toàn màn hình.</p>
+      <p>Bản v3.1 một màn hình, biểu đồ D3.js animation, âm thanh, zoom theo khu vực, Tập trung Trái Đất xem Mặt Trăng, toàn màn hình.</p>
       <a class="btn" href="hoc-lieu/buoi-8-he-mat-troi/">Mở demo</a>
       <a class="btn secondary" href="https://drive.google.com/drive/folders/1dLIdf9P02lGwl-8N-35VmAQc3MDCs920" target="_blank" rel="noopener noreferrer">Thư mục học liệu Buổi 8 trên Drive</a>
       <div style="margin-top:1.25rem;text-align:center">
-        <img src="hoc-lieu/qr-demo-buoi-8.png" alt="Mã QR mở demo hệ Mặt Trời Buổi 8" style="width:180px;max-width:60%;margin:0 auto">
-        <p>Quét mã QR mở demo<br><a href="https://limpaulfin.github.io/publications/hoc-lieu/buoi-8-he-mat-troi/">https://limpaulfin.github.io/publications/hoc-lieu/buoi-8-he-mat-troi/</a></p>
+        <img id="qrThumb" src="hoc-lieu/qr-demo-buoi-8.png" alt="Mã QR mở demo hệ Mặt Trời Buổi 8" style="width:180px;max-width:60%;margin:0 auto">
+        <p>Bấm mã QR để hiện lớn toàn màn hình cho người khác quét<br><a href="https://limpaulfin.github.io/publications/hoc-lieu/buoi-8-he-mat-troi/">https://limpaulfin.github.io/publications/hoc-lieu/buoi-8-he-mat-troi/</a></p>
       </div>
     </div>
   </article>
   <footer>© 2026 Lâm Thanh Phong · Tiến sĩ Trần Việt Tâm. Học liệu Buổi 8, Kỹ năng ứng dụng AI trong học tập và nghiên cứu.</footer>
+
+<div id="qrOverlay" hidden style="position:fixed;inset:0;background:rgba(3,6,18,.94);z-index:9999;display:none;align-items:center;justify-content:center;flex-direction:column;gap:18px;padding:24px;text-align:center">
+  <button id="qrClose" aria-label="Đóng mã QR" style="position:absolute;top:18px;right:18px;font-size:28px;line-height:1;border:0;border-radius:999px;width:52px;height:52px;cursor:pointer">✕</button>
+  <img src="hoc-lieu/qr-demo-buoi-8.png" alt="Mã QR lớn mở demo hệ Mặt Trời Buổi 8" style="width:min(82vmin,560px);height:auto;background:#fff;padding:18px;border-radius:24px">
+  <a href="https://limpaulfin.github.io/publications/hoc-lieu/buoi-8-he-mat-troi/" style="color:#fff;font-size:18px;word-break:break-all">https://limpaulfin.github.io/publications/hoc-lieu/buoi-8-he-mat-troi/</a>
+</div>
+<script>
+(function(){var o=document.getElementById('qrOverlay'),q=document.getElementById('qrThumb'),c=document.getElementById('qrClose');
+function open(){o.hidden=false;o.style.display='flex';}
+function close(){o.hidden=true;o.style.display='none';}
+if(q){q.style.cursor='zoom-in';q.title='Bấm để hiện mã QR lớn';q.addEventListener('click',open);}
+if(c)c.addEventListener('click',close);
+o.addEventListener('click',function(e){if(e.target===o)close();});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});})();
+</script>
 </body>
 </html>
