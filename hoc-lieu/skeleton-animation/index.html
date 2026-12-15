@@ -132,11 +132,11 @@ loader.load('./skeleton.glb',gltf=>{
   dot(G['th'+S],P['knee_'+s].clone().sub(P['hip_'+s]),0.015,0xff2a1a);
   dot(G['sh'+S],P['ankle_'+s].clone().sub(P['knee_'+s]),0.011,0xffa500);
  }
- window.__grid=new THREE.GridHelper(H*2.4,24,0xd8c9a3,0x5a4632);window.__grid.position.y=-H/2;scene.add(window.__grid);
+ window.__grid=new THREE.GridHelper(H*2.4,24,0x0077ff,0x00c853);window.__grid.position.y=-H/2;scene.add(window.__grid);
  const axes=new THREE.AxesHelper(H*0.35);axes.position.set(-H*0.55,-H/2,0);scene.add(axes);
  window.__G=G;window.__assigned=assigned;ready=true;
  const dist=(H/2)/Math.tan(camera.fov*Math.PI/360)*1.34;
- camera.position.set(dist*0.38,dist*0.08,dist*0.92);controls.target.set(0,0,0);controls.update();
+ camera.position.set(dist*0.25,dist*0.05,dist*0.97);controls.target.set(0,0,0);controls.update();
  document.getElementById('status-top').textContent='Đã tải khung xương người thật: '+assigned+' mesh xương gắn theo nhóm chi, chấm khớp đỏ cam tại vai, khuỷu, cổ tay, hông, gối, cổ chân, cổ. Bấm nút tư thế: xương xoay quanh khớp, chuyển động bằng lò xo giảm chấn có quán tính.';
 },xhr=>{if(xhr.total)document.getElementById('status-top').textContent='Đang tải '+Math.round(xhr.loaded/xhr.total*100)+'%';},
 e=>{document.getElementById('status-top').textContent='Không tải được mô hình: '+e.message;});
@@ -174,7 +174,7 @@ groups:window.__G?Object.entries(window.__G).map(([name,g])=>{const p=new (g.pos
 dom:{nodeCount:document.querySelectorAll('*').length},status:document.getElementById('status-top')?.textContent,mode:document.querySelector('#buttons button.on')?.textContent,errors:(window.__errors||[]).slice(-50),logs:window.__logs||[]};}
 document.getElementById('dbg-download').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(buildDebug(),null,2)],{type:'application/json'}));a.download='skeleton-debug-'+Date.now()+'.json';a.click();};
 document.getElementById('dbg-push').onclick=async()=>{const txt=JSON.stringify(buildDebug(),null,2),file=new File([txt],'skeleton-debug-'+Date.now()+'.json',{type:'application/json'});
-try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'Skeleton debug log',text:'Debug log kèm vị trí không gian khớp và nút'});return;}}catch(e){if(e.name==='AbortError')return;}
+try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file]});return;}}catch(e){if(e.name==='AbortError')return;}
 try{await navigator.clipboard.writeText(txt.slice(0,250000));alert('Đã copy log kèm vị trí không gian.');return;}catch(e){}
 const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'application/json'}));a.download=file.name;a.click();};
 let deoOn=false;document.getElementById('dbg-deo').onclick=()=>{deoOn=!deoOn;document.getElementById('deo-badge').textContent=deoOn?'BẬT':'TẮT';document.querySelectorAll('.deo-label').forEach(e=>e.remove());if(deoOn)document.querySelectorAll('button,h2,#app,#status').forEach((el,i)=>{const r=el.getBoundingClientRect(),d=document.createElement('div');d.className='deo-label';d.textContent='deo-'+i+' '+(el.id||el.tagName);d.style.left=r.left+'px';d.style.top=r.top+'px';document.body.appendChild(d);});};
