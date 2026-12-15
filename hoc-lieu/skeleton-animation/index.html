@@ -1,11 +1,11 @@
 <!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Skeleton Animation — khung xương người thật</title>
 <style>body{margin:0;background:#111;color:#f2ead6;font-family:system-ui,sans-serif;text-align:center}
-#app{width:100vw;height:58vh}body{padding-bottom:76px}.small{font-size:13px;padding:8px;line-height:1.5}
+#app{width:100vw;height:50vh}body{padding-bottom:76px}.small{font-size:13px;padding:8px;line-height:1.5}
 #buttons{padding:10px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
 #buttons button{font-size:16px;padding:10px 16px;border-radius:999px;border:1px solid #d8c9a3;background:#2a1608;color:#f2ead6}
 #buttons button.on{background:#8a2b12}</style>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="importmap">{"imports":{"three":"./three.module.js","three/addons/loaders/GLTFLoader.js":"./GLTFLoader.js","three/addons/loaders/DRACOLoader.js":"./DRACOLoader.js","three/addons/controls/OrbitControls.js":"./OrbitControls.js"}}</script>
 </head><body><h2>🦴 Khung xương người thật</h2>
 <div class="small">Mô hình giải phẫu Z-Anatomy / BodyParts3D, CC BY-SA 4.0, © The Database Center for Life Science. Hiển thị bằng three.js. Xương được gắn theo nhóm chi và xoay quanh khớp thật; chấm đỏ cam nằm tại khớp và đi theo xương. Kéo để xoay, cuộn hoặc chụm để phóng.</div>
 <div id="app"></div>
@@ -25,7 +25,7 @@ const controls=new OrbitControls(camera,renderer.domElement);
 scene.add(new THREE.AmbientLight(0xffffff,1.6));
 const key=new THREE.DirectionalLight(0xffffff,2.4);key.position.set(2,3,4);scene.add(key);
 const fill=new THREE.DirectionalLight(0xffe0b3,1.1);fill.position.set(-3,1,-2);scene.add(fill);
-const draco=new DRACOLoader();draco.setDecoderPath('https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/libs/draco/gltf/');
+const draco=new DRACOLoader();draco.setDecoderPath('./libs/draco/gltf/');
 const loader=new GLTFLoader();loader.setDRACOLoader(draco);
 let mode='idle',t0=performance.now(),H=1,ready=false;
 const J={}; // joint angle state {x:angle,v:velocity}
