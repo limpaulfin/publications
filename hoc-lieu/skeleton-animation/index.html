@@ -26,9 +26,13 @@ loader.load('https://raw.githubusercontent.com/JMK712/human-anatomy-online/e13af
  model.traverse(o=>{if(o.isMesh){meshes++;o.material=new THREE.MeshStandardMaterial({color:0xe8dcc0,roughness:0.65,metalness:0.02});}});
  const box=new THREE.Box3().setFromObject(model),size=box.getSize(new THREE.Vector3()),center=box.getCenter(new THREE.Vector3());
  model.position.sub(center);scene.add(model);
+ const H=size.y,W=size.x,jointMat=new THREE.MeshBasicMaterial({color:0xff2a1a}),jointMat2=new THREE.MeshBasicMaterial({color:0xffa500});
+ const joints=[['hàm',0,0.905,0],['cổ',0,0.875,0],['vai trái',-0.16,0.825,0],['vai phải',0.16,0.825,0],['khuỷu trái',-0.205,0.63,0],['khuỷu phải',0.205,0.63,0],['cổ tay trái',-0.235,0.485,0],['cổ tay phải',0.235,0.485,0],['hông trái',-0.085,0.53,0],['hông phải',0.085,0.53,0],['gối trái',-0.075,0.285,0],['gối phải',0.075,0.285,0],['cổ chân trái',-0.07,0.045,0],['cổ chân phải',0.07,0.045,0],['ức đòn trái',-0.045,0.835,0],['ức đòn phải',0.045,0.835,0]];
+ joints.forEach((j,i)=>{const r=(j[0].includes('vai')||j[0].includes('hông')||j[0].includes('gối'))?0.016:0.012;const m=new THREE.Mesh(new THREE.SphereGeometry(H*r,20,20),i%2?jointMat2:jointMat);m.position.set(j[1]*H,(j[2]-0.5)*H,j[3]*H+H*0.018);m.name='khớp '+j[0];scene.add(m);});
+ for(let i=0;i<24;i++){const y=(0.84-i*0.0145-0.5)*H;const m=new THREE.Mesh(new THREE.SphereGeometry(H*0.007,14,14),jointMat2);m.position.set(0,y,H*0.012);scene.add(m);}
  const maxDim=Math.max(size.x,size.y,size.z);
  camera.position.set(0,0,maxDim*2.05);controls.target.set(0,0,0);controls.update();
- document.getElementById('status').textContent='Đã tải khung xương người thật: '+meshes+' mesh xương giải phẫu, gồm hộp sọ Cranium, xương trán, đỉnh, chẩm, thái dương, hàm trên và hàm dưới. Nguồn Z-Anatomy / BodyParts3D CC BY-SA 4.0.';
+ document.getElementById('status').textContent='Đã tải khung xương người thật: '+meshes+' mesh xương giải phẫu, khớp tô đỏ cam ngay tại vị trí khớp, gồm hộp sọ Cranium, xương trán, đỉnh, chẩm, thái dương, hàm trên và hàm dưới. Nguồn Z-Anatomy / BodyParts3D CC BY-SA 4.0.';
 },xhr=>{if(xhr.total)document.getElementById('status').textContent='Đang tải '+Math.round(xhr.loaded/xhr.total*100)+'%';},
 e=>{document.getElementById('status').textContent='Không tải được mô hình: '+e.message;});
 function animate(){requestAnimationFrame(animate);controls.update();renderer.render(scene,camera);}
