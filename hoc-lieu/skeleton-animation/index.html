@@ -1,14 +1,15 @@
 <!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Skeleton Animation — khung xương người thật</title>
 <style>body{margin:0;background:#111;color:#f2ead6;font-family:system-ui,sans-serif;text-align:center}
-#app{width:100vw;height:42vh}body{padding-bottom:150px}.small{font-size:13px;padding:8px;line-height:1.5}
+#app{width:100vw;height:42vh}body{padding-bottom:12px}.small{font-size:13px;padding:8px;line-height:1.5}
 #buttons{padding:10px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
 #buttons button{font-size:16px;padding:10px 16px;border-radius:999px;border:1px solid #d8c9a3;background:#2a1608;color:#f2ead6}
 #buttons button.on{background:#8a2b12}</style>
 <script type="importmap">{"imports":{"three":"./three.module.js","three/addons/loaders/GLTFLoader.js":"./GLTFLoader.js","three/addons/loaders/DRACOLoader.js":"./DRACOLoader.js","three/addons/controls/OrbitControls.js":"./OrbitControls.js"}}</script>
 </head><body><h2>🦴 Khung xương người thật</h2>
 <div class="small">Z-Anatomy / BodyParts3D · CC BY-SA 4.0</div>
-<div class="small" id="status-top">Đang tải khung xương người thật…</div><div id="app"></div>
+<div id="debugtrio" style="background:#1c0d04;padding:8px;display:flex;gap:8px;justify-content:center;z-index:99">
+<button id="dbg-download">🐞 Tải debug JSON</button><button id="dbg-push">⬆️ Push log</button><button id="dbg-deo">🫆 DEO <span id="deo-badge">TẮT</span></button></div><div class="small" id="status-top">Đang tải khung xương người thật…</div><div id="app"></div>
 <div id="buttons">
 <button data-mode="idle" class="on">Đứng</button><button data-mode="walk">Đi</button><button data-mode="lie">Nằm</button><button data-mode="sit">Ngồi</button><button data-mode="bend">Cúi</button><button data-mode="arm">Giơ tay</button><button data-mode="head">Quay đầu</button><button data-mode="squat">Xổm</button><button data-mode="kneel">Quỳ</button><button data-mode="reach">Vươn trước</button><button data-mode="twist">Xoay người</button><button data-mode="step">Bước lên</button><button data-mode="lamp">Cúi nhìn đèn</button><button data-mode="lookup">Ngẩng đầu</button><button data-mode="akimbo">Chống nạnh</button></div>
 <div class="small" id="status" hidden></div>
@@ -160,11 +161,10 @@ function animate(){requestAnimationFrame(animate);
   G.thR.rotation.x=J.thR.a;G.shR.rotation.x=J.shR.a;G.ftR.rotation.x=J.ftR.a;
   root.position.y=J.rootY.a*H;root.position.x=J.rootX.a*H;root.rotation.z=J.rootZ.a;if(G.pelvis)G.pelvis.rotation.y=J.pelvisY.a;
  }
- controls.update();if(window.__grid&&mode==='walk')window.__grid.position.z=((performance.now()/1000*H*0.42)%(H*0.1));renderer.render(scene,camera);}
+ controls.update();if(window.__grid&&mode==='walk')window.__grid.position.z=-((performance.now()/1000*H*0.42)%(H*0.1));renderer.render(scene,camera);}
 animate();
 addEventListener('resize',()=>{camera.aspect=app.clientWidth/app.clientHeight;camera.updateProjectionMatrix();renderer.setSize(app.clientWidth,app.clientHeight);});
-</script><div id="debugtrio" style="position:fixed;left:0;right:0;bottom:0;background:#1c0d04;padding:8px;display:flex;gap:8px;justify-content:center;z-index:99">
-<button id="dbg-download">🐞 Tải debug JSON</button><button id="dbg-push">⬆️ Push log</button><button id="dbg-deo">🫆 DEO <span id="deo-badge">TẮT</span></button></div>
+</script>
 <style>#debugtrio button{min-height:48px;font-size:15px;padding:10px 14px;border-radius:999px;border:1px solid #d8c9a3;background:#2a1608;color:#f2ead6}.deo-label{position:fixed;z-index:2147483000;background:#ff0;color:#000;font-size:10px;padding:1px 4px;pointer-events:none}</style>
 <script>
 window.__errors=[];window.__logs=[];addEventListener("error",e=>{if(window.__errors.length<200)window.__errors.push({t:new Date().toISOString(),message:e.message,source:e.filename,line:e.lineno});});addEventListener("unhandledrejection",e=>window.__errors.push({t:new Date().toISOString(),message:String(e.reason)}));
