@@ -10,7 +10,7 @@
 <div class="small">Mô hình giải phẫu Z-Anatomy / BodyParts3D, CC BY-SA 4.0, © The Database Center for Life Science. Hiển thị bằng three.js. Xương được gắn theo nhóm chi và xoay quanh khớp thật; chấm đỏ cam nằm tại khớp và đi theo xương. Kéo để xoay, cuộn hoặc chụm để phóng.</div>
 <div id="app"></div>
 <div id="buttons">
-<button data-mode="idle" class="on">Đứng</button><button data-mode="walk">Đi</button><button data-mode="lie">Nằm</button><button data-mode="sit">Ngồi</button><button data-mode="bend">Cúi</button><button data-mode="arm">Giơ tay</button><button data-mode="head">Quay đầu</button><button data-mode="squat">Xổm</button><button data-mode="kneel">Quỳ</button></div>
+<button data-mode="idle" class="on">Đứng</button><button data-mode="walk">Đi</button><button data-mode="lie">Nằm</button><button data-mode="sit">Ngồi</button><button data-mode="bend">Cúi</button><button data-mode="arm">Giơ tay</button><button data-mode="head">Quay đầu</button><button data-mode="squat">Xổm</button><button data-mode="kneel">Quỳ</button><button data-mode="reach">Vươn trước</button><button data-mode="twist">Xoay người</button><button data-mode="step">Bước lên</button><button data-mode="lamp">Cúi nhìn đèn</button><button data-mode="lookup">Ngẩng đầu</button><button data-mode="akimbo">Chống nạnh</button></div>
 <div class="small" id="status">Đang tải khung xương người thật…</div>
 <script type="module">
 import * as THREE from 'three';
@@ -46,6 +46,12 @@ function targets(t){
  if(mode==='head'){T.headY=0.75*Math.sin(t*1.8);T.headX=0.12*Math.sin(t*0.9);}
  if(mode==='squat'){T.thL=T.thR=-1.9;T.shL=T.shR=2.0;T.ftL=T.ftR=-0.35;T.torso=0.7;T.rootY=-0.30;T.uaLx=T.uaRx=-1.3;T.headX=-0.3;}
  if(mode==='kneel'){T.thL=T.thR=-0.12;T.shL=T.shR=1.65;T.ftL=T.ftR=-1.1;T.rootY=-0.27;T.torso=0.05;T.faL=T.faR=-0.3;}
+ if(mode==='reach'){T.torso=0.35;T.uaLx=T.uaRx=-1.5;T.faL=T.faR=-0.1;T.headX=-0.2;}
+ if(mode==='twist'){T.headY=0.6*Math.sin(t*1.4);T.uaLx=0.5*Math.sin(t*1.4);T.uaRx=-0.5*Math.sin(t*1.4);T.faL=T.faR=-0.5;}
+ if(mode==='step'){T.thL=-1.2;T.shL=1.5;T.ftL=-0.3;T.thR=0.15;T.torso=0.15;T.uaRx=-0.6;T.faR=-0.8;T.rootY=-0.05;}
+ if(mode==='lamp'){T.torso=0.45;T.headX=0.35;T.uaRx=-0.7;T.faR=-1.0;T.uaLx=0.2;}
+ if(mode==='lookup'){T.torso=-0.18;T.headX=-0.55;T.uaLz=0.3;T.uaRz=-0.3;}
+ if(mode==='akimbo'){T.uaLz=0.85;T.uaRz=-0.85;T.faL=T.faR=-1.9;T.headY=0.15*Math.sin(t*1.2);}
  return T;
 }
 loader.load('https://raw.githubusercontent.com/JMK712/human-anatomy-online/e13af7f4dfbe3336b7b588b8458805cd2971ef4e/public/models/skeleton.glb',gltf=>{
@@ -151,4 +157,18 @@ function animate(){requestAnimationFrame(animate);
  controls.update();renderer.render(scene,camera);}
 animate();
 addEventListener('resize',()=>{camera.aspect=app.clientWidth/app.clientHeight;camera.updateProjectionMatrix();renderer.setSize(app.clientWidth,app.clientHeight);});
+</script><div id="debugtrio" style="position:fixed;left:0;right:0;bottom:0;background:#1c0d04;padding:8px;display:flex;gap:8px;justify-content:center;z-index:99">
+<button id="dbg-download">🐞 Tải debug JSON</button><button id="dbg-push">⬆️ Push log</button><button id="dbg-deo">🫆 DEO <span id="deo-badge">TẮT</span></button></div>
+<style>#debugtrio button{min-height:48px;font-size:15px;padding:10px 14px;border-radius:999px;border:1px solid #d8c9a3;background:#2a1608;color:#f2ead6}.deo-label{position:fixed;z-index:2147483000;background:#ff0;color:#000;font-size:10px;padding:1px 4px;pointer-events:none}</style>
+<script>
+function buildDebug(){return {schema:'skeleton-debug/1',version:'2026-12-15',capturedAt:new Date().toISOString(),url:location.href,userAgent:navigator.userAgent,viewport:{w:innerWidth,h:innerHeight,dpr:devicePixelRatio},
+spatial:{buttons:[...document.querySelectorAll('button')].map(b=>{const r=b.getBoundingClientRect();return{label:b.textContent.trim(),x:r.x,y:r.y,w:r.width,h:r.height};}),
+groups:window.__G?Object.entries(window.__G).map(([name,g])=>{const p=new (g.position.constructor)();g.getWorldPosition(p);return{name,position:p.toArray(),rotation:[g.rotation.x,g.rotation.y,g.rotation.z]};}):[]},
+dom:{nodeCount:document.querySelectorAll('*').length}};}
+document.getElementById('dbg-download').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(buildDebug(),null,2)],{type:'application/json'}));a.download='skeleton-debug-'+Date.now()+'.json';a.click();};
+document.getElementById('dbg-push').onclick=async()=>{const txt=JSON.stringify(buildDebug(),null,2),file=new File([txt],'skeleton-debug-'+Date.now()+'.json',{type:'application/json'});
+try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'Skeleton debug log',text:'Debug log kèm vị trí không gian khớp và nút'});return;}}catch(e){if(e.name==='AbortError')return;}
+try{await navigator.clipboard.writeText(txt.slice(0,250000));alert('Đã copy log kèm vị trí không gian.');return;}catch(e){}
+const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'application/json'}));a.download=file.name;a.click();};
+let deoOn=false;document.getElementById('dbg-deo').onclick=()=>{deoOn=!deoOn;document.getElementById('deo-badge').textContent=deoOn?'BẬT':'TẮT';document.querySelectorAll('.deo-label').forEach(e=>e.remove());if(deoOn)document.querySelectorAll('button,h2,#app,#status').forEach((el,i)=>{const r=el.getBoundingClientRect(),d=document.createElement('div');d.className='deo-label';d.textContent='deo-'+i+' '+(el.id||el.tagName);d.style.left=r.left+'px';d.style.top=r.top+'px';document.body.appendChild(d);});};
 </script></body></html>
