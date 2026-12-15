@@ -25,8 +25,8 @@ const draco=new DRACOLoader();draco.setDecoderPath('https://cdn.jsdelivr.net/npm
 const loader=new GLTFLoader();loader.setDRACOLoader(draco);
 loader.load('https://raw.githubusercontent.com/JMK712/human-anatomy-online/e13af7f4dfbe3336b7b588b8458805cd2971ef4e/public/models/skeleton.glb',gltf=>{
  const model=gltf.scene;let meshes=0;
- model.traverse(o=>{if(o.isMesh){meshes++;o.material=new THREE.MeshStandardMaterial({color:0xe8dcc0,roughness:0.65,metalness:0.02});}});
- const box=new THREE.Box3().setFromObject(model),size=box.getSize(new THREE.Vector3()),center=box.getCenter(new THREE.Vector3());
+ model.traverse(o=>{if(o.isMesh&&/label|text|skeletal system/i.test(o.name||'')){o.visible=false;}else if(o.isMesh){meshes++;o.material=new THREE.MeshStandardMaterial({color:0xe8dcc0,roughness:0.65,metalness:0.02});}});
+ const box=new THREE.Box3();model.traverse(o=>{if(o.isMesh&&o.visible)box.expandByObject(o);});const _b=box,size=box.getSize(new THREE.Vector3()),center=box.getCenter(new THREE.Vector3());
  model.position.sub(center);scene.add(model);
  const H=size.y;window.__H=H;const W=size.x,jointMat=new THREE.MeshBasicMaterial({color:0xff2a1a}),jointMat2=new THREE.MeshBasicMaterial({color:0xffa500});
  const joints=[['hàm',0,0.905,0],['cổ',0,0.875,0],['vai trái',-0.16,0.825,0],['vai phải',0.16,0.825,0],['khuỷu trái',-0.205,0.63,0],['khuỷu phải',0.205,0.63,0],['cổ tay trái',-0.235,0.485,0],['cổ tay phải',0.235,0.485,0],['hông trái',-0.085,0.53,0],['hông phải',0.085,0.53,0],['gối trái',-0.075,0.285,0],['gối phải',0.075,0.285,0],['cổ chân trái',-0.07,0.045,0],['cổ chân phải',0.07,0.045,0],['ức đòn trái',-0.045,0.835,0],['ức đòn phải',0.045,0.835,0]];
