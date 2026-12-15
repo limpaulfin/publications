@@ -8,7 +8,7 @@
 <script type="importmap">{"imports":{"three":"./three.module.js","three/addons/loaders/GLTFLoader.js":"./GLTFLoader.js","three/addons/loaders/DRACOLoader.js":"./DRACOLoader.js","three/addons/controls/OrbitControls.js":"./OrbitControls.js"}}</script>
 </head><body><h2>🦴 Khung xương người thật</h2>
 <div class="small">Mô hình giải phẫu Z-Anatomy / BodyParts3D, CC BY-SA 4.0, © The Database Center for Life Science. Hiển thị bằng three.js. Xương được gắn theo nhóm chi và xoay quanh khớp thật; chấm đỏ cam nằm tại khớp và đi theo xương. Kéo để xoay, cuộn hoặc chụm để phóng.</div>
-<div id="app"></div>
+<div class="small" id="status-top">Đang tải khung xương người thật…</div><div id="app"></div>
 <div id="buttons">
 <button data-mode="idle" class="on">Đứng</button><button data-mode="walk">Đi</button><button data-mode="lie">Nằm</button><button data-mode="sit">Ngồi</button><button data-mode="bend">Cúi</button><button data-mode="arm">Giơ tay</button><button data-mode="head">Quay đầu</button><button data-mode="squat">Xổm</button><button data-mode="kneel">Quỳ</button><button data-mode="reach">Vươn trước</button><button data-mode="twist">Xoay người</button><button data-mode="step">Bước lên</button><button data-mode="lamp">Cúi nhìn đèn</button><button data-mode="lookup">Ngẩng đầu</button><button data-mode="akimbo">Chống nạnh</button></div>
 <div class="small" id="status">Đang tải khung xương người thật…</div>
@@ -20,7 +20,7 @@ import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 const app=document.getElementById('app');
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x160508);
 const camera=new THREE.PerspectiveCamera(42,app.clientWidth/app.clientHeight,0.01,100);
-const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setSize(app.clientWidth,app.clientHeight);app.appendChild(renderer.domElement);
+let renderer;try{renderer=new THREE.WebGLRenderer({antialias:false,powerPreference:'low-power'});}catch(e){document.getElementById('status-top').textContent='Thiết bị chưa bật WebGL: '+e.message;throw e;}renderer.setSize(app.clientWidth,app.clientHeight);app.appendChild(renderer.domElement);
 const controls=new OrbitControls(camera,renderer.domElement);
 scene.add(new THREE.AmbientLight(0xffffff,1.6));
 const key=new THREE.DirectionalLight(0xffffff,2.4);key.position.set(2,3,4);scene.add(key);
@@ -56,7 +56,7 @@ function targets(t){
  if(mode==='akimbo'){T.uaLz=1.05;T.uaRz=-1.05;T.faL=T.faR=0;T.faLz=-2.0;T.faRz=2.0;T.headY=0.15*Math.sin(t*1.2);}
  return T;
 }
-setTimeout(()=>{if(!ready)document.getElementById('status').textContent='Mô hình đang tải chậm, kiểm mạng rồi tải lại trang.';},15000);
+setTimeout(()=>{if(!ready)document.getElementById('status-top').textContent='Mô hình đang tải chậm, kiểm mạng rồi tải lại trang.';},15000);
 loader.load('./skeleton.glb',gltf=>{
  const model=gltf.scene;const meshes=[];
  model.traverse(o=>{if(o.isMesh){if(/skeletalsystem|label|text/i.test((o.name||'').replace(/[^a-z0-9]/gi,''))){o.visible=false;}else{meshes.push(o);o.material=new THREE.MeshStandardMaterial({color:0xe8dcc0,roughness:0.65,metalness:0.02});}}});
@@ -134,13 +134,13 @@ loader.load('./skeleton.glb',gltf=>{
  window.__G=G;window.__assigned=assigned;ready=true;
  const dist=(H/2)/Math.tan(camera.fov*Math.PI/360)*1.34;
  camera.position.set(dist*0.38,dist*0.08,dist*0.92);controls.target.set(0,0,0);controls.update();
- document.getElementById('status').textContent='Đã tải khung xương người thật: '+assigned+' mesh xương gắn theo nhóm chi, chấm khớp đỏ cam tại vai, khuỷu, cổ tay, hông, gối, cổ chân, cổ. Bấm nút tư thế: xương xoay quanh khớp, chuyển động bằng lò xo giảm chấn có quán tính.';
-},xhr=>{if(xhr.total)document.getElementById('status').textContent='Đang tải '+Math.round(xhr.loaded/xhr.total*100)+'%';},
-e=>{document.getElementById('status').textContent='Không tải được mô hình: '+e.message;});
+ document.getElementById('status-top').textContent='Đã tải khung xương người thật: '+assigned+' mesh xương gắn theo nhóm chi, chấm khớp đỏ cam tại vai, khuỷu, cổ tay, hông, gối, cổ chân, cổ. Bấm nút tư thế: xương xoay quanh khớp, chuyển động bằng lò xo giảm chấn có quán tính.';
+},xhr=>{if(xhr.total)document.getElementById('status-top').textContent='Đang tải '+Math.round(xhr.loaded/xhr.total*100)+'%';},
+e=>{document.getElementById('status-top').textContent='Không tải được mô hình: '+e.message;});
 document.querySelectorAll('#buttons button').forEach(b=>b.onclick=()=>{
  mode=b.dataset.mode;t0=performance.now();
  document.querySelectorAll('#buttons button').forEach(x=>x.classList.toggle('on',x===b));
- document.getElementById('status').textContent='Tư thế: '+b.textContent+' — xương xoay quanh khớp thật, chấm khớp đi theo xương.';
+ document.getElementById('status-top').textContent='Tư thế: '+b.textContent+' — xương xoay quanh khớp thật, chấm khớp đi theo xương.';
 });
 let last=performance.now();
 function animate(){requestAnimationFrame(animate);
