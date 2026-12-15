@@ -66,4 +66,13 @@ function animate(){requestAnimationFrame(animate);const t=(performance.now()-t0)
  controls.update();renderer.render(scene,camera);}
 animate();
 addEventListener('resize',()=>{camera.aspect=app.clientWidth/app.clientHeight;camera.updateProjectionMatrix();renderer.setSize(app.clientWidth,app.clientHeight);});
+</script><div id="debugtrio" style="position:fixed;left:0;right:0;bottom:0;background:#1c0d04;padding:8px;display:flex;gap:8px;justify-content:center;z-index:99">
+<button id="dbg-download">🐞 Tải debug JSON</button><button id="dbg-push">⬆️ Push log</button><button id="dbg-deo">🫆 DEO <span id="deo-badge">TẮT</span></button></div>
+<style>#debugtrio button{min-height:48px;font-size:15px;padding:10px 14px;border-radius:999px;border:1px solid #d8c9a3;background:#2a1608;color:#f2ead6}.deo-label{position:fixed;z-index:2147483000;background:#ff0;color:#000;font-size:10px;padding:1px 4px;pointer-events:none}</style>
+<script>
+const dbgLog=[];const _log=console.log;console.log=(...a)=>{dbgLog.push({t:new Date().toISOString(),text:a.join(' ')});_log(...a);};
+function buildDebug(){return {schema:'skeleton-debug/1',version:'2026-12-15',capturedAt:new Date().toISOString(),url:location.href,userAgent:navigator.userAgent,viewport:{w:innerWidth,h:innerHeight,dpr:devicePixelRatio},logs:dbgLog,errors:[],inputs:[],traces:[],dom:{nodeCount:document.querySelectorAll('*').length,html:document.documentElement.outerHTML.slice(0,200000)}};}
+document.getElementById('dbg-download').onclick=()=>{const blob=new Blob([JSON.stringify(buildDebug(),null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='skeleton-debug-'+Date.now()+'.json';a.click();};
+document.getElementById('dbg-push').onclick=async()=>{const txt=JSON.stringify(buildDebug()).slice(0,250000);try{await navigator.clipboard.writeText(txt);}catch(e){}alert('Đã push log vào clipboard, dán gửi Muse để audit realtime.');};
+let deoOn=false;document.getElementById('dbg-deo').onclick=()=>{deoOn=!deoOn;document.getElementById('deo-badge').textContent=deoOn?'BẬT':'TẮT';document.querySelectorAll('.deo-label').forEach(e=>e.remove());if(deoOn){document.querySelectorAll('button,h2,#app,#status').forEach((el,i)=>{const r=el.getBoundingClientRect(),d=document.createElement('div');d.className='deo-label';d.textContent='deo-'+i+' '+(el.id||el.tagName);d.style.left=r.left+'px';d.style.top=r.top+'px';document.body.appendChild(d);});}};
 </script></body></html>
