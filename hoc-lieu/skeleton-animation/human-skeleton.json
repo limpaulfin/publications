@@ -3892,5 +3892,45 @@
     "facing_sign",
     "rigid GP bind, noise exclude foot_contact, 5 GP layers",
     "shoulder translate for clavicle lift"
-  ]
+  ],
+  "templates": {
+    "adult_male": {
+      "label": "Nam trưởng thành",
+      "reference_height_m": 1.7,
+      "reference_mass_kg": 70,
+      "bone_count": 206,
+      "head_ratio_H": 0.13,
+      "shoulder_width_H": 0.259,
+      "hip_width_H": 0.191,
+      "pelvis": "hẹp, cao",
+      "com_height_H": 0.56,
+      "notes": "Chuẩn mặc định hiện tại"
+    },
+    "adult_female": {
+      "label": "Nữ trưởng thành",
+      "reference_height_m": 1.6,
+      "reference_mass_kg": 58,
+      "bone_count": 206,
+      "head_ratio_H": 0.13,
+      "shoulder_width_H": 0.23,
+      "hip_width_H": 0.2,
+      "pelvis": "rộng, thấp, góc dưới mu rộng",
+      "com_height_H": 0.55,
+      "notes": "Vai hẹp hơn, chậu rộng hơn nam"
+    },
+    "child": {
+      "label": "Trẻ em khoảng 6 tuổi",
+      "reference_height_m": 1.15,
+      "reference_mass_kg": 20,
+      "bone_count": 206,
+      "bone_count_note": "Xương trẻ em chưa hợp nhất, số mảnh thực tế nhiều hơn 206, đĩa tăng trưởng còn mở",
+      "head_ratio_H": 0.17,
+      "shoulder_width_H": 0.22,
+      "hip_width_H": 0.17,
+      "pelvis": "nhỏ, chưa phát triển",
+      "com_height_H": 0.57,
+      "leg_ratio_note": "Chân ngắn tương đối, thân và đầu lớn tương đối",
+      "notes": "Không dùng tỉ lệ người lớn thu nhỏ"
+    }
+  }
 }

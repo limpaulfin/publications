@@ -8,7 +8,7 @@ button{background:#f2ead6;color:#5e000a;border:0;border-radius:8px;padding:8px 1
 <canvas id="c" width="540" height="760"></canvas><br>
 <button onclick="mode='walk'">Đi bộ</button><button onclick="mode='bow'">Cúi</button>
 <button onclick="mode='raise'">Giơ tay</button><button onclick="mode='lantern'">Cầm đèn</button>
-<button onclick="mode='all'">Tất cả</button>
+<button onclick="mode='all'">Tất cả</button><br><button onclick="setTpl('adult_male')">Nam trưởng thành</button><button onclick="setTpl('adult_female')">Nữ trưởng thành</button><button onclick="setTpl('child')">Trẻ em</button>
 <script>
 const SKELETON={
   "blender_grease_pencil": {
@@ -3904,10 +3904,50 @@ const SKELETON={
     "facing_sign",
     "rigid GP bind, noise exclude foot_contact, 5 GP layers",
     "shoulder translate for clavicle lift"
-  ]
+  ],
+  "templates": {
+    "adult_male": {
+      "label": "Nam trưởng thành",
+      "reference_height_m": 1.7,
+      "reference_mass_kg": 70,
+      "bone_count": 206,
+      "head_ratio_H": 0.13,
+      "shoulder_width_H": 0.259,
+      "hip_width_H": 0.191,
+      "pelvis": "hẹp, cao",
+      "com_height_H": 0.56,
+      "notes": "Chuẩn mặc định hiện tại"
+    },
+    "adult_female": {
+      "label": "Nữ trưởng thành",
+      "reference_height_m": 1.6,
+      "reference_mass_kg": 58,
+      "bone_count": 206,
+      "head_ratio_H": 0.13,
+      "shoulder_width_H": 0.23,
+      "hip_width_H": 0.2,
+      "pelvis": "rộng, thấp, góc dưới mu rộng",
+      "com_height_H": 0.55,
+      "notes": "Vai hẹp hơn, chậu rộng hơn nam"
+    },
+    "child": {
+      "label": "Trẻ em khoảng 6 tuổi",
+      "reference_height_m": 1.15,
+      "reference_mass_kg": 20,
+      "bone_count": 206,
+      "bone_count_note": "Xương trẻ em chưa hợp nhất, số mảnh thực tế nhiều hơn 206, đĩa tăng trưởng còn mở",
+      "head_ratio_H": 0.17,
+      "shoulder_width_H": 0.22,
+      "hip_width_H": 0.17,
+      "pelvis": "nhỏ, chưa phát triển",
+      "com_height_H": 0.57,
+      "leg_ratio_note": "Chân ngắn tương đối, thân và đầu lớn tương đối",
+      "notes": "Không dùng tỉ lệ người lớn thu nhỏ"
+    }
+  }
 };
 document.getElementById('info').textContent=SKELETON.bone_count+' xương Homo sapiens · '+SKELETON.poses.length+' tư thế · vật lý '+SKELETON.physics_substep_hz+'Hz xuất '+SKELETON.output_fps+'fps';
-let mode='all',start=performance.now();
+let mode='all',start=performance.now(),tpl='adult_male';function setTpl(k){tpl=k;const t=SKELETON.templates[k];document.getElementById('info').textContent=t.label+' · '+t.reference_height_m+'m · '+t.reference_mass_kg+'kg · '+t.bone_count+' xương · '+t.notes;}
 const cv=document.getElementById('c'),ctx=cv.getContext('2d');
 const ease=u=>u*u*(3-2*u), clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 function fk(p,deg,len){const a=deg*Math.PI/180;return[p[0]+Math.sin(a)*len,p[1]+Math.cos(a)*len];}
