@@ -27,13 +27,13 @@
       "damping_c": 9,
       "joint_type": "root",
       "layer_z": 3,
-      "length_H": 0.07,
+      "length_H": 0.095,
       "mass_M": 0.142,
       "name": "pelvis",
       "parent": null,
       "spring_k": 140,
       "capability": "Gốc chịu lực, dịch chuyển trọng tâm, nghiêng chậu",
-      "limit": "Không xoay quá 30 độ; dịch lùi khi cúi giữ trọng tâm trong bàn chân",
+      "limit": "Nghiêng chậu tối đa 50 độ khi cúi; dịch lùi giữ trọng tâm trong bàn chân",
       "from_joint": "pelvis",
       "to_joint": "spine_lumbar",
       "rest_position": {
@@ -49,7 +49,9 @@
         }
       },
       "com_ratio": 0.5,
-      "radius_of_gyration_ratio": 0.3
+      "radius_of_gyration_ratio": 0.496,
+      "natural_frequency_omega_rad_s": 18.0,
+      "damping_ratio_zeta": 0.35
     },
     {
       "angle_max": 35,
@@ -57,7 +59,7 @@
       "damping_c": 8,
       "joint_type": "hinge_chain",
       "layer_z": 3,
-      "length_H": 0.07,
+      "length_H": 0.18,
       "mass_M": 0.15,
       "name": "spine_lumbar",
       "parent": "pelvis",
@@ -79,7 +81,9 @@
         }
       },
       "com_ratio": 0.5,
-      "radius_of_gyration_ratio": 0.3
+      "radius_of_gyration_ratio": 0.496,
+      "natural_frequency_omega_rad_s": 18.0,
+      "damping_ratio_zeta": 0.35
     },
     {
       "angle_max": 30,
@@ -87,7 +91,7 @@
       "damping_c": 7,
       "joint_type": "hinge_chain",
       "layer_z": 3,
-      "length_H": 0.15,
+      "length_H": 0.05,
       "mass_M": 0.205,
       "name": "spine_thoracic",
       "parent": "spine_lumbar",
@@ -109,8 +113,10 @@
         }
       },
       "com_ratio": 0.5,
-      "radius_of_gyration_ratio": 0.3,
-      "attach_at_parent_ratio": 1.0
+      "radius_of_gyration_ratio": 0.496,
+      "attach_at_parent_ratio": 1.0,
+      "natural_frequency_omega_rad_s": 18.0,
+      "damping_ratio_zeta": 0.35
     },
     {
       "angle_max": 50,
@@ -118,7 +124,7 @@
       "damping_c": 4,
       "joint_type": "ball",
       "layer_z": 3,
-      "length_H": 0.05,
+      "length_H": 0.08,
       "mass_M": 0.02,
       "name": "neck",
       "parent": "spine_thoracic",
@@ -140,7 +146,9 @@
         }
       },
       "com_ratio": 0.5,
-      "radius_of_gyration_ratio": 0.3
+      "radius_of_gyration_ratio": 0.496,
+      "natural_frequency_omega_rad_s": 18.0,
+      "damping_ratio_zeta": 0.35
     },
     {
       "angle_max": 30,
@@ -148,7 +156,7 @@
       "damping_c": 5,
       "joint_type": "ball",
       "layer_z": 3,
-      "length_H": 0.13,
+      "length_H": 0.065,
       "mass_M": 0.061,
       "name": "head",
       "parent": "neck",
@@ -170,7 +178,9 @@
         }
       },
       "com_ratio": 0.5,
-      "radius_of_gyration_ratio": 0.3
+      "radius_of_gyration_ratio": 0.496,
+      "natural_frequency_omega_rad_s": 18.0,
+      "damping_ratio_zeta": 0.35
     },
     {
       "angle_max": 165,
@@ -180,7 +190,7 @@
       "damping_c": 3,
       "joint_type": "ball",
       "layer_z": 5,
-      "length_H": 0.186,
+      "length_H": 0.188266,
       "mass_M": 0.028,
       "name": "upper_arm_near",
       "parent": "spine_thoracic",
@@ -202,7 +212,9 @@
         }
       },
       "radius_of_gyration_ratio": 0.3,
-      "attach_at_parent_ratio": 0.8
+      "attach_at_parent_ratio": 0.26,
+      "natural_frequency_omega_rad_s": 18.0,
+      "damping_ratio_zeta": 0.35
     },
     {
       "angle_max": 145,
@@ -212,7 +224,7 @@
       "damping_c": 3.5,
       "joint_type": "hinge_1axis",
       "layer_z": 5,
-      "length_H": 0.146,
+      "length_H": 0.145,
       "mass_M": 0.016,
       "name": "forearm_near",
       "parent": "upper_arm_near",
@@ -235,7 +247,9 @@
           "z": 0.1
         }
       },
-      "radius_of_gyration_ratio": 0.3
+      "radius_of_gyration_ratio": 0.3,
+      "natural_frequency_omega_rad_s": 18.0,
+      "damping_ratio_zeta": 0.35
     },
     {
       "angle_max": 80,
@@ -265,7 +279,9 @@
           "z": 0.1
         }
       },
-      "radius_of_gyration_ratio": 0.3
+      "radius_of_gyration_ratio": 0.3,
+      "natural_frequency_omega_rad_s": 18.0,
+      "damping_ratio_zeta": 0.35
     },
     {
       "angle_max": 165,
@@ -275,7 +291,7 @@
       "damping_c": 3,
       "joint_type": "ball",
       "layer_z": 1,
-      "length_H": 0.186,
+      "length_H": 0.188266,
       "mass_M": 0.028,
       "name": "upper_arm_far",
       "parent": "spine_thoracic",
@@ -297,7 +313,9 @@
         }
       },
       "radius_of_gyration_ratio": 0.3,
-      "attach_at_parent_ratio": 0.8
+      "attach_at_parent_ratio": 0.26,
+      "natural_frequency_omega_rad_s": 18.0,
+      "damping_ratio_zeta": 0.35
     },
     {
       "angle_max": 145,
@@ -307,7 +325,7 @@
       "damping_c": 3.5,
       "joint_type": "hinge_1axis",
       "layer_z": 1,
-      "length_H": 0.146,
+      "length_H": 0.145,
       "mass_M": 0.016,
       "name": "forearm_far",
       "parent": "upper_arm_far",
@@ -330,7 +348,9 @@
           "z": -0.1
         }
       },
-      "radius_of_gyration_ratio": 0.3
+      "radius_of_gyration_ratio": 0.3,
+      "natural_frequency_omega_rad_s": 18.0,
+      "damping_ratio_zeta": 0.35
     },
     {
       "angle_max": 80,
@@ -360,7 +380,9 @@
           "z": -0.1
         }
       },
-      "radius_of_gyration_ratio": 0.3
+      "radius_of_gyration_ratio": 0.3,
+      "natural_frequency_omega_rad_s": 18.0,
+      "damping_ratio_zeta": 0.35
     },
     {
       "angle_max": 120,
@@ -370,7 +392,7 @@
       "damping_c": 9,
       "joint_type": "ball",
       "layer_z": 4,
-      "length_H": 0.245,
+      "length_H": 0.245051,
       "mass_M": 0.1,
       "name": "thigh_near",
       "parent": "pelvis",
@@ -392,7 +414,9 @@
         }
       },
       "radius_of_gyration_ratio": 0.3,
-      "attach_at_parent_ratio": 0.0
+      "attach_at_parent_ratio": 0.0,
+      "natural_frequency_omega_rad_s": 18.0,
+      "damping_ratio_zeta": 0.35
     },
     {
       "angle_max": 135,
@@ -425,7 +449,9 @@
           "z": 0.06
         }
       },
-      "radius_of_gyration_ratio": 0.3
+      "radius_of_gyration_ratio": 0.3,
+      "natural_frequency_omega_rad_s": 18.0,
+      "damping_ratio_zeta": 0.35
     },
     {
       "angle_max": 20,
@@ -458,12 +484,14 @@
           "z": 0.06
         }
       },
-      "radius_of_gyration_ratio": 0.3,
+      "radius_of_gyration_ratio": 0.475,
       "pivots": {
         "heel_x_H": -0.035,
         "ball_x_H": 0.085,
         "toe_x_H": 0.117
-      }
+      },
+      "natural_frequency_omega_rad_s": 18.0,
+      "damping_ratio_zeta": 0.35
     },
     {
       "angle_max": 120,
@@ -473,7 +501,7 @@
       "damping_c": 9,
       "joint_type": "ball",
       "layer_z": 2,
-      "length_H": 0.245,
+      "length_H": 0.245051,
       "mass_M": 0.1,
       "name": "thigh_far",
       "parent": "pelvis",
@@ -495,7 +523,9 @@
         }
       },
       "radius_of_gyration_ratio": 0.3,
-      "attach_at_parent_ratio": 0.0
+      "attach_at_parent_ratio": 0.0,
+      "natural_frequency_omega_rad_s": 18.0,
+      "damping_ratio_zeta": 0.35
     },
     {
       "angle_max": 135,
@@ -528,7 +558,9 @@
           "z": -0.06
         }
       },
-      "radius_of_gyration_ratio": 0.3
+      "radius_of_gyration_ratio": 0.3,
+      "natural_frequency_omega_rad_s": 18.0,
+      "damping_ratio_zeta": 0.35
     },
     {
       "angle_max": 20,
@@ -561,12 +593,14 @@
           "z": -0.06
         }
       },
-      "radius_of_gyration_ratio": 0.3,
+      "radius_of_gyration_ratio": 0.475,
       "pivots": {
         "heel_x_H": -0.035,
         "ball_x_H": 0.085,
         "toe_x_H": 0.117
-      }
+      },
+      "natural_frequency_omega_rad_s": 18.0,
+      "damping_ratio_zeta": 0.35
     }
   ],
   "date": "2026-12-15",
@@ -587,76 +621,6 @@
     "shoulder": 0.818,
     "vertex": 1.0,
     "wrist": 0.485
-  },
-  "motion": {
-    "bow_90deg_distribution": {
-      "hip": 0.5,
-      "hip_shift_back_H": [
-        0.06,
-        0.08
-      ],
-      "lumbar": 0.25,
-      "neck": 0.1,
-      "thoracic": 0.15
-    },
-    "gait": {
-      "ankle_range_deg": [
-        -20,
-        15
-      ],
-      "com_bob_H": [
-        0.04,
-        0.05
-      ],
-      "elbow_walk_deg": [
-        8,
-        35
-      ],
-      "foot_lock": true,
-      "hip_range_deg": [
-        -15,
-        35
-      ],
-      "knee_swing_max_deg": 60,
-      "shoulder_swing_deg": [
-        -20,
-        25
-      ],
-      "stance_ratio": [
-        0.6,
-        0.62
-      ],
-      "swing_ratio": [
-        0.38,
-        0.4
-      ]
-    },
-    "lantern_arm": {
-      "elbow_deg": [
-        80,
-        100
-      ],
-      "pendulum_delay_frames": [
-        1,
-        2
-      ],
-      "shoulder_deg": [
-        35,
-        50
-      ],
-      "side": "near",
-      "swing_ratio_vs_free": 0.3
-    },
-    "raise_arm": {
-      "elbow_delay_frames": 1,
-      "shoulder_first_frame": 1,
-      "shoulder_lift_max_H": 0.025,
-      "wrist_delay_frames": 2
-    },
-    "slow_motion_weighted_ratio": [
-      0.5,
-      0.75
-    ]
   },
   "name": "hinh-nhan-diem-quet-human-skeleton",
   "output_fps": 12,
@@ -687,8 +651,8 @@
       20
     ],
     "three_quarter_offset_H": [
-      0.04,
-      0.05
+      0.08,
+      0.09
     ]
   },
   "solvers": {
@@ -741,7 +705,7 @@
     "reverse_bend_fail_deg": 0,
     "rom_warn_beyond_safe_deg": 5
   },
-  "version": "1.0.1",
+  "version": "1.0.2",
   "coordinate_system": {
     "x": "forward",
     "y": "up_from_floor",
@@ -960,7 +924,8 @@
         "hip_far": 0,
         "knee_far": 3,
         "ankle_far": 0
-      }
+      },
+      "stance_foot": "both"
     },
     {
       "name": "walk_contact",
@@ -987,14 +952,15 @@
         "hip_far": -15,
         "knee_far": 10,
         "ankle_far": -18
-      }
+      },
+      "stance_foot": "both"
     },
     {
       "name": "walk_loading",
       "description": "Chịu lực: trọng tâm thấp nhất",
       "root_pelvis_xy_H": [
         0,
-        0.53
+        0.505
       ],
       "joint_angles_deg": {
         "pelvis": 0,
@@ -1014,14 +980,15 @@
         "hip_far": -10,
         "knee_far": 25,
         "ankle_far": -12
-      }
+      },
+      "stance_foot": "near"
     },
     {
       "name": "walk_passing",
       "description": "Qua trục: chân lăng gối cao nhất",
       "root_pelvis_xy_H": [
         0,
-        0.53
+        0.555
       ],
       "joint_angles_deg": {
         "pelvis": 0,
@@ -1041,7 +1008,8 @@
         "hip_far": 25,
         "knee_far": 60,
         "ankle_far": -5
-      }
+      },
+      "stance_foot": "near"
     },
     {
       "name": "walk_push_off",
@@ -1068,13 +1036,14 @@
         "hip_far": 28,
         "knee_far": 8,
         "ankle_far": 0
-      }
+      },
+      "stance_foot": "far"
     },
     {
       "name": "bow_90",
       "description": "Cúi 90 độ phân bổ hông lưng ngực cổ",
       "root_pelvis_xy_H": [
-        0,
+        -0.07,
         0.53
       ],
       "joint_angles_deg": {
@@ -1095,7 +1064,8 @@
         "hip_far": 0,
         "knee_far": 3,
         "ankle_far": 0
-      }
+      },
+      "stance_foot": "both"
     },
     {
       "name": "raise_arm",
@@ -1122,7 +1092,8 @@
         "hip_far": 0,
         "knee_far": 3,
         "ankle_far": 0
-      }
+      },
+      "stance_foot": "both"
     },
     {
       "name": "hold_lantern",
@@ -1149,7 +1120,8 @@
         "hip_far": 0,
         "knee_far": 3,
         "ankle_far": 0
-      }
+      },
+      "stance_foot": "both"
     },
     {
       "name": "reach_forward",
@@ -1176,14 +1148,15 @@
         "hip_far": 0,
         "knee_far": 3,
         "ankle_far": 0
-      }
+      },
+      "stance_foot": "both"
     },
     {
       "name": "sit",
       "description": "Ngồi ghế, đùi ngang, ống chân đứng",
       "root_pelvis_xy_H": [
-        0,
-        0.53
+        -0.05,
+        0.3
       ],
       "joint_angles_deg": {
         "pelvis": -5,
@@ -1203,14 +1176,15 @@
         "hip_far": 85,
         "knee_far": 85,
         "ankle_far": 0
-      }
+      },
+      "stance_foot": "both"
     },
     {
       "name": "squat",
       "description": "Ngồi xổm sâu trong biên an toàn",
       "root_pelvis_xy_H": [
-        0,
-        0.53
+        -0.08,
+        0.28
       ],
       "joint_angles_deg": {
         "pelvis": 35,
@@ -1230,7 +1204,8 @@
         "hip_far": 105,
         "knee_far": 115,
         "ankle_far": 18
-      }
+      },
+      "stance_foot": "both"
     },
     {
       "name": "turn_head",
@@ -1242,9 +1217,9 @@
       "joint_angles_deg": {
         "pelvis": 0,
         "spine_lumbar": 0,
-        "spine_thoracic": 10,
-        "neck": 25,
-        "head": 20,
+        "spine_thoracic": 0,
+        "neck": 0,
+        "head": 0,
         "shoulder_near": 15,
         "elbow_near": 10,
         "wrist_near": 0,
@@ -1257,6 +1232,12 @@
         "hip_far": 0,
         "knee_far": 3,
         "ankle_far": 0
+      },
+      "stance_foot": "both",
+      "yaw_deg": {
+        "spine_thoracic": 10,
+        "neck": 25,
+        "head": 20
       }
     },
     {
@@ -1284,7 +1265,8 @@
         "hip_far": 0,
         "knee_far": 3,
         "ankle_far": 0
-      }
+      },
+      "stance_foot": "both"
     },
     {
       "name": "look_up",
@@ -1311,14 +1293,15 @@
         "hip_far": 0,
         "knee_far": 3,
         "ankle_far": 0
-      }
+      },
+      "stance_foot": "both"
     },
     {
       "name": "step_up",
       "description": "Bước lên bậc, chân gần nâng cao",
       "root_pelvis_xy_H": [
         0,
-        0.53
+        0.56
       ],
       "joint_angles_deg": {
         "pelvis": 0,
@@ -1338,14 +1321,15 @@
         "hip_far": -8,
         "knee_far": 5,
         "ankle_far": -15
-      }
+      },
+      "stance_foot": "both"
     },
     {
       "name": "kneel",
       "description": "Quỳ một gối",
       "root_pelvis_xy_H": [
-        0,
-        0.53
+        -0.03,
+        0.34
       ],
       "joint_angles_deg": {
         "pelvis": 0,
@@ -1365,7 +1349,8 @@
         "hip_far": -10,
         "knee_far": 110,
         "ankle_far": -35
-      }
+      },
+      "stance_foot": "both"
     }
   ],
   "physics_limits": {
@@ -1418,7 +1403,8 @@
         "y": 0.95
       },
       "capability": "Bảo vệ não, tạo hộp sọ",
-      "limit": "Cứng, không xoay độc lập"
+      "limit": "Cứng, không xoay độc lập",
+      "rig_bone_id": null
     },
     {
       "index": 2,
@@ -1430,7 +1416,8 @@
         "y": 0.95
       },
       "capability": "Bảo vệ não, tạo hộp sọ",
-      "limit": "Cứng, không xoay độc lập"
+      "limit": "Cứng, không xoay độc lập",
+      "rig_bone_id": null
     },
     {
       "index": 3,
@@ -1442,7 +1429,8 @@
         "y": 0.95
       },
       "capability": "Bảo vệ não, tạo hộp sọ",
-      "limit": "Cứng, không xoay độc lập"
+      "limit": "Cứng, không xoay độc lập",
+      "rig_bone_id": null
     },
     {
       "index": 4,
@@ -1454,7 +1442,8 @@
         "y": 0.95
       },
       "capability": "Bảo vệ não, tạo hộp sọ",
-      "limit": "Cứng, không xoay độc lập"
+      "limit": "Cứng, không xoay độc lập",
+      "rig_bone_id": null
     },
     {
       "index": 5,
@@ -1466,7 +1455,8 @@
         "y": 0.95
       },
       "capability": "Bảo vệ não",
-      "limit": "Cứng"
+      "limit": "Cứng",
+      "rig_bone_id": null
     },
     {
       "index": 6,
@@ -1478,7 +1468,8 @@
         "y": 0.95
       },
       "capability": "Bảo vệ não",
-      "limit": "Cứng"
+      "limit": "Cứng",
+      "rig_bone_id": null
     },
     {
       "index": 7,
@@ -1490,7 +1481,8 @@
         "y": 0.95
       },
       "capability": "Bảo vệ não",
-      "limit": "Cứng"
+      "limit": "Cứng",
+      "rig_bone_id": null
     },
     {
       "index": 8,
@@ -1502,7 +1494,8 @@
         "y": 0.95
       },
       "capability": "Bảo vệ não",
-      "limit": "Cứng"
+      "limit": "Cứng",
+      "rig_bone_id": null
     },
     {
       "index": 9,
@@ -1514,7 +1507,8 @@
         "y": 0.88
       },
       "capability": "Vách ngăn mũi",
-      "limit": "Cứng"
+      "limit": "Cứng",
+      "rig_bone_id": null
     },
     {
       "index": 10,
@@ -1526,7 +1520,8 @@
         "y": 0.88
       },
       "capability": "Tạo mặt, hàm dưới nhai nói",
-      "limit": "Hàm dưới xoay khớp thái dương hàm"
+      "limit": "Hàm dưới xoay khớp thái dương hàm",
+      "rig_bone_id": null
     },
     {
       "index": 11,
@@ -1538,7 +1533,8 @@
         "y": 0.89
       },
       "capability": "Tạo mặt, hốc mắt, khoang mũi",
-      "limit": "Cứng"
+      "limit": "Cứng",
+      "rig_bone_id": null
     },
     {
       "index": 12,
@@ -1550,7 +1546,8 @@
         "y": 0.89
       },
       "capability": "Tạo mặt, hốc mắt, khoang mũi",
-      "limit": "Cứng"
+      "limit": "Cứng",
+      "rig_bone_id": null
     },
     {
       "index": 13,
@@ -1562,7 +1559,8 @@
         "y": 0.89
       },
       "capability": "Tạo mặt, hốc mắt, khoang mũi",
-      "limit": "Cứng"
+      "limit": "Cứng",
+      "rig_bone_id": null
     },
     {
       "index": 14,
@@ -1574,7 +1572,8 @@
         "y": 0.89
       },
       "capability": "Tạo mặt, hốc mắt, khoang mũi",
-      "limit": "Cứng"
+      "limit": "Cứng",
+      "rig_bone_id": null
     },
     {
       "index": 15,
@@ -1586,7 +1585,8 @@
         "y": 0.89
       },
       "capability": "Tạo mặt, hốc mắt, khoang mũi",
-      "limit": "Cứng"
+      "limit": "Cứng",
+      "rig_bone_id": null
     },
     {
       "index": 16,
@@ -1598,7 +1598,8 @@
         "y": 0.89
       },
       "capability": "Tạo mặt, hốc mắt, khoang mũi",
-      "limit": "Cứng"
+      "limit": "Cứng",
+      "rig_bone_id": null
     },
     {
       "index": 17,
@@ -1610,7 +1611,8 @@
         "y": 0.89
       },
       "capability": "Tạo mặt, hốc mắt, khoang mũi",
-      "limit": "Cứng"
+      "limit": "Cứng",
+      "rig_bone_id": null
     },
     {
       "index": 18,
@@ -1622,7 +1624,8 @@
         "y": 0.89
       },
       "capability": "Tạo mặt, hốc mắt, khoang mũi",
-      "limit": "Cứng"
+      "limit": "Cứng",
+      "rig_bone_id": null
     },
     {
       "index": 19,
@@ -1634,7 +1637,8 @@
         "y": 0.89
       },
       "capability": "Tạo mặt, hốc mắt, khoang mũi",
-      "limit": "Cứng"
+      "limit": "Cứng",
+      "rig_bone_id": null
     },
     {
       "index": 20,
@@ -1646,7 +1650,8 @@
         "y": 0.89
       },
       "capability": "Tạo mặt, hốc mắt, khoang mũi",
-      "limit": "Cứng"
+      "limit": "Cứng",
+      "rig_bone_id": null
     },
     {
       "index": 21,
@@ -1658,7 +1663,8 @@
         "y": 0.89
       },
       "capability": "Tạo mặt, hốc mắt, khoang mũi",
-      "limit": "Cứng"
+      "limit": "Cứng",
+      "rig_bone_id": null
     },
     {
       "index": 22,
@@ -1670,7 +1676,8 @@
         "y": 0.89
       },
       "capability": "Tạo mặt, hốc mắt, khoang mũi",
-      "limit": "Cứng"
+      "limit": "Cứng",
+      "rig_bone_id": null
     },
     {
       "index": 23,
@@ -1682,7 +1689,8 @@
         "y": 0.845
       },
       "capability": "Neo cơ lưỡi và nuốt",
-      "limit": "Di động nhỏ theo nuốt nói"
+      "limit": "Di động nhỏ theo nuốt nói",
+      "rig_bone_id": null
     },
     {
       "index": 24,
@@ -1694,7 +1702,8 @@
         "y": 0.92
       },
       "capability": "Truyền âm thanh tai giữa",
-      "limit": "Rung vi mô, không rig hoạt hình"
+      "limit": "Rung vi mô, không rig hoạt hình",
+      "rig_bone_id": null
     },
     {
       "index": 25,
@@ -1706,7 +1715,8 @@
         "y": 0.92
       },
       "capability": "Truyền âm thanh tai giữa",
-      "limit": "Rung vi mô, không rig hoạt hình"
+      "limit": "Rung vi mô, không rig hoạt hình",
+      "rig_bone_id": null
     },
     {
       "index": 26,
@@ -1718,7 +1728,8 @@
         "y": 0.92
       },
       "capability": "Truyền âm thanh tai giữa",
-      "limit": "Rung vi mô, không rig hoạt hình"
+      "limit": "Rung vi mô, không rig hoạt hình",
+      "rig_bone_id": null
     },
     {
       "index": 27,
@@ -1730,7 +1741,8 @@
         "y": 0.92
       },
       "capability": "Truyền âm thanh tai giữa",
-      "limit": "Rung vi mô, không rig hoạt hình"
+      "limit": "Rung vi mô, không rig hoạt hình",
+      "rig_bone_id": null
     },
     {
       "index": 28,
@@ -1742,7 +1754,8 @@
         "y": 0.92
       },
       "capability": "Truyền âm thanh tai giữa",
-      "limit": "Rung vi mô, không rig hoạt hình"
+      "limit": "Rung vi mô, không rig hoạt hình",
+      "rig_bone_id": null
     },
     {
       "index": 29,
@@ -1754,7 +1767,8 @@
         "y": 0.92
       },
       "capability": "Truyền âm thanh tai giữa",
-      "limit": "Rung vi mô, không rig hoạt hình"
+      "limit": "Rung vi mô, không rig hoạt hình",
+      "rig_bone_id": null
     },
     {
       "index": 30,
@@ -1766,7 +1780,8 @@
         "y": 0.855
       },
       "capability": "Nâng đầu, cúi ngửa xoay cổ",
-      "limit": "Mỗi đốt nhỏ, tổng cổ gập 50 ngửa 60 độ"
+      "limit": "Mỗi đốt nhỏ, tổng cổ gập 50 ngửa 60 độ",
+      "rig_bone_id": null
     },
     {
       "index": 31,
@@ -1778,7 +1793,8 @@
         "y": 0.848
       },
       "capability": "Nâng đầu, cúi ngửa xoay cổ",
-      "limit": "Mỗi đốt nhỏ, tổng cổ gập 50 ngửa 60 độ"
+      "limit": "Mỗi đốt nhỏ, tổng cổ gập 50 ngửa 60 độ",
+      "rig_bone_id": null
     },
     {
       "index": 32,
@@ -1790,7 +1806,8 @@
         "y": 0.841
       },
       "capability": "Nâng đầu, cúi ngửa xoay cổ",
-      "limit": "Mỗi đốt nhỏ, tổng cổ gập 50 ngửa 60 độ"
+      "limit": "Mỗi đốt nhỏ, tổng cổ gập 50 ngửa 60 độ",
+      "rig_bone_id": null
     },
     {
       "index": 33,
@@ -1802,7 +1819,8 @@
         "y": 0.834
       },
       "capability": "Nâng đầu, cúi ngửa xoay cổ",
-      "limit": "Mỗi đốt nhỏ, tổng cổ gập 50 ngửa 60 độ"
+      "limit": "Mỗi đốt nhỏ, tổng cổ gập 50 ngửa 60 độ",
+      "rig_bone_id": null
     },
     {
       "index": 34,
@@ -1814,7 +1832,8 @@
         "y": 0.827
       },
       "capability": "Nâng đầu, cúi ngửa xoay cổ",
-      "limit": "Mỗi đốt nhỏ, tổng cổ gập 50 ngửa 60 độ"
+      "limit": "Mỗi đốt nhỏ, tổng cổ gập 50 ngửa 60 độ",
+      "rig_bone_id": null
     },
     {
       "index": 35,
@@ -1826,7 +1845,8 @@
         "y": 0.82
       },
       "capability": "Nâng đầu, cúi ngửa xoay cổ",
-      "limit": "Mỗi đốt nhỏ, tổng cổ gập 50 ngửa 60 độ"
+      "limit": "Mỗi đốt nhỏ, tổng cổ gập 50 ngửa 60 độ",
+      "rig_bone_id": null
     },
     {
       "index": 36,
@@ -1838,7 +1858,8 @@
         "y": 0.813
       },
       "capability": "Nâng đầu, cúi ngửa xoay cổ",
-      "limit": "Mỗi đốt nhỏ, tổng cổ gập 50 ngửa 60 độ"
+      "limit": "Mỗi đốt nhỏ, tổng cổ gập 50 ngửa 60 độ",
+      "rig_bone_id": null
     },
     {
       "index": 37,
@@ -1850,7 +1871,8 @@
         "y": 0.8
       },
       "capability": "Neo xương sườn, gập lưng trên",
-      "limit": "Mỗi đốt 1-6 độ"
+      "limit": "Mỗi đốt 1-6 độ",
+      "rig_bone_id": null
     },
     {
       "index": 38,
@@ -1862,7 +1884,8 @@
         "y": 0.786
       },
       "capability": "Neo xương sườn, gập lưng trên",
-      "limit": "Mỗi đốt 1-6 độ"
+      "limit": "Mỗi đốt 1-6 độ",
+      "rig_bone_id": null
     },
     {
       "index": 39,
@@ -1874,7 +1897,8 @@
         "y": 0.772
       },
       "capability": "Neo xương sườn, gập lưng trên",
-      "limit": "Mỗi đốt 1-6 độ"
+      "limit": "Mỗi đốt 1-6 độ",
+      "rig_bone_id": null
     },
     {
       "index": 40,
@@ -1886,7 +1910,8 @@
         "y": 0.758
       },
       "capability": "Neo xương sườn, gập lưng trên",
-      "limit": "Mỗi đốt 1-6 độ"
+      "limit": "Mỗi đốt 1-6 độ",
+      "rig_bone_id": null
     },
     {
       "index": 41,
@@ -1898,7 +1923,8 @@
         "y": 0.744
       },
       "capability": "Neo xương sườn, gập lưng trên",
-      "limit": "Mỗi đốt 1-6 độ"
+      "limit": "Mỗi đốt 1-6 độ",
+      "rig_bone_id": null
     },
     {
       "index": 42,
@@ -1910,7 +1936,8 @@
         "y": 0.73
       },
       "capability": "Neo xương sườn, gập lưng trên",
-      "limit": "Mỗi đốt 1-6 độ"
+      "limit": "Mỗi đốt 1-6 độ",
+      "rig_bone_id": null
     },
     {
       "index": 43,
@@ -1922,7 +1949,8 @@
         "y": 0.716
       },
       "capability": "Neo xương sườn, gập lưng trên",
-      "limit": "Mỗi đốt 1-6 độ"
+      "limit": "Mỗi đốt 1-6 độ",
+      "rig_bone_id": null
     },
     {
       "index": 44,
@@ -1934,7 +1962,8 @@
         "y": 0.702
       },
       "capability": "Neo xương sườn, gập lưng trên",
-      "limit": "Mỗi đốt 1-6 độ"
+      "limit": "Mỗi đốt 1-6 độ",
+      "rig_bone_id": null
     },
     {
       "index": 45,
@@ -1946,7 +1975,8 @@
         "y": 0.688
       },
       "capability": "Neo xương sườn, gập lưng trên",
-      "limit": "Mỗi đốt 1-6 độ"
+      "limit": "Mỗi đốt 1-6 độ",
+      "rig_bone_id": null
     },
     {
       "index": 46,
@@ -1958,7 +1988,8 @@
         "y": 0.674
       },
       "capability": "Neo xương sườn, gập lưng trên",
-      "limit": "Mỗi đốt 1-6 độ"
+      "limit": "Mỗi đốt 1-6 độ",
+      "rig_bone_id": null
     },
     {
       "index": 47,
@@ -1970,7 +2001,8 @@
         "y": 0.66
       },
       "capability": "Neo xương sườn, gập lưng trên",
-      "limit": "Mỗi đốt 1-6 độ"
+      "limit": "Mỗi đốt 1-6 độ",
+      "rig_bone_id": null
     },
     {
       "index": 48,
@@ -1982,7 +2014,8 @@
         "y": 0.646
       },
       "capability": "Neo xương sườn, gập lưng trên",
-      "limit": "Mỗi đốt 1-6 độ"
+      "limit": "Mỗi đốt 1-6 độ",
+      "rig_bone_id": null
     },
     {
       "index": 49,
@@ -1994,7 +2027,8 @@
         "y": 0.63
       },
       "capability": "Chịu lực, gập lưng dưới",
-      "limit": "Mỗi đốt khoảng 6-7 độ khi cúi"
+      "limit": "Mỗi đốt khoảng 6-7 độ khi cúi",
+      "rig_bone_id": null
     },
     {
       "index": 50,
@@ -2006,7 +2040,8 @@
         "y": 0.612
       },
       "capability": "Chịu lực, gập lưng dưới",
-      "limit": "Mỗi đốt khoảng 6-7 độ khi cúi"
+      "limit": "Mỗi đốt khoảng 6-7 độ khi cúi",
+      "rig_bone_id": null
     },
     {
       "index": 51,
@@ -2018,7 +2053,8 @@
         "y": 0.594
       },
       "capability": "Chịu lực, gập lưng dưới",
-      "limit": "Mỗi đốt khoảng 6-7 độ khi cúi"
+      "limit": "Mỗi đốt khoảng 6-7 độ khi cúi",
+      "rig_bone_id": null
     },
     {
       "index": 52,
@@ -2030,7 +2066,8 @@
         "y": 0.576
       },
       "capability": "Chịu lực, gập lưng dưới",
-      "limit": "Mỗi đốt khoảng 6-7 độ khi cúi"
+      "limit": "Mỗi đốt khoảng 6-7 độ khi cúi",
+      "rig_bone_id": null
     },
     {
       "index": 53,
@@ -2042,7 +2079,8 @@
         "y": 0.558
       },
       "capability": "Chịu lực, gập lưng dưới",
-      "limit": "Mỗi đốt khoảng 6-7 độ khi cúi"
+      "limit": "Mỗi đốt khoảng 6-7 độ khi cúi",
+      "rig_bone_id": null
     },
     {
       "index": 54,
@@ -2054,7 +2092,8 @@
         "y": 0.53
       },
       "capability": "Truyền lực thân xuống chậu",
-      "limit": "Cứng với chậu"
+      "limit": "Cứng với chậu",
+      "rig_bone_id": null
     },
     {
       "index": 55,
@@ -2066,7 +2105,8 @@
         "y": 0.5
       },
       "capability": "Neo cơ sàn chậu",
-      "limit": "Di động rất nhỏ"
+      "limit": "Di động rất nhỏ",
+      "rig_bone_id": null
     },
     {
       "index": 56,
@@ -2078,7 +2118,8 @@
         "y": 0.8
       },
       "capability": "Bảo vệ tim phổi, hô hấp",
-      "limit": "Nâng hạ theo thở, không rig riêng"
+      "limit": "Nâng hạ theo thở, không rig riêng",
+      "rig_bone_id": null
     },
     {
       "index": 57,
@@ -2090,7 +2131,8 @@
         "y": 0.784
       },
       "capability": "Bảo vệ tim phổi, hô hấp",
-      "limit": "Nâng hạ theo thở, không rig riêng"
+      "limit": "Nâng hạ theo thở, không rig riêng",
+      "rig_bone_id": null
     },
     {
       "index": 58,
@@ -2102,7 +2144,8 @@
         "y": 0.768
       },
       "capability": "Bảo vệ tim phổi, hô hấp",
-      "limit": "Nâng hạ theo thở, không rig riêng"
+      "limit": "Nâng hạ theo thở, không rig riêng",
+      "rig_bone_id": null
     },
     {
       "index": 59,
@@ -2114,7 +2157,8 @@
         "y": 0.752
       },
       "capability": "Bảo vệ tim phổi, hô hấp",
-      "limit": "Nâng hạ theo thở, không rig riêng"
+      "limit": "Nâng hạ theo thở, không rig riêng",
+      "rig_bone_id": null
     },
     {
       "index": 60,
@@ -2126,7 +2170,8 @@
         "y": 0.736
       },
       "capability": "Bảo vệ tim phổi, hô hấp",
-      "limit": "Nâng hạ theo thở, không rig riêng"
+      "limit": "Nâng hạ theo thở, không rig riêng",
+      "rig_bone_id": null
     },
     {
       "index": 61,
@@ -2138,7 +2183,8 @@
         "y": 0.72
       },
       "capability": "Bảo vệ tim phổi, hô hấp",
-      "limit": "Nâng hạ theo thở, không rig riêng"
+      "limit": "Nâng hạ theo thở, không rig riêng",
+      "rig_bone_id": null
     },
     {
       "index": 62,
@@ -2150,7 +2196,8 @@
         "y": 0.704
       },
       "capability": "Bảo vệ tim phổi, hô hấp",
-      "limit": "Nâng hạ theo thở, không rig riêng"
+      "limit": "Nâng hạ theo thở, không rig riêng",
+      "rig_bone_id": null
     },
     {
       "index": 63,
@@ -2162,7 +2209,8 @@
         "y": 0.688
       },
       "capability": "Bảo vệ tim phổi, hô hấp",
-      "limit": "Nâng hạ theo thở, không rig riêng"
+      "limit": "Nâng hạ theo thở, không rig riêng",
+      "rig_bone_id": null
     },
     {
       "index": 64,
@@ -2174,7 +2222,8 @@
         "y": 0.672
       },
       "capability": "Bảo vệ tim phổi, hô hấp",
-      "limit": "Nâng hạ theo thở, không rig riêng"
+      "limit": "Nâng hạ theo thở, không rig riêng",
+      "rig_bone_id": null
     },
     {
       "index": 65,
@@ -2186,7 +2235,8 @@
         "y": 0.656
       },
       "capability": "Bảo vệ tim phổi, hô hấp",
-      "limit": "Nâng hạ theo thở, không rig riêng"
+      "limit": "Nâng hạ theo thở, không rig riêng",
+      "rig_bone_id": null
     },
     {
       "index": 66,
@@ -2198,7 +2248,8 @@
         "y": 0.64
       },
       "capability": "Bảo vệ tim phổi, hô hấp",
-      "limit": "Nâng hạ theo thở, không rig riêng"
+      "limit": "Nâng hạ theo thở, không rig riêng",
+      "rig_bone_id": null
     },
     {
       "index": 67,
@@ -2210,7 +2261,8 @@
         "y": 0.624
       },
       "capability": "Bảo vệ tim phổi, hô hấp",
-      "limit": "Nâng hạ theo thở, không rig riêng"
+      "limit": "Nâng hạ theo thở, không rig riêng",
+      "rig_bone_id": null
     },
     {
       "index": 68,
@@ -2222,7 +2274,8 @@
         "y": 0.8
       },
       "capability": "Bảo vệ tim phổi, hô hấp",
-      "limit": "Nâng hạ theo thở, không rig riêng"
+      "limit": "Nâng hạ theo thở, không rig riêng",
+      "rig_bone_id": null
     },
     {
       "index": 69,
@@ -2234,7 +2287,8 @@
         "y": 0.784
       },
       "capability": "Bảo vệ tim phổi, hô hấp",
-      "limit": "Nâng hạ theo thở, không rig riêng"
+      "limit": "Nâng hạ theo thở, không rig riêng",
+      "rig_bone_id": null
     },
     {
       "index": 70,
@@ -2246,7 +2300,8 @@
         "y": 0.768
       },
       "capability": "Bảo vệ tim phổi, hô hấp",
-      "limit": "Nâng hạ theo thở, không rig riêng"
+      "limit": "Nâng hạ theo thở, không rig riêng",
+      "rig_bone_id": null
     },
     {
       "index": 71,
@@ -2258,7 +2313,8 @@
         "y": 0.752
       },
       "capability": "Bảo vệ tim phổi, hô hấp",
-      "limit": "Nâng hạ theo thở, không rig riêng"
+      "limit": "Nâng hạ theo thở, không rig riêng",
+      "rig_bone_id": null
     },
     {
       "index": 72,
@@ -2270,7 +2326,8 @@
         "y": 0.736
       },
       "capability": "Bảo vệ tim phổi, hô hấp",
-      "limit": "Nâng hạ theo thở, không rig riêng"
+      "limit": "Nâng hạ theo thở, không rig riêng",
+      "rig_bone_id": null
     },
     {
       "index": 73,
@@ -2282,7 +2339,8 @@
         "y": 0.72
       },
       "capability": "Bảo vệ tim phổi, hô hấp",
-      "limit": "Nâng hạ theo thở, không rig riêng"
+      "limit": "Nâng hạ theo thở, không rig riêng",
+      "rig_bone_id": null
     },
     {
       "index": 74,
@@ -2294,7 +2352,8 @@
         "y": 0.704
       },
       "capability": "Bảo vệ tim phổi, hô hấp",
-      "limit": "Nâng hạ theo thở, không rig riêng"
+      "limit": "Nâng hạ theo thở, không rig riêng",
+      "rig_bone_id": null
     },
     {
       "index": 75,
@@ -2306,7 +2365,8 @@
         "y": 0.688
       },
       "capability": "Bảo vệ tim phổi, hô hấp",
-      "limit": "Nâng hạ theo thở, không rig riêng"
+      "limit": "Nâng hạ theo thở, không rig riêng",
+      "rig_bone_id": null
     },
     {
       "index": 76,
@@ -2318,7 +2378,8 @@
         "y": 0.672
       },
       "capability": "Bảo vệ tim phổi, hô hấp",
-      "limit": "Nâng hạ theo thở, không rig riêng"
+      "limit": "Nâng hạ theo thở, không rig riêng",
+      "rig_bone_id": null
     },
     {
       "index": 77,
@@ -2330,7 +2391,8 @@
         "y": 0.656
       },
       "capability": "Bảo vệ tim phổi, hô hấp",
-      "limit": "Nâng hạ theo thở, không rig riêng"
+      "limit": "Nâng hạ theo thở, không rig riêng",
+      "rig_bone_id": null
     },
     {
       "index": 78,
@@ -2342,7 +2404,8 @@
         "y": 0.64
       },
       "capability": "Bảo vệ tim phổi, hô hấp",
-      "limit": "Nâng hạ theo thở, không rig riêng"
+      "limit": "Nâng hạ theo thở, không rig riêng",
+      "rig_bone_id": null
     },
     {
       "index": 79,
@@ -2354,7 +2417,8 @@
         "y": 0.624
       },
       "capability": "Bảo vệ tim phổi, hô hấp",
-      "limit": "Nâng hạ theo thở, không rig riêng"
+      "limit": "Nâng hạ theo thở, không rig riêng",
+      "rig_bone_id": null
     },
     {
       "index": 80,
@@ -2366,7 +2430,8 @@
         "y": 0.76
       },
       "capability": "Neo sườn và xương đòn",
-      "limit": "Cứng"
+      "limit": "Cứng",
+      "rig_bone_id": null
     },
     {
       "index": 81,
@@ -2378,7 +2443,8 @@
         "y": 0.825
       },
       "capability": "Nâng vai khi giơ tay trên 120 độ",
-      "limit": "Dịch lên tối đa 0,025H"
+      "limit": "Dịch lên tối đa 0,025H",
+      "rig_bone_id": null
     },
     {
       "index": 82,
@@ -2390,7 +2456,8 @@
         "y": 0.8
       },
       "capability": "Xoay lên khi giơ tay, tỉ lệ vai bả 2:1",
-      "limit": "Xoay theo cánh tay sau 30 độ"
+      "limit": "Xoay theo cánh tay sau 30 độ",
+      "rig_bone_id": null
     },
     {
       "index": 83,
@@ -2402,7 +2469,8 @@
         "y": 0.72
       },
       "capability": "Vung vai, giơ tay",
-      "limit": "Vai gập tối đa 165 độ hoạt hình"
+      "limit": "Vai gập tối đa 165 độ hoạt hình",
+      "rig_bone_id": null
     },
     {
       "index": 84,
@@ -2414,7 +2482,8 @@
         "y": 0.56
       },
       "capability": "Gập khuỷu, sấp ngửa cẳng tay",
-      "limit": "Khuỷu chỉ gập trước 0-145 độ"
+      "limit": "Khuỷu chỉ gập trước 0-145 độ",
+      "rig_bone_id": null
     },
     {
       "index": 85,
@@ -2426,7 +2495,8 @@
         "y": 0.56
       },
       "capability": "Bản lề khuỷu",
-      "limit": "Cấm bẻ ngược"
+      "limit": "Cấm bẻ ngược",
+      "rig_bone_id": null
     },
     {
       "index": 86,
@@ -2438,7 +2508,8 @@
         "y": 0.485
       },
       "capability": "Khớp cổ tay",
-      "limit": "Cổ tay -70 tới 80 độ"
+      "limit": "Cổ tay -70 tới 80 độ",
+      "rig_bone_id": null
     },
     {
       "index": 87,
@@ -2450,7 +2521,8 @@
         "y": 0.485
       },
       "capability": "Khớp cổ tay",
-      "limit": "Cổ tay -70 tới 80 độ"
+      "limit": "Cổ tay -70 tới 80 độ",
+      "rig_bone_id": null
     },
     {
       "index": 88,
@@ -2462,7 +2534,8 @@
         "y": 0.485
       },
       "capability": "Khớp cổ tay",
-      "limit": "Cổ tay -70 tới 80 độ"
+      "limit": "Cổ tay -70 tới 80 độ",
+      "rig_bone_id": null
     },
     {
       "index": 89,
@@ -2474,7 +2547,8 @@
         "y": 0.485
       },
       "capability": "Khớp cổ tay",
-      "limit": "Cổ tay -70 tới 80 độ"
+      "limit": "Cổ tay -70 tới 80 độ",
+      "rig_bone_id": null
     },
     {
       "index": 90,
@@ -2486,7 +2560,8 @@
         "y": 0.485
       },
       "capability": "Khớp cổ tay",
-      "limit": "Cổ tay -70 tới 80 độ"
+      "limit": "Cổ tay -70 tới 80 độ",
+      "rig_bone_id": null
     },
     {
       "index": 91,
@@ -2498,7 +2573,8 @@
         "y": 0.485
       },
       "capability": "Khớp cổ tay",
-      "limit": "Cổ tay -70 tới 80 độ"
+      "limit": "Cổ tay -70 tới 80 độ",
+      "rig_bone_id": null
     },
     {
       "index": 92,
@@ -2510,7 +2586,8 @@
         "y": 0.485
       },
       "capability": "Khớp cổ tay",
-      "limit": "Cổ tay -70 tới 80 độ"
+      "limit": "Cổ tay -70 tới 80 độ",
+      "rig_bone_id": null
     },
     {
       "index": 93,
@@ -2522,7 +2599,8 @@
         "y": 0.485
       },
       "capability": "Khớp cổ tay",
-      "limit": "Cổ tay -70 tới 80 độ"
+      "limit": "Cổ tay -70 tới 80 độ",
+      "rig_bone_id": null
     },
     {
       "index": 94,
@@ -2534,7 +2612,8 @@
         "y": 0.44
       },
       "capability": "Lòng bàn tay, nắm vật",
-      "limit": "Gập nhẹ theo nắm"
+      "limit": "Gập nhẹ theo nắm",
+      "rig_bone_id": null
     },
     {
       "index": 95,
@@ -2546,7 +2625,8 @@
         "y": 0.44
       },
       "capability": "Lòng bàn tay, nắm vật",
-      "limit": "Gập nhẹ theo nắm"
+      "limit": "Gập nhẹ theo nắm",
+      "rig_bone_id": null
     },
     {
       "index": 96,
@@ -2558,7 +2638,8 @@
         "y": 0.44
       },
       "capability": "Lòng bàn tay, nắm vật",
-      "limit": "Gập nhẹ theo nắm"
+      "limit": "Gập nhẹ theo nắm",
+      "rig_bone_id": null
     },
     {
       "index": 97,
@@ -2570,7 +2651,8 @@
         "y": 0.44
       },
       "capability": "Lòng bàn tay, nắm vật",
-      "limit": "Gập nhẹ theo nắm"
+      "limit": "Gập nhẹ theo nắm",
+      "rig_bone_id": null
     },
     {
       "index": 98,
@@ -2582,7 +2664,8 @@
         "y": 0.44
       },
       "capability": "Lòng bàn tay, nắm vật",
-      "limit": "Gập nhẹ theo nắm"
+      "limit": "Gập nhẹ theo nắm",
+      "rig_bone_id": null
     },
     {
       "index": 99,
@@ -2594,7 +2677,8 @@
         "y": 0.4
       },
       "capability": "Nắm, chỉ, cầm đèn",
-      "limit": "Chỉ gập về lòng bàn tay"
+      "limit": "Chỉ gập về lòng bàn tay",
+      "rig_bone_id": null
     },
     {
       "index": 100,
@@ -2606,7 +2690,8 @@
         "y": 0.4
       },
       "capability": "Nắm, chỉ, cầm đèn",
-      "limit": "Chỉ gập về lòng bàn tay"
+      "limit": "Chỉ gập về lòng bàn tay",
+      "rig_bone_id": null
     },
     {
       "index": 101,
@@ -2618,7 +2703,8 @@
         "y": 0.4
       },
       "capability": "Nắm, chỉ, cầm đèn",
-      "limit": "Chỉ gập về lòng bàn tay"
+      "limit": "Chỉ gập về lòng bàn tay",
+      "rig_bone_id": null
     },
     {
       "index": 102,
@@ -2630,7 +2716,8 @@
         "y": 0.4
       },
       "capability": "Nắm, chỉ, cầm đèn",
-      "limit": "Chỉ gập về lòng bàn tay"
+      "limit": "Chỉ gập về lòng bàn tay",
+      "rig_bone_id": null
     },
     {
       "index": 103,
@@ -2642,7 +2729,8 @@
         "y": 0.4
       },
       "capability": "Nắm, chỉ, cầm đèn",
-      "limit": "Chỉ gập về lòng bàn tay"
+      "limit": "Chỉ gập về lòng bàn tay",
+      "rig_bone_id": null
     },
     {
       "index": 104,
@@ -2654,7 +2742,8 @@
         "y": 0.4
       },
       "capability": "Nắm, chỉ, cầm đèn",
-      "limit": "Chỉ gập về lòng bàn tay"
+      "limit": "Chỉ gập về lòng bàn tay",
+      "rig_bone_id": null
     },
     {
       "index": 105,
@@ -2666,7 +2755,8 @@
         "y": 0.4
       },
       "capability": "Nắm, chỉ, cầm đèn",
-      "limit": "Chỉ gập về lòng bàn tay"
+      "limit": "Chỉ gập về lòng bàn tay",
+      "rig_bone_id": null
     },
     {
       "index": 106,
@@ -2678,7 +2768,8 @@
         "y": 0.4
       },
       "capability": "Nắm, chỉ, cầm đèn",
-      "limit": "Chỉ gập về lòng bàn tay"
+      "limit": "Chỉ gập về lòng bàn tay",
+      "rig_bone_id": null
     },
     {
       "index": 107,
@@ -2690,7 +2781,8 @@
         "y": 0.4
       },
       "capability": "Nắm, chỉ, cầm đèn",
-      "limit": "Chỉ gập về lòng bàn tay"
+      "limit": "Chỉ gập về lòng bàn tay",
+      "rig_bone_id": null
     },
     {
       "index": 108,
@@ -2702,7 +2794,8 @@
         "y": 0.4
       },
       "capability": "Nắm, chỉ, cầm đèn",
-      "limit": "Chỉ gập về lòng bàn tay"
+      "limit": "Chỉ gập về lòng bàn tay",
+      "rig_bone_id": null
     },
     {
       "index": 109,
@@ -2714,7 +2807,8 @@
         "y": 0.4
       },
       "capability": "Nắm, chỉ, cầm đèn",
-      "limit": "Chỉ gập về lòng bàn tay"
+      "limit": "Chỉ gập về lòng bàn tay",
+      "rig_bone_id": null
     },
     {
       "index": 110,
@@ -2726,7 +2820,8 @@
         "y": 0.4
       },
       "capability": "Nắm, chỉ, cầm đèn",
-      "limit": "Chỉ gập về lòng bàn tay"
+      "limit": "Chỉ gập về lòng bàn tay",
+      "rig_bone_id": null
     },
     {
       "index": 111,
@@ -2738,7 +2833,8 @@
         "y": 0.4
       },
       "capability": "Nắm, chỉ, cầm đèn",
-      "limit": "Chỉ gập về lòng bàn tay"
+      "limit": "Chỉ gập về lòng bàn tay",
+      "rig_bone_id": null
     },
     {
       "index": 112,
@@ -2750,7 +2846,8 @@
         "y": 0.4
       },
       "capability": "Nắm, chỉ, cầm đèn",
-      "limit": "Chỉ gập về lòng bàn tay"
+      "limit": "Chỉ gập về lòng bàn tay",
+      "rig_bone_id": null
     },
     {
       "index": 113,
@@ -2762,7 +2859,8 @@
         "y": 0.825
       },
       "capability": "Nâng vai khi giơ tay trên 120 độ",
-      "limit": "Dịch lên tối đa 0,025H"
+      "limit": "Dịch lên tối đa 0,025H",
+      "rig_bone_id": null
     },
     {
       "index": 114,
@@ -2774,7 +2872,8 @@
         "y": 0.8
       },
       "capability": "Xoay lên khi giơ tay, tỉ lệ vai bả 2:1",
-      "limit": "Xoay theo cánh tay sau 30 độ"
+      "limit": "Xoay theo cánh tay sau 30 độ",
+      "rig_bone_id": null
     },
     {
       "index": 115,
@@ -2786,7 +2885,8 @@
         "y": 0.72
       },
       "capability": "Vung vai, giơ tay",
-      "limit": "Vai gập tối đa 165 độ hoạt hình"
+      "limit": "Vai gập tối đa 165 độ hoạt hình",
+      "rig_bone_id": null
     },
     {
       "index": 116,
@@ -2798,7 +2898,8 @@
         "y": 0.56
       },
       "capability": "Gập khuỷu, sấp ngửa cẳng tay",
-      "limit": "Khuỷu chỉ gập trước 0-145 độ"
+      "limit": "Khuỷu chỉ gập trước 0-145 độ",
+      "rig_bone_id": null
     },
     {
       "index": 117,
@@ -2810,7 +2911,8 @@
         "y": 0.56
       },
       "capability": "Bản lề khuỷu",
-      "limit": "Cấm bẻ ngược"
+      "limit": "Cấm bẻ ngược",
+      "rig_bone_id": null
     },
     {
       "index": 118,
@@ -2822,7 +2924,8 @@
         "y": 0.485
       },
       "capability": "Khớp cổ tay",
-      "limit": "Cổ tay -70 tới 80 độ"
+      "limit": "Cổ tay -70 tới 80 độ",
+      "rig_bone_id": null
     },
     {
       "index": 119,
@@ -2834,7 +2937,8 @@
         "y": 0.485
       },
       "capability": "Khớp cổ tay",
-      "limit": "Cổ tay -70 tới 80 độ"
+      "limit": "Cổ tay -70 tới 80 độ",
+      "rig_bone_id": null
     },
     {
       "index": 120,
@@ -2846,7 +2950,8 @@
         "y": 0.485
       },
       "capability": "Khớp cổ tay",
-      "limit": "Cổ tay -70 tới 80 độ"
+      "limit": "Cổ tay -70 tới 80 độ",
+      "rig_bone_id": null
     },
     {
       "index": 121,
@@ -2858,7 +2963,8 @@
         "y": 0.485
       },
       "capability": "Khớp cổ tay",
-      "limit": "Cổ tay -70 tới 80 độ"
+      "limit": "Cổ tay -70 tới 80 độ",
+      "rig_bone_id": null
     },
     {
       "index": 122,
@@ -2870,7 +2976,8 @@
         "y": 0.485
       },
       "capability": "Khớp cổ tay",
-      "limit": "Cổ tay -70 tới 80 độ"
+      "limit": "Cổ tay -70 tới 80 độ",
+      "rig_bone_id": null
     },
     {
       "index": 123,
@@ -2882,7 +2989,8 @@
         "y": 0.485
       },
       "capability": "Khớp cổ tay",
-      "limit": "Cổ tay -70 tới 80 độ"
+      "limit": "Cổ tay -70 tới 80 độ",
+      "rig_bone_id": null
     },
     {
       "index": 124,
@@ -2894,7 +3002,8 @@
         "y": 0.485
       },
       "capability": "Khớp cổ tay",
-      "limit": "Cổ tay -70 tới 80 độ"
+      "limit": "Cổ tay -70 tới 80 độ",
+      "rig_bone_id": null
     },
     {
       "index": 125,
@@ -2906,7 +3015,8 @@
         "y": 0.485
       },
       "capability": "Khớp cổ tay",
-      "limit": "Cổ tay -70 tới 80 độ"
+      "limit": "Cổ tay -70 tới 80 độ",
+      "rig_bone_id": null
     },
     {
       "index": 126,
@@ -2918,7 +3028,8 @@
         "y": 0.44
       },
       "capability": "Lòng bàn tay, nắm vật",
-      "limit": "Gập nhẹ theo nắm"
+      "limit": "Gập nhẹ theo nắm",
+      "rig_bone_id": null
     },
     {
       "index": 127,
@@ -2930,7 +3041,8 @@
         "y": 0.44
       },
       "capability": "Lòng bàn tay, nắm vật",
-      "limit": "Gập nhẹ theo nắm"
+      "limit": "Gập nhẹ theo nắm",
+      "rig_bone_id": null
     },
     {
       "index": 128,
@@ -2942,7 +3054,8 @@
         "y": 0.44
       },
       "capability": "Lòng bàn tay, nắm vật",
-      "limit": "Gập nhẹ theo nắm"
+      "limit": "Gập nhẹ theo nắm",
+      "rig_bone_id": null
     },
     {
       "index": 129,
@@ -2954,7 +3067,8 @@
         "y": 0.44
       },
       "capability": "Lòng bàn tay, nắm vật",
-      "limit": "Gập nhẹ theo nắm"
+      "limit": "Gập nhẹ theo nắm",
+      "rig_bone_id": null
     },
     {
       "index": 130,
@@ -2966,7 +3080,8 @@
         "y": 0.44
       },
       "capability": "Lòng bàn tay, nắm vật",
-      "limit": "Gập nhẹ theo nắm"
+      "limit": "Gập nhẹ theo nắm",
+      "rig_bone_id": null
     },
     {
       "index": 131,
@@ -2978,7 +3093,8 @@
         "y": 0.4
       },
       "capability": "Nắm, chỉ, cầm đèn",
-      "limit": "Chỉ gập về lòng bàn tay"
+      "limit": "Chỉ gập về lòng bàn tay",
+      "rig_bone_id": null
     },
     {
       "index": 132,
@@ -2990,7 +3106,8 @@
         "y": 0.4
       },
       "capability": "Nắm, chỉ, cầm đèn",
-      "limit": "Chỉ gập về lòng bàn tay"
+      "limit": "Chỉ gập về lòng bàn tay",
+      "rig_bone_id": null
     },
     {
       "index": 133,
@@ -3002,7 +3119,8 @@
         "y": 0.4
       },
       "capability": "Nắm, chỉ, cầm đèn",
-      "limit": "Chỉ gập về lòng bàn tay"
+      "limit": "Chỉ gập về lòng bàn tay",
+      "rig_bone_id": null
     },
     {
       "index": 134,
@@ -3014,7 +3132,8 @@
         "y": 0.4
       },
       "capability": "Nắm, chỉ, cầm đèn",
-      "limit": "Chỉ gập về lòng bàn tay"
+      "limit": "Chỉ gập về lòng bàn tay",
+      "rig_bone_id": null
     },
     {
       "index": 135,
@@ -3026,7 +3145,8 @@
         "y": 0.4
       },
       "capability": "Nắm, chỉ, cầm đèn",
-      "limit": "Chỉ gập về lòng bàn tay"
+      "limit": "Chỉ gập về lòng bàn tay",
+      "rig_bone_id": null
     },
     {
       "index": 136,
@@ -3038,7 +3158,8 @@
         "y": 0.4
       },
       "capability": "Nắm, chỉ, cầm đèn",
-      "limit": "Chỉ gập về lòng bàn tay"
+      "limit": "Chỉ gập về lòng bàn tay",
+      "rig_bone_id": null
     },
     {
       "index": 137,
@@ -3050,7 +3171,8 @@
         "y": 0.4
       },
       "capability": "Nắm, chỉ, cầm đèn",
-      "limit": "Chỉ gập về lòng bàn tay"
+      "limit": "Chỉ gập về lòng bàn tay",
+      "rig_bone_id": null
     },
     {
       "index": 138,
@@ -3062,7 +3184,8 @@
         "y": 0.4
       },
       "capability": "Nắm, chỉ, cầm đèn",
-      "limit": "Chỉ gập về lòng bàn tay"
+      "limit": "Chỉ gập về lòng bàn tay",
+      "rig_bone_id": null
     },
     {
       "index": 139,
@@ -3074,7 +3197,8 @@
         "y": 0.4
       },
       "capability": "Nắm, chỉ, cầm đèn",
-      "limit": "Chỉ gập về lòng bàn tay"
+      "limit": "Chỉ gập về lòng bàn tay",
+      "rig_bone_id": null
     },
     {
       "index": 140,
@@ -3086,7 +3210,8 @@
         "y": 0.4
       },
       "capability": "Nắm, chỉ, cầm đèn",
-      "limit": "Chỉ gập về lòng bàn tay"
+      "limit": "Chỉ gập về lòng bàn tay",
+      "rig_bone_id": null
     },
     {
       "index": 141,
@@ -3098,7 +3223,8 @@
         "y": 0.4
       },
       "capability": "Nắm, chỉ, cầm đèn",
-      "limit": "Chỉ gập về lòng bàn tay"
+      "limit": "Chỉ gập về lòng bàn tay",
+      "rig_bone_id": null
     },
     {
       "index": 142,
@@ -3110,7 +3236,8 @@
         "y": 0.4
       },
       "capability": "Nắm, chỉ, cầm đèn",
-      "limit": "Chỉ gập về lòng bàn tay"
+      "limit": "Chỉ gập về lòng bàn tay",
+      "rig_bone_id": null
     },
     {
       "index": 143,
@@ -3122,7 +3249,8 @@
         "y": 0.4
       },
       "capability": "Nắm, chỉ, cầm đèn",
-      "limit": "Chỉ gập về lòng bàn tay"
+      "limit": "Chỉ gập về lòng bàn tay",
+      "rig_bone_id": null
     },
     {
       "index": 144,
@@ -3134,7 +3262,8 @@
         "y": 0.4
       },
       "capability": "Nắm, chỉ, cầm đèn",
-      "limit": "Chỉ gập về lòng bàn tay"
+      "limit": "Chỉ gập về lòng bàn tay",
+      "rig_bone_id": null
     },
     {
       "index": 145,
@@ -3146,7 +3275,8 @@
         "y": 0.53
       },
       "capability": "Gốc chịu lực, khớp hông",
-      "limit": "Nghiêng chậu tối đa 50 độ khi cúi"
+      "limit": "Nghiêng chậu tối đa 50 độ khi cúi",
+      "rig_bone_id": null
     },
     {
       "index": 146,
@@ -3158,7 +3288,8 @@
         "y": 0.41
       },
       "capability": "Bước, chịu lực, gập hông",
-      "limit": "Hông -30 tới 120 độ"
+      "limit": "Hông -30 tới 120 độ",
+      "rig_bone_id": null
     },
     {
       "index": 147,
@@ -3170,7 +3301,8 @@
         "y": 0.285
       },
       "capability": "Đòn bẩy gối",
-      "limit": "Trượt theo gối"
+      "limit": "Trượt theo gối",
+      "rig_bone_id": null
     },
     {
       "index": 148,
@@ -3182,7 +3314,8 @@
         "y": 0.16
       },
       "capability": "Chịu lực ống chân",
-      "limit": "Gối chỉ gập sau 0-135 độ"
+      "limit": "Gối chỉ gập sau 0-135 độ",
+      "rig_bone_id": null
     },
     {
       "index": 149,
@@ -3194,7 +3327,8 @@
         "y": 0.16
       },
       "capability": "Neo cơ, ổn định cổ chân",
-      "limit": "Không chịu lực chính"
+      "limit": "Không chịu lực chính",
+      "rig_bone_id": null
     },
     {
       "index": 150,
@@ -3206,7 +3340,8 @@
         "y": 0.039
       },
       "capability": "Vòm bàn chân, tiếp đất đẩy",
-      "limit": "Cổ chân gập mu 20 duỗi bàn 50 độ"
+      "limit": "Cổ chân gập mu 20 duỗi bàn 50 độ",
+      "rig_bone_id": null
     },
     {
       "index": 151,
@@ -3218,7 +3353,8 @@
         "y": 0.039
       },
       "capability": "Vòm bàn chân, tiếp đất đẩy",
-      "limit": "Cổ chân gập mu 20 duỗi bàn 50 độ"
+      "limit": "Cổ chân gập mu 20 duỗi bàn 50 độ",
+      "rig_bone_id": null
     },
     {
       "index": 152,
@@ -3230,7 +3366,8 @@
         "y": 0.039
       },
       "capability": "Vòm bàn chân, tiếp đất đẩy",
-      "limit": "Cổ chân gập mu 20 duỗi bàn 50 độ"
+      "limit": "Cổ chân gập mu 20 duỗi bàn 50 độ",
+      "rig_bone_id": null
     },
     {
       "index": 153,
@@ -3242,7 +3379,8 @@
         "y": 0.039
       },
       "capability": "Vòm bàn chân, tiếp đất đẩy",
-      "limit": "Cổ chân gập mu 20 duỗi bàn 50 độ"
+      "limit": "Cổ chân gập mu 20 duỗi bàn 50 độ",
+      "rig_bone_id": null
     },
     {
       "index": 154,
@@ -3254,7 +3392,8 @@
         "y": 0.039
       },
       "capability": "Vòm bàn chân, tiếp đất đẩy",
-      "limit": "Cổ chân gập mu 20 duỗi bàn 50 độ"
+      "limit": "Cổ chân gập mu 20 duỗi bàn 50 độ",
+      "rig_bone_id": null
     },
     {
       "index": 155,
@@ -3266,7 +3405,8 @@
         "y": 0.039
       },
       "capability": "Vòm bàn chân, tiếp đất đẩy",
-      "limit": "Cổ chân gập mu 20 duỗi bàn 50 độ"
+      "limit": "Cổ chân gập mu 20 duỗi bàn 50 độ",
+      "rig_bone_id": null
     },
     {
       "index": 156,
@@ -3278,7 +3418,8 @@
         "y": 0.039
       },
       "capability": "Vòm bàn chân, tiếp đất đẩy",
-      "limit": "Cổ chân gập mu 20 duỗi bàn 50 độ"
+      "limit": "Cổ chân gập mu 20 duỗi bàn 50 độ",
+      "rig_bone_id": null
     },
     {
       "index": 157,
@@ -3290,7 +3431,8 @@
         "y": 0.02
       },
       "capability": "Đẩy mũi chân",
-      "limit": "Khớp ức bàn chân khi đẩy"
+      "limit": "Khớp ức bàn chân khi đẩy",
+      "rig_bone_id": null
     },
     {
       "index": 158,
@@ -3302,7 +3444,8 @@
         "y": 0.02
       },
       "capability": "Đẩy mũi chân",
-      "limit": "Khớp ức bàn chân khi đẩy"
+      "limit": "Khớp ức bàn chân khi đẩy",
+      "rig_bone_id": null
     },
     {
       "index": 159,
@@ -3314,7 +3457,8 @@
         "y": 0.02
       },
       "capability": "Đẩy mũi chân",
-      "limit": "Khớp ức bàn chân khi đẩy"
+      "limit": "Khớp ức bàn chân khi đẩy",
+      "rig_bone_id": null
     },
     {
       "index": 160,
@@ -3326,7 +3470,8 @@
         "y": 0.02
       },
       "capability": "Đẩy mũi chân",
-      "limit": "Khớp ức bàn chân khi đẩy"
+      "limit": "Khớp ức bàn chân khi đẩy",
+      "rig_bone_id": null
     },
     {
       "index": 161,
@@ -3338,7 +3483,8 @@
         "y": 0.02
       },
       "capability": "Đẩy mũi chân",
-      "limit": "Khớp ức bàn chân khi đẩy"
+      "limit": "Khớp ức bàn chân khi đẩy",
+      "rig_bone_id": null
     },
     {
       "index": 162,
@@ -3350,7 +3496,8 @@
         "y": 0.01
       },
       "capability": "Bám đất, đẩy bước",
-      "limit": "Chỉ gập xuống bám đất"
+      "limit": "Chỉ gập xuống bám đất",
+      "rig_bone_id": null
     },
     {
       "index": 163,
@@ -3362,7 +3509,8 @@
         "y": 0.01
       },
       "capability": "Bám đất, đẩy bước",
-      "limit": "Chỉ gập xuống bám đất"
+      "limit": "Chỉ gập xuống bám đất",
+      "rig_bone_id": null
     },
     {
       "index": 164,
@@ -3374,7 +3522,8 @@
         "y": 0.01
       },
       "capability": "Bám đất, đẩy bước",
-      "limit": "Chỉ gập xuống bám đất"
+      "limit": "Chỉ gập xuống bám đất",
+      "rig_bone_id": null
     },
     {
       "index": 165,
@@ -3386,7 +3535,8 @@
         "y": 0.01
       },
       "capability": "Bám đất, đẩy bước",
-      "limit": "Chỉ gập xuống bám đất"
+      "limit": "Chỉ gập xuống bám đất",
+      "rig_bone_id": null
     },
     {
       "index": 166,
@@ -3398,7 +3548,8 @@
         "y": 0.01
       },
       "capability": "Bám đất, đẩy bước",
-      "limit": "Chỉ gập xuống bám đất"
+      "limit": "Chỉ gập xuống bám đất",
+      "rig_bone_id": null
     },
     {
       "index": 167,
@@ -3410,7 +3561,8 @@
         "y": 0.01
       },
       "capability": "Bám đất, đẩy bước",
-      "limit": "Chỉ gập xuống bám đất"
+      "limit": "Chỉ gập xuống bám đất",
+      "rig_bone_id": null
     },
     {
       "index": 168,
@@ -3422,7 +3574,8 @@
         "y": 0.01
       },
       "capability": "Bám đất, đẩy bước",
-      "limit": "Chỉ gập xuống bám đất"
+      "limit": "Chỉ gập xuống bám đất",
+      "rig_bone_id": null
     },
     {
       "index": 169,
@@ -3434,7 +3587,8 @@
         "y": 0.01
       },
       "capability": "Bám đất, đẩy bước",
-      "limit": "Chỉ gập xuống bám đất"
+      "limit": "Chỉ gập xuống bám đất",
+      "rig_bone_id": null
     },
     {
       "index": 170,
@@ -3446,7 +3600,8 @@
         "y": 0.01
       },
       "capability": "Bám đất, đẩy bước",
-      "limit": "Chỉ gập xuống bám đất"
+      "limit": "Chỉ gập xuống bám đất",
+      "rig_bone_id": null
     },
     {
       "index": 171,
@@ -3458,7 +3613,8 @@
         "y": 0.01
       },
       "capability": "Bám đất, đẩy bước",
-      "limit": "Chỉ gập xuống bám đất"
+      "limit": "Chỉ gập xuống bám đất",
+      "rig_bone_id": null
     },
     {
       "index": 172,
@@ -3470,7 +3626,8 @@
         "y": 0.01
       },
       "capability": "Bám đất, đẩy bước",
-      "limit": "Chỉ gập xuống bám đất"
+      "limit": "Chỉ gập xuống bám đất",
+      "rig_bone_id": null
     },
     {
       "index": 173,
@@ -3482,7 +3639,8 @@
         "y": 0.01
       },
       "capability": "Bám đất, đẩy bước",
-      "limit": "Chỉ gập xuống bám đất"
+      "limit": "Chỉ gập xuống bám đất",
+      "rig_bone_id": null
     },
     {
       "index": 174,
@@ -3494,7 +3652,8 @@
         "y": 0.01
       },
       "capability": "Bám đất, đẩy bước",
-      "limit": "Chỉ gập xuống bám đất"
+      "limit": "Chỉ gập xuống bám đất",
+      "rig_bone_id": null
     },
     {
       "index": 175,
@@ -3506,7 +3665,8 @@
         "y": 0.01
       },
       "capability": "Bám đất, đẩy bước",
-      "limit": "Chỉ gập xuống bám đất"
+      "limit": "Chỉ gập xuống bám đất",
+      "rig_bone_id": null
     },
     {
       "index": 176,
@@ -3518,7 +3678,8 @@
         "y": 0.53
       },
       "capability": "Gốc chịu lực, khớp hông",
-      "limit": "Nghiêng chậu tối đa 50 độ khi cúi"
+      "limit": "Nghiêng chậu tối đa 50 độ khi cúi",
+      "rig_bone_id": null
     },
     {
       "index": 177,
@@ -3530,7 +3691,8 @@
         "y": 0.41
       },
       "capability": "Bước, chịu lực, gập hông",
-      "limit": "Hông -30 tới 120 độ"
+      "limit": "Hông -30 tới 120 độ",
+      "rig_bone_id": null
     },
     {
       "index": 178,
@@ -3542,7 +3704,8 @@
         "y": 0.285
       },
       "capability": "Đòn bẩy gối",
-      "limit": "Trượt theo gối"
+      "limit": "Trượt theo gối",
+      "rig_bone_id": null
     },
     {
       "index": 179,
@@ -3554,7 +3717,8 @@
         "y": 0.16
       },
       "capability": "Chịu lực ống chân",
-      "limit": "Gối chỉ gập sau 0-135 độ"
+      "limit": "Gối chỉ gập sau 0-135 độ",
+      "rig_bone_id": null
     },
     {
       "index": 180,
@@ -3566,7 +3730,8 @@
         "y": 0.16
       },
       "capability": "Neo cơ, ổn định cổ chân",
-      "limit": "Không chịu lực chính"
+      "limit": "Không chịu lực chính",
+      "rig_bone_id": null
     },
     {
       "index": 181,
@@ -3578,7 +3743,8 @@
         "y": 0.039
       },
       "capability": "Vòm bàn chân, tiếp đất đẩy",
-      "limit": "Cổ chân gập mu 20 duỗi bàn 50 độ"
+      "limit": "Cổ chân gập mu 20 duỗi bàn 50 độ",
+      "rig_bone_id": null
     },
     {
       "index": 182,
@@ -3590,7 +3756,8 @@
         "y": 0.039
       },
       "capability": "Vòm bàn chân, tiếp đất đẩy",
-      "limit": "Cổ chân gập mu 20 duỗi bàn 50 độ"
+      "limit": "Cổ chân gập mu 20 duỗi bàn 50 độ",
+      "rig_bone_id": null
     },
     {
       "index": 183,
@@ -3602,7 +3769,8 @@
         "y": 0.039
       },
       "capability": "Vòm bàn chân, tiếp đất đẩy",
-      "limit": "Cổ chân gập mu 20 duỗi bàn 50 độ"
+      "limit": "Cổ chân gập mu 20 duỗi bàn 50 độ",
+      "rig_bone_id": null
     },
     {
       "index": 184,
@@ -3614,7 +3782,8 @@
         "y": 0.039
       },
       "capability": "Vòm bàn chân, tiếp đất đẩy",
-      "limit": "Cổ chân gập mu 20 duỗi bàn 50 độ"
+      "limit": "Cổ chân gập mu 20 duỗi bàn 50 độ",
+      "rig_bone_id": null
     },
     {
       "index": 185,
@@ -3626,7 +3795,8 @@
         "y": 0.039
       },
       "capability": "Vòm bàn chân, tiếp đất đẩy",
-      "limit": "Cổ chân gập mu 20 duỗi bàn 50 độ"
+      "limit": "Cổ chân gập mu 20 duỗi bàn 50 độ",
+      "rig_bone_id": null
     },
     {
       "index": 186,
@@ -3638,7 +3808,8 @@
         "y": 0.039
       },
       "capability": "Vòm bàn chân, tiếp đất đẩy",
-      "limit": "Cổ chân gập mu 20 duỗi bàn 50 độ"
+      "limit": "Cổ chân gập mu 20 duỗi bàn 50 độ",
+      "rig_bone_id": null
     },
     {
       "index": 187,
@@ -3650,7 +3821,8 @@
         "y": 0.039
       },
       "capability": "Vòm bàn chân, tiếp đất đẩy",
-      "limit": "Cổ chân gập mu 20 duỗi bàn 50 độ"
+      "limit": "Cổ chân gập mu 20 duỗi bàn 50 độ",
+      "rig_bone_id": null
     },
     {
       "index": 188,
@@ -3662,7 +3834,8 @@
         "y": 0.02
       },
       "capability": "Đẩy mũi chân",
-      "limit": "Khớp ức bàn chân khi đẩy"
+      "limit": "Khớp ức bàn chân khi đẩy",
+      "rig_bone_id": null
     },
     {
       "index": 189,
@@ -3674,7 +3847,8 @@
         "y": 0.02
       },
       "capability": "Đẩy mũi chân",
-      "limit": "Khớp ức bàn chân khi đẩy"
+      "limit": "Khớp ức bàn chân khi đẩy",
+      "rig_bone_id": null
     },
     {
       "index": 190,
@@ -3686,7 +3860,8 @@
         "y": 0.02
       },
       "capability": "Đẩy mũi chân",
-      "limit": "Khớp ức bàn chân khi đẩy"
+      "limit": "Khớp ức bàn chân khi đẩy",
+      "rig_bone_id": null
     },
     {
       "index": 191,
@@ -3698,7 +3873,8 @@
         "y": 0.02
       },
       "capability": "Đẩy mũi chân",
-      "limit": "Khớp ức bàn chân khi đẩy"
+      "limit": "Khớp ức bàn chân khi đẩy",
+      "rig_bone_id": null
     },
     {
       "index": 192,
@@ -3710,7 +3886,8 @@
         "y": 0.02
       },
       "capability": "Đẩy mũi chân",
-      "limit": "Khớp ức bàn chân khi đẩy"
+      "limit": "Khớp ức bàn chân khi đẩy",
+      "rig_bone_id": null
     },
     {
       "index": 193,
@@ -3722,7 +3899,8 @@
         "y": 0.01
       },
       "capability": "Bám đất, đẩy bước",
-      "limit": "Chỉ gập xuống bám đất"
+      "limit": "Chỉ gập xuống bám đất",
+      "rig_bone_id": null
     },
     {
       "index": 194,
@@ -3734,7 +3912,8 @@
         "y": 0.01
       },
       "capability": "Bám đất, đẩy bước",
-      "limit": "Chỉ gập xuống bám đất"
+      "limit": "Chỉ gập xuống bám đất",
+      "rig_bone_id": null
     },
     {
       "index": 195,
@@ -3746,7 +3925,8 @@
         "y": 0.01
       },
       "capability": "Bám đất, đẩy bước",
-      "limit": "Chỉ gập xuống bám đất"
+      "limit": "Chỉ gập xuống bám đất",
+      "rig_bone_id": null
     },
     {
       "index": 196,
@@ -3758,7 +3938,8 @@
         "y": 0.01
       },
       "capability": "Bám đất, đẩy bước",
-      "limit": "Chỉ gập xuống bám đất"
+      "limit": "Chỉ gập xuống bám đất",
+      "rig_bone_id": null
     },
     {
       "index": 197,
@@ -3770,7 +3951,8 @@
         "y": 0.01
       },
       "capability": "Bám đất, đẩy bước",
-      "limit": "Chỉ gập xuống bám đất"
+      "limit": "Chỉ gập xuống bám đất",
+      "rig_bone_id": null
     },
     {
       "index": 198,
@@ -3782,7 +3964,8 @@
         "y": 0.01
       },
       "capability": "Bám đất, đẩy bước",
-      "limit": "Chỉ gập xuống bám đất"
+      "limit": "Chỉ gập xuống bám đất",
+      "rig_bone_id": null
     },
     {
       "index": 199,
@@ -3794,7 +3977,8 @@
         "y": 0.01
       },
       "capability": "Bám đất, đẩy bước",
-      "limit": "Chỉ gập xuống bám đất"
+      "limit": "Chỉ gập xuống bám đất",
+      "rig_bone_id": null
     },
     {
       "index": 200,
@@ -3806,7 +3990,8 @@
         "y": 0.01
       },
       "capability": "Bám đất, đẩy bước",
-      "limit": "Chỉ gập xuống bám đất"
+      "limit": "Chỉ gập xuống bám đất",
+      "rig_bone_id": null
     },
     {
       "index": 201,
@@ -3818,7 +4003,8 @@
         "y": 0.01
       },
       "capability": "Bám đất, đẩy bước",
-      "limit": "Chỉ gập xuống bám đất"
+      "limit": "Chỉ gập xuống bám đất",
+      "rig_bone_id": null
     },
     {
       "index": 202,
@@ -3830,7 +4016,8 @@
         "y": 0.01
       },
       "capability": "Bám đất, đẩy bước",
-      "limit": "Chỉ gập xuống bám đất"
+      "limit": "Chỉ gập xuống bám đất",
+      "rig_bone_id": null
     },
     {
       "index": 203,
@@ -3842,7 +4029,8 @@
         "y": 0.01
       },
       "capability": "Bám đất, đẩy bước",
-      "limit": "Chỉ gập xuống bám đất"
+      "limit": "Chỉ gập xuống bám đất",
+      "rig_bone_id": null
     },
     {
       "index": 204,
@@ -3854,7 +4042,8 @@
         "y": 0.01
       },
       "capability": "Bám đất, đẩy bước",
-      "limit": "Chỉ gập xuống bám đất"
+      "limit": "Chỉ gập xuống bám đất",
+      "rig_bone_id": null
     },
     {
       "index": 205,
@@ -3866,7 +4055,8 @@
         "y": 0.01
       },
       "capability": "Bám đất, đẩy bước",
-      "limit": "Chỉ gập xuống bám đất"
+      "limit": "Chỉ gập xuống bám đất",
+      "rig_bone_id": null
     },
     {
       "index": 206,
@@ -3878,7 +4068,8 @@
         "y": 0.01
       },
       "capability": "Bám đất, đẩy bước",
-      "limit": "Chỉ gập xuống bám đất"
+      "limit": "Chỉ gập xuống bám đất",
+      "rig_bone_id": null
     }
   ],
   "bone_count": 206,
@@ -3932,5 +4123,21 @@
       "leg_ratio_note": "Chân ngắn tương đối, thân và đầu lớn tương đối",
       "notes": "Không dùng tỉ lệ người lớn thu nhỏ"
     }
-  }
+  },
+  "blender_axis_map": {
+    "x": "X",
+    "y": "Z",
+    "z": "-Y"
+  },
+  "red_team_patches_v1_0_2": [
+    "length_H equals rest_position distance",
+    "pose roots recomputed with stance_foot",
+    "omega zeta physics no CFL explosion",
+    "Winter radius of gyration per group",
+    "removed duplicate motion branch",
+    "blender axis map Y-up to Z-up",
+    "turn_head yaw separate from pitch",
+    "three-quarter offset 0.08-0.09H",
+    "206 bones kept in same file per owner request with rig_bone_id link"
+  ]
 }
