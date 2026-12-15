@@ -57,7 +57,7 @@ function targets(t){
  return T;
 }
 setTimeout(()=>{if(!ready)document.getElementById('status').textContent='Mô hình đang tải chậm, kiểm mạng rồi tải lại trang.';},15000);
-loader.load('https://raw.githubusercontent.com/JMK712/human-anatomy-online/e13af7f4dfbe3336b7b588b8458805cd2971ef4e/public/models/skeleton.glb',gltf=>{
+loader.load('./skeleton.glb',gltf=>{
  const model=gltf.scene;const meshes=[];
  model.traverse(o=>{if(o.isMesh){if(/skeletalsystem|label|text/i.test((o.name||'').replace(/[^a-z0-9]/gi,''))){o.visible=false;}else{meshes.push(o);o.material=new THREE.MeshStandardMaterial({color:0xe8dcc0,roughness:0.65,metalness:0.02});}}});
  model.updateMatrixWorld(true);
