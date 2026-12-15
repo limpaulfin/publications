@@ -150,7 +150,7 @@ function animate(){requestAnimationFrame(animate);
  const now=performance.now();let dt=Math.min(0.1,(now-last)/1000);last=now;
  if(ready&&root){
   const t=(now-t0)/1000,T=targets(t);
-  const steps=8,h=dt/steps,k=26,c=2*Math.sqrt(k)*0.92; // lò xo giảm chấn gần tới hạn
+  const steps=8,h=dt/steps,k=mode==='walk'?140:26,c=2*Math.sqrt(k)*0.92; // lò xo giảm chấn gần tới hạn
   for(let i=0;i<steps;i++)for(const key of keys){const j=J[key];j.v+=((T[key]-j.a)*k-j.v*c)*h;j.a+=j.v*h;}
   const G=window.__G;
   G.torso.rotation.x=J.torso.a;G.torso.rotation.y=J.torsoY.a;G.head.rotation.y=J.headY.a;G.head.rotation.x=J.headX.a;
