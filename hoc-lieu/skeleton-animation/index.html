@@ -1,39 +1,37 @@
 <!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Skeleton Animation — thư viện ngoài three.js + BVH người thật</title>
+<title>Skeleton Animation — khung xương người thật 206 xương</title>
 <style>body{margin:0;background:#111;color:#f2ead6;font-family:system-ui,sans-serif;text-align:center}
-#app{width:100vw;height:78vh}button{background:#f2ead6;color:#111;border:0;border-radius:8px;padding:9px 15px;margin:4px;font-weight:700;cursor:pointer}
-.small{font-size:13px;padding:8px;line-height:1.5}</style>
+#app{width:100vw;height:80vh}.small{font-size:13px;padding:8px;line-height:1.5}</style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
-</head><body><h2>🦴 Skeleton Animation</h2>
-<div class="small">Thư viện ngoài: three.js (MIT) BVHLoader + SkeletonHelper, dữ liệu chuyển động BVH người thật từ kho ví dụ three.js. Không tự chế thư viện skeleton. Lớp giải phẫu 206 xương: BodyParts3D CC BY 4.0. Rig lái animation chuẩn thư viện: MakeHuman MPFB 163 xương, template nam nữ trẻ em sinh bằng tham số giới tính và tuổi.</div>
-<div id="app"></div>
-<button id="play">Dừng / Chạy</button><button id="slow">Slow motion 0,5x</button><button id="normal">Tốc độ thường</button>
-<div class="small" id="status">Đang tải BVH người thật…</div>
+</head><body><h2>🦴 Khung xương người thật</h2>
+<div class="small">Mô hình giải phẫu người thật Z-Anatomy / BodyParts3D, CC BY-SA 4.0, © The Database Center for Life Science. Hiển thị bằng thư viện ngoài three.js GLTFLoader. Kéo để xoay, cuộn hoặc chụm để phóng.</div>
+<div id="app"></div><div class="small" id="status">Đang tải khung xương người thật…</div>
 <script type="module">
 import * as THREE from 'three';
-import {BVHLoader} from 'three/addons/loaders/BVHLoader.js';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {DRACOLoader} from 'three/addons/loaders/DRACOLoader.js';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 const app=document.getElementById('app');
-const scene=new THREE.Scene();scene.background=new THREE.Color(0x1a0508);
-const camera=new THREE.PerspectiveCamera(45,app.clientWidth/app.clientHeight,0.1,1000);camera.position.set(0,60,180);
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x160508);
+const camera=new THREE.PerspectiveCamera(42,app.clientWidth/app.clientHeight,0.01,100);
 const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setSize(app.clientWidth,app.clientHeight);app.appendChild(renderer.domElement);
-const controls=new OrbitControls(camera,renderer.domElement);controls.target.set(0,55,0);
-scene.add(new THREE.GridHelper(200,20,0x8a6d3b,0x444444));
-scene.add(new THREE.AmbientLight(0xffffff,1.2));
-let mixer,clock=new THREE.Clock(),playing=true;
-const loader=new BVHLoader();
-loader.load('https://cdn.jsdelivr.net/gh/mrdoob/three.js@r160/examples/models/bvh/pirouette.bvh',result=>{
- const helper=new THREE.SkeletonHelper(result.skeleton.bones[0]);helper.skeleton=result.skeleton;
- scene.add(result.skeleton.bones[0]);scene.add(helper);
- mixer=new THREE.AnimationMixer(result.skeleton.bones[0]);
- mixer.clipAction(result.clip).setEffectiveWeight(1).play();
- document.getElementById('status').textContent='Đã tải skeleton người thật: '+result.skeleton.bones.length+' khớp BVH, animation '+result.clip.duration.toFixed(2)+' giây. Kéo để xoay, cuộn để phóng.';
-},undefined,e=>{document.getElementById('status').textContent='Không tải được BVH: '+e.message;});
-document.getElementById('play').onclick=()=>{playing=!playing;};
-document.getElementById('slow').onclick=()=>{if(mixer)mixer.timeScale=0.5;};
-document.getElementById('normal').onclick=()=>{if(mixer)mixer.timeScale=1;};
-function animate(){requestAnimationFrame(animate);const dt=clock.getDelta();
- if(mixer&&playing)mixer.update(dt);controls.update();renderer.render(scene,camera);}
+const controls=new OrbitControls(camera,renderer.domElement);
+scene.add(new THREE.AmbientLight(0xffffff,1.6));
+const key=new THREE.DirectionalLight(0xffffff,2.4);key.position.set(2,3,4);scene.add(key);
+const fill=new THREE.DirectionalLight(0xffe0b3,1.1);fill.position.set(-3,1,-2);scene.add(fill);
+const draco=new DRACOLoader();draco.setDecoderPath('https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/libs/draco/gltf/');
+const loader=new GLTFLoader();loader.setDRACOLoader(draco);
+loader.load('https://raw.githubusercontent.com/JMK712/human-anatomy-online/e13af7f4dfbe3336b7b588b8458805cd2971ef4e/public/models/skeleton.glb',gltf=>{
+ const model=gltf.scene;let meshes=0;
+ model.traverse(o=>{if(o.isMesh){meshes++;o.material=new THREE.MeshStandardMaterial({color:0xe8dcc0,roughness:0.65,metalness:0.02});}});
+ const box=new THREE.Box3().setFromObject(model),size=box.getSize(new THREE.Vector3()),center=box.getCenter(new THREE.Vector3());
+ model.position.sub(center);scene.add(model);
+ const maxDim=Math.max(size.x,size.y,size.z);
+ camera.position.set(0,0,maxDim*1.55);controls.target.set(0,0,0);controls.update();
+ document.getElementById('status').textContent='Đã tải khung xương người thật: '+meshes+' mesh xương giải phẫu. Nguồn Z-Anatomy / BodyParts3D CC BY-SA 4.0.';
+},xhr=>{if(xhr.total)document.getElementById('status').textContent='Đang tải '+Math.round(xhr.loaded/xhr.total*100)+'%';},
+e=>{document.getElementById('status').textContent='Không tải được mô hình: '+e.message;});
+function animate(){requestAnimationFrame(animate);controls.update();renderer.render(scene,camera);}
 animate();
 addEventListener('resize',()=>{camera.aspect=app.clientWidth/app.clientHeight;camera.updateProjectionMatrix();renderer.setSize(app.clientWidth,app.clientHeight);});
 </script></body></html>
