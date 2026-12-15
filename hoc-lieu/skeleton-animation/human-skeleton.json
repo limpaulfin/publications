@@ -1,0 +1,4143 @@
+{
+  "blender_grease_pencil": {
+    "automatic_weights": false,
+    "joint_blend": null,
+    "keyframe_interpolation": "CONSTANT",
+    "modifier_order": [
+      "Armature",
+      "Noise_line_boil"
+    ],
+    "parent": "With Empty Groups",
+    "pose_source": "pose_12fps.json",
+    "vertex_group_weight": 1.0,
+    "bind": "rigid_1.0_per_segment_joint_dot_bound_to_child",
+    "noise_exclude_group": "foot_contact",
+    "gp_layers_far_to_near": [
+      "far_arm",
+      "far_leg",
+      "torso_head",
+      "near_leg",
+      "near_arm"
+    ]
+  },
+  "bones": [
+    {
+      "angle_max": 50,
+      "angle_min": -30,
+      "damping_c": 9,
+      "joint_type": "root",
+      "layer_z": 3,
+      "length_H": 0.095,
+      "mass_M": 0.142,
+      "name": "pelvis",
+      "parent": null,
+      "spring_k": 140,
+      "capability": "Gốc chịu lực, dịch chuyển trọng tâm, nghiêng chậu",
+      "limit": "Nghiêng chậu tối đa 50 độ khi cúi; dịch lùi giữ trọng tâm trong bàn chân",
+      "from_joint": "pelvis",
+      "to_joint": "spine_lumbar",
+      "rest_position": {
+        "from": {
+          "x": 0,
+          "y": 0.53,
+          "z": 0
+        },
+        "to": {
+          "x": 0,
+          "y": 0.625,
+          "z": 0
+        }
+      },
+      "com_ratio": 0.5,
+      "radius_of_gyration_ratio": 0.496,
+      "natural_frequency_omega_rad_s": 18.0,
+      "damping_ratio_zeta": 0.35
+    },
+    {
+      "angle_max": 35,
+      "angle_min": -20,
+      "damping_c": 8,
+      "joint_type": "hinge_chain",
+      "layer_z": 3,
+      "length_H": 0.18,
+      "mass_M": 0.15,
+      "name": "spine_lumbar",
+      "parent": "pelvis",
+      "spring_k": 110,
+      "capability": "Gập lưng dưới, chịu 25% góc cúi",
+      "limit": "Tối đa 35 độ an toàn; quá sẽ gãy lưng",
+      "from_joint": "spine_lumbar",
+      "to_joint": "spine_thoracic",
+      "rest_position": {
+        "from": {
+          "x": 0,
+          "y": 0.625,
+          "z": 0
+        },
+        "to": {
+          "x": 0,
+          "y": 0.805,
+          "z": 0
+        }
+      },
+      "com_ratio": 0.5,
+      "radius_of_gyration_ratio": 0.496,
+      "natural_frequency_omega_rad_s": 18.0,
+      "damping_ratio_zeta": 0.35
+    },
+    {
+      "angle_max": 30,
+      "angle_min": -20,
+      "damping_c": 7,
+      "joint_type": "hinge_chain",
+      "layer_z": 3,
+      "length_H": 0.05,
+      "mass_M": 0.205,
+      "name": "spine_thoracic",
+      "parent": "spine_lumbar",
+      "spring_k": 100,
+      "capability": "Gập lưng trên, giữ đường cong chữ C",
+      "limit": "Tối đa 30 độ; không gập góc vuông 1 điểm",
+      "from_joint": "spine_thoracic",
+      "to_joint": "neck",
+      "rest_position": {
+        "from": {
+          "x": 0,
+          "y": 0.805,
+          "z": 0
+        },
+        "to": {
+          "x": 0,
+          "y": 0.855,
+          "z": 0
+        }
+      },
+      "com_ratio": 0.5,
+      "radius_of_gyration_ratio": 0.496,
+      "attach_at_parent_ratio": 1.0,
+      "natural_frequency_omega_rad_s": 18.0,
+      "damping_ratio_zeta": 0.35
+    },
+    {
+      "angle_max": 50,
+      "angle_min": -60,
+      "damping_c": 4,
+      "joint_type": "ball",
+      "layer_z": 3,
+      "length_H": 0.08,
+      "mass_M": 0.02,
+      "name": "neck",
+      "parent": "spine_thoracic",
+      "spring_k": 60,
+      "capability": "Cúi ngửa nghiêng đầu, giữ hướng nhìn",
+      "limit": "Gập 50 ngửa 60 độ; xoay lớn phải kèm vai",
+      "from_joint": "neck",
+      "to_joint": "head",
+      "rest_position": {
+        "from": {
+          "x": 0,
+          "y": 0.855,
+          "z": 0
+        },
+        "to": {
+          "x": 0,
+          "y": 0.935,
+          "z": 0
+        }
+      },
+      "com_ratio": 0.5,
+      "radius_of_gyration_ratio": 0.496,
+      "natural_frequency_omega_rad_s": 18.0,
+      "damping_ratio_zeta": 0.35
+    },
+    {
+      "angle_max": 30,
+      "angle_min": -30,
+      "damping_c": 5,
+      "joint_type": "ball",
+      "layer_z": 3,
+      "length_H": 0.065,
+      "mass_M": 0.061,
+      "name": "head",
+      "parent": "neck",
+      "spring_k": 70,
+      "capability": "Gật, nghiêng, trễ pha tạo sống động",
+      "limit": "Không tách khỏi trục cổ; biên 30 độ",
+      "from_joint": "head",
+      "to_joint": "vertex",
+      "rest_position": {
+        "from": {
+          "x": 0,
+          "y": 0.935,
+          "z": 0
+        },
+        "to": {
+          "x": 0,
+          "y": 1.0,
+          "z": 0
+        }
+      },
+      "com_ratio": 0.5,
+      "radius_of_gyration_ratio": 0.496,
+      "natural_frequency_omega_rad_s": 18.0,
+      "damping_ratio_zeta": 0.35
+    },
+    {
+      "angle_max": 165,
+      "angle_min": -60,
+      "bend_direction": 1,
+      "com_ratio": 0.436,
+      "damping_c": 3,
+      "joint_type": "ball",
+      "layer_z": 5,
+      "length_H": 0.188266,
+      "mass_M": 0.028,
+      "name": "upper_arm_near",
+      "parent": "spine_thoracic",
+      "spring_k": 45,
+      "capability": "Vung vai, giơ tay, đưa tay cầm đèn ra trước",
+      "limit": "Giơ tối đa 165 độ, trên 120 độ phải nhấc vai",
+      "from_joint": "shoulder_near",
+      "to_joint": "elbow_near",
+      "rest_position": {
+        "from": {
+          "x": 0.02,
+          "y": 0.818,
+          "z": 0.09
+        },
+        "to": {
+          "x": 0.02,
+          "y": 0.63,
+          "z": 0.1
+        }
+      },
+      "radius_of_gyration_ratio": 0.3,
+      "attach_at_parent_ratio": 0.26,
+      "natural_frequency_omega_rad_s": 18.0,
+      "damping_ratio_zeta": 0.35
+    },
+    {
+      "angle_max": 145,
+      "angle_min": 0,
+      "bend_direction": 1,
+      "com_ratio": 0.43,
+      "damping_c": 3.5,
+      "joint_type": "hinge_1axis",
+      "layer_z": 5,
+      "length_H": 0.145,
+      "mass_M": 0.016,
+      "name": "forearm_near",
+      "parent": "upper_arm_near",
+      "safe_max": 120,
+      "safe_min": 6,
+      "spring_k": 55,
+      "capability": "Gập khuỷu đưa bàn tay tới vật, cầm đèn 80-100 độ",
+      "limit": "Chỉ gập trước 0-145 độ, cấm góc âm bẻ ngược",
+      "from_joint": "elbow_near",
+      "to_joint": "wrist_near",
+      "rest_position": {
+        "from": {
+          "x": 0.02,
+          "y": 0.63,
+          "z": 0.1
+        },
+        "to": {
+          "x": 0.02,
+          "y": 0.485,
+          "z": 0.1
+        }
+      },
+      "radius_of_gyration_ratio": 0.3,
+      "natural_frequency_omega_rad_s": 18.0,
+      "damping_ratio_zeta": 0.35
+    },
+    {
+      "angle_max": 80,
+      "angle_min": -70,
+      "com_ratio": 0.506,
+      "damping_c": 2,
+      "joint_type": "hinge_2axis",
+      "layer_z": 5,
+      "length_H": 0.108,
+      "mass_M": 0.006,
+      "name": "hand_near",
+      "parent": "forearm_near",
+      "spring_k": 35,
+      "capability": "Nắm vật, vẩy cổ tay, treo đèn con lắc",
+      "limit": "Biên -70 tới 80 độ; cầm đèn giữ gần trung tính",
+      "from_joint": "wrist_near",
+      "to_joint": "fingertip_near",
+      "rest_position": {
+        "from": {
+          "x": 0.02,
+          "y": 0.485,
+          "z": 0.1
+        },
+        "to": {
+          "x": 0.02,
+          "y": 0.377,
+          "z": 0.1
+        }
+      },
+      "radius_of_gyration_ratio": 0.3,
+      "natural_frequency_omega_rad_s": 18.0,
+      "damping_ratio_zeta": 0.35
+    },
+    {
+      "angle_max": 165,
+      "angle_min": -60,
+      "bend_direction": 1,
+      "com_ratio": 0.436,
+      "damping_c": 3,
+      "joint_type": "ball",
+      "layer_z": 1,
+      "length_H": 0.188266,
+      "mass_M": 0.028,
+      "name": "upper_arm_far",
+      "parent": "spine_thoracic",
+      "spring_k": 45,
+      "capability": "Vung đối trọng, cân mô-men tay gần",
+      "limit": "Như tay gần, lớp xa mờ hơn",
+      "from_joint": "shoulder_far",
+      "to_joint": "elbow_far",
+      "rest_position": {
+        "from": {
+          "x": -0.02,
+          "y": 0.818,
+          "z": -0.09
+        },
+        "to": {
+          "x": -0.02,
+          "y": 0.63,
+          "z": -0.1
+        }
+      },
+      "radius_of_gyration_ratio": 0.3,
+      "attach_at_parent_ratio": 0.26,
+      "natural_frequency_omega_rad_s": 18.0,
+      "damping_ratio_zeta": 0.35
+    },
+    {
+      "angle_max": 145,
+      "angle_min": 0,
+      "bend_direction": 1,
+      "com_ratio": 0.43,
+      "damping_c": 3.5,
+      "joint_type": "hinge_1axis",
+      "layer_z": 1,
+      "length_H": 0.145,
+      "mass_M": 0.016,
+      "name": "forearm_far",
+      "parent": "upper_arm_far",
+      "safe_max": 120,
+      "safe_min": 6,
+      "spring_k": 55,
+      "capability": "Gập khuỷu đối trọng khi đi",
+      "limit": "Chỉ gập trước, cấm bẻ ngược",
+      "from_joint": "elbow_far",
+      "to_joint": "wrist_far",
+      "rest_position": {
+        "from": {
+          "x": -0.02,
+          "y": 0.63,
+          "z": -0.1
+        },
+        "to": {
+          "x": -0.02,
+          "y": 0.485,
+          "z": -0.1
+        }
+      },
+      "radius_of_gyration_ratio": 0.3,
+      "natural_frequency_omega_rad_s": 18.0,
+      "damping_ratio_zeta": 0.35
+    },
+    {
+      "angle_max": 80,
+      "angle_min": -70,
+      "com_ratio": 0.506,
+      "damping_c": 2,
+      "joint_type": "hinge_2axis",
+      "layer_z": 1,
+      "length_H": 0.108,
+      "mass_M": 0.006,
+      "name": "hand_far",
+      "parent": "forearm_far",
+      "spring_k": 35,
+      "capability": "Vẩy tự do, follow-through",
+      "limit": "Biên -70 tới 80 độ",
+      "from_joint": "wrist_far",
+      "to_joint": "fingertip_far",
+      "rest_position": {
+        "from": {
+          "x": -0.02,
+          "y": 0.485,
+          "z": -0.1
+        },
+        "to": {
+          "x": -0.02,
+          "y": 0.377,
+          "z": -0.1
+        }
+      },
+      "radius_of_gyration_ratio": 0.3,
+      "natural_frequency_omega_rad_s": 18.0,
+      "damping_ratio_zeta": 0.35
+    },
+    {
+      "angle_max": 120,
+      "angle_min": -30,
+      "bend_direction": 1,
+      "com_ratio": 0.433,
+      "damping_c": 9,
+      "joint_type": "ball",
+      "layer_z": 4,
+      "length_H": 0.245051,
+      "mass_M": 0.1,
+      "name": "thigh_near",
+      "parent": "pelvis",
+      "spring_k": 140,
+      "capability": "Bước tới, chịu lực, gập hông khi cúi",
+      "limit": "Đi bộ -15 tới 35 độ; cúi sâu tới 75 độ",
+      "from_joint": "hip_near",
+      "to_joint": "knee_near",
+      "rest_position": {
+        "from": {
+          "x": 0.01,
+          "y": 0.53,
+          "z": 0.055
+        },
+        "to": {
+          "x": 0.01,
+          "y": 0.285,
+          "z": 0.06
+        }
+      },
+      "radius_of_gyration_ratio": 0.3,
+      "attach_at_parent_ratio": 0.0,
+      "natural_frequency_omega_rad_s": 18.0,
+      "damping_ratio_zeta": 0.35
+    },
+    {
+      "angle_max": 135,
+      "angle_min": 0,
+      "bend_direction": -1,
+      "com_ratio": 0.433,
+      "damping_c": 8,
+      "joint_type": "hinge_1axis",
+      "layer_z": 4,
+      "length_H": 0.246,
+      "mass_M": 0.0465,
+      "name": "shin_near",
+      "parent": "thigh_near",
+      "safe_max": 120,
+      "safe_min": 3,
+      "spring_k": 120,
+      "capability": "Gập gối nâng chân lăng, giảm chấn chịu lực",
+      "limit": "Chỉ gập sau 0-135 độ, cấm duỗi ngược; đi bộ 3-65 độ",
+      "from_joint": "knee_near",
+      "to_joint": "ankle_near",
+      "rest_position": {
+        "from": {
+          "x": 0.01,
+          "y": 0.285,
+          "z": 0.06
+        },
+        "to": {
+          "x": 0.01,
+          "y": 0.039,
+          "z": 0.06
+        }
+      },
+      "radius_of_gyration_ratio": 0.3,
+      "natural_frequency_omega_rad_s": 18.0,
+      "damping_ratio_zeta": 0.35
+    },
+    {
+      "angle_max": 20,
+      "angle_min": -50,
+      "ankle_height_H": 0.039,
+      "com_ratio": 0.5,
+      "damping_c": 6,
+      "heel_back_H": 0.035,
+      "joint_type": "hinge_2axis",
+      "layer_z": 4,
+      "length_H": 0.152,
+      "mass_M": 0.0145,
+      "name": "foot_near",
+      "parent": "shin_near",
+      "spring_k": 90,
+      "toe_forward_H": 0.117,
+      "capability": "Tiếp đất, khóa chân trụ, đẩy mũi chân",
+      "limit": "Gập mu 20, duỗi bàn 50 độ; cổ chân cao 0,039H",
+      "from_joint": "heel_near",
+      "to_joint": "toe_near",
+      "rest_position": {
+        "from": {
+          "x": -0.025,
+          "y": 0,
+          "z": 0.06
+        },
+        "to": {
+          "x": 0.127,
+          "y": 0,
+          "z": 0.06
+        }
+      },
+      "radius_of_gyration_ratio": 0.475,
+      "pivots": {
+        "heel_x_H": -0.035,
+        "ball_x_H": 0.085,
+        "toe_x_H": 0.117
+      },
+      "natural_frequency_omega_rad_s": 18.0,
+      "damping_ratio_zeta": 0.35
+    },
+    {
+      "angle_max": 120,
+      "angle_min": -30,
+      "bend_direction": 1,
+      "com_ratio": 0.433,
+      "damping_c": 9,
+      "joint_type": "ball",
+      "layer_z": 2,
+      "length_H": 0.245051,
+      "mass_M": 0.1,
+      "name": "thigh_far",
+      "parent": "pelvis",
+      "spring_k": 140,
+      "capability": "Bước đối pha chân gần",
+      "limit": "Như chân gần, lớp xa",
+      "from_joint": "hip_far",
+      "to_joint": "knee_far",
+      "rest_position": {
+        "from": {
+          "x": -0.01,
+          "y": 0.53,
+          "z": -0.055
+        },
+        "to": {
+          "x": -0.01,
+          "y": 0.285,
+          "z": -0.06
+        }
+      },
+      "radius_of_gyration_ratio": 0.3,
+      "attach_at_parent_ratio": 0.0,
+      "natural_frequency_omega_rad_s": 18.0,
+      "damping_ratio_zeta": 0.35
+    },
+    {
+      "angle_max": 135,
+      "angle_min": 0,
+      "bend_direction": -1,
+      "com_ratio": 0.433,
+      "damping_c": 8,
+      "joint_type": "hinge_1axis",
+      "layer_z": 2,
+      "length_H": 0.246,
+      "mass_M": 0.0465,
+      "name": "shin_far",
+      "parent": "thigh_far",
+      "safe_max": 120,
+      "safe_min": 3,
+      "spring_k": 120,
+      "capability": "Gập gối chân xa khi lăng",
+      "limit": "Chỉ gập sau, cấm bẻ ngược",
+      "from_joint": "knee_far",
+      "to_joint": "ankle_far",
+      "rest_position": {
+        "from": {
+          "x": -0.01,
+          "y": 0.285,
+          "z": -0.06
+        },
+        "to": {
+          "x": -0.01,
+          "y": 0.039,
+          "z": -0.06
+        }
+      },
+      "radius_of_gyration_ratio": 0.3,
+      "natural_frequency_omega_rad_s": 18.0,
+      "damping_ratio_zeta": 0.35
+    },
+    {
+      "angle_max": 20,
+      "angle_min": -50,
+      "ankle_height_H": 0.039,
+      "com_ratio": 0.5,
+      "damping_c": 6,
+      "heel_back_H": 0.035,
+      "joint_type": "hinge_2axis",
+      "layer_z": 2,
+      "length_H": 0.152,
+      "mass_M": 0.0145,
+      "name": "foot_far",
+      "parent": "shin_far",
+      "spring_k": 90,
+      "toe_forward_H": 0.117,
+      "capability": "Tiếp đất đối pha, đẩy sau",
+      "limit": "Như chân gần, lớp xa",
+      "from_joint": "heel_far",
+      "to_joint": "toe_far",
+      "rest_position": {
+        "from": {
+          "x": -0.045,
+          "y": 0,
+          "z": -0.06
+        },
+        "to": {
+          "x": 0.107,
+          "y": 0,
+          "z": -0.06
+        }
+      },
+      "radius_of_gyration_ratio": 0.475,
+      "pivots": {
+        "heel_x_H": -0.035,
+        "ball_x_H": 0.085,
+        "toe_x_H": 0.117
+      },
+      "natural_frequency_omega_rad_s": 18.0,
+      "damping_ratio_zeta": 0.35
+    }
+  ],
+  "date": "2026-12-15",
+  "landmarks_height_H": {
+    "ankle": 0.039,
+    "center_of_mass_standing": [
+      0.55,
+      0.57
+    ],
+    "chin": 0.87,
+    "elbow": 0.63,
+    "fingertip": 0.377,
+    "floor": 0.0,
+    "hip": 0.53,
+    "knee": 0.285,
+    "navel": 0.6,
+    "neck_base_C7_T1": 0.855,
+    "shoulder": 0.818,
+    "vertex": 1.0,
+    "wrist": 0.485
+  },
+  "name": "hinh-nhan-diem-quet-human-skeleton",
+  "output_fps": 12,
+  "physics_substep_hz": 120,
+  "schema": "spine-like-internal",
+  "side_logic": {
+    "crossover_halo_px": [
+      1.5,
+      2.0
+    ],
+    "far_opacity": [
+      0.55,
+      0.65
+    ],
+    "layers_far_to_near": [
+      "far_arm",
+      "far_leg",
+      "torso_head",
+      "near_leg",
+      "near_arm"
+    ],
+    "near_far_offset_H": [
+      0.015,
+      0.025
+    ],
+    "switch_to_three_quarter_trunk_deg": [
+      15,
+      20
+    ],
+    "three_quarter_offset_H": [
+      0.08,
+      0.09
+    ]
+  },
+  "solvers": {
+    "limbs": "analytic_2bone_IK_with_bend_direction",
+    "physics": "joint_spring_damper + inverted_pendulum_com + spring_damper_ground_coulomb_friction",
+    "priority": [
+      "stance_leg_IK_foot_lock",
+      "swing_leg_lower_pelvis_not_stretch",
+      "free_arm_FK",
+      "holding_arm_IK_wrist"
+    ],
+    "spine_cloth": "FABRIK_3_to_5_iterations_clamp_each"
+  },
+  "style_exaggeration": {
+    "gothic_elongation_arm_ratio": [
+      1.1,
+      1.18
+    ],
+    "gothic_elongation_leg_ratio": [
+      1.1,
+      1.15
+    ],
+    "hinge_direction_never_exaggerated": true,
+    "upper_arm_to_forearm_ratio": 1.25
+  },
+  "units": {
+    "angle": "degrees",
+    "gravity_m_s2": 9.81,
+    "length": "ratio_of_height_H",
+    "mass": "ratio_of_total_mass_M",
+    "spring_k": "normalized_angular_stiffness_checked_CFL_dt_1_120",
+    "damping_c": "normalized_angular_damping"
+  },
+  "validator": {
+    "bone_stretch_fail_ratio": 0.02,
+    "bone_stretch_warn_ratio": 0.01,
+    "com_outside_support_fail_H": 0.05,
+    "com_outside_support_warn_H": 0.02,
+    "floor_penetration_fail_H": -0.005,
+    "floor_penetration_warn_H": -0.002,
+    "foot_slide_fail_H_per_frame": 0.01,
+    "foot_slide_warn_H_per_frame": 0.004,
+    "joint_colors": {
+      "between_safe_and_anatomical": "#F39C12",
+      "fail": "#E74C3C",
+      "safe": "#2ECC71"
+    },
+    "joint_pop_fail_deg_per_frame": 30,
+    "joint_pop_warn_deg_per_frame": 20,
+    "reverse_bend_fail_deg": 0,
+    "rom_warn_beyond_safe_deg": 5
+  },
+  "version": "1.0.2",
+  "coordinate_system": {
+    "x": "forward",
+    "y": "up_from_floor",
+    "z": "left_right_depth",
+    "origin": "floor_center",
+    "unit": "ratio_of_height_H"
+  },
+  "joints": {
+    "pelvis": {
+      "x": 0,
+      "y": 0.53,
+      "z": 0
+    },
+    "spine_lumbar": {
+      "x": 0,
+      "y": 0.625,
+      "z": 0
+    },
+    "spine_thoracic": {
+      "x": 0,
+      "y": 0.805,
+      "z": 0
+    },
+    "neck": {
+      "x": 0,
+      "y": 0.855,
+      "z": 0
+    },
+    "head": {
+      "x": 0,
+      "y": 0.935,
+      "z": 0
+    },
+    "vertex": {
+      "x": 0,
+      "y": 1.0,
+      "z": 0
+    },
+    "shoulder_near": {
+      "x": 0.02,
+      "y": 0.818,
+      "z": 0.09
+    },
+    "elbow_near": {
+      "x": 0.02,
+      "y": 0.63,
+      "z": 0.1
+    },
+    "wrist_near": {
+      "x": 0.02,
+      "y": 0.485,
+      "z": 0.1
+    },
+    "fingertip_near": {
+      "x": 0.02,
+      "y": 0.377,
+      "z": 0.1
+    },
+    "shoulder_far": {
+      "x": -0.02,
+      "y": 0.818,
+      "z": -0.09
+    },
+    "elbow_far": {
+      "x": -0.02,
+      "y": 0.63,
+      "z": -0.1
+    },
+    "wrist_far": {
+      "x": -0.02,
+      "y": 0.485,
+      "z": -0.1
+    },
+    "fingertip_far": {
+      "x": -0.02,
+      "y": 0.377,
+      "z": -0.1
+    },
+    "hip_near": {
+      "x": 0.01,
+      "y": 0.53,
+      "z": 0.055
+    },
+    "knee_near": {
+      "x": 0.01,
+      "y": 0.285,
+      "z": 0.06
+    },
+    "ankle_near": {
+      "x": 0.01,
+      "y": 0.039,
+      "z": 0.06
+    },
+    "heel_near": {
+      "x": -0.025,
+      "y": 0,
+      "z": 0.06
+    },
+    "toe_near": {
+      "x": 0.127,
+      "y": 0,
+      "z": 0.06
+    },
+    "hip_far": {
+      "x": -0.01,
+      "y": 0.53,
+      "z": -0.055
+    },
+    "knee_far": {
+      "x": -0.01,
+      "y": 0.285,
+      "z": -0.06
+    },
+    "ankle_far": {
+      "x": -0.01,
+      "y": 0.039,
+      "z": -0.06
+    },
+    "heel_far": {
+      "x": -0.045,
+      "y": 0,
+      "z": -0.06
+    },
+    "toe_far": {
+      "x": 0.107,
+      "y": 0,
+      "z": -0.06
+    }
+  },
+  "motions": {
+    "walk": {
+      "cycle_seconds": 1.0,
+      "frames_12fps": 12,
+      "stance_ratio": 0.6,
+      "swing_ratio": 0.4,
+      "hip_deg": [
+        -15,
+        35
+      ],
+      "knee_swing_max_deg": 60,
+      "ankle_deg": [
+        -20,
+        15
+      ],
+      "shoulder_swing_deg": [
+        -20,
+        25
+      ],
+      "elbow_deg": [
+        8,
+        35
+      ],
+      "arm_opposite_phase_deg": 180,
+      "foot_lock": true
+    },
+    "bow": {
+      "total_deg": 90,
+      "distribution": {
+        "hip": 0.5,
+        "lumbar": 0.25,
+        "thoracic": 0.15,
+        "neck": 0.1
+      },
+      "hip_shift_back_H": [
+        0.06,
+        0.08
+      ]
+    },
+    "raise_arm": {
+      "shoulder_max_deg": 165,
+      "elbow_delay_frames": 1,
+      "wrist_delay_frames": 2,
+      "shoulder_lift_max_H": 0.025
+    },
+    "hold_lantern": {
+      "arm": "near",
+      "shoulder_deg": [
+        35,
+        50
+      ],
+      "elbow_deg": [
+        80,
+        100
+      ],
+      "swing_ratio": 0.3,
+      "pendulum_gravity": 9.81
+    },
+    "idle_hold": {
+      "micro_sway_H": 0.005,
+      "line_boil_frames": 2
+    }
+  },
+  "poses": [
+    {
+      "name": "stand_neutral",
+      "description": "Đứng trung lập giải phẫu",
+      "root_pelvis_xy_H": [
+        0,
+        0.53
+      ],
+      "joint_angles_deg": {
+        "pelvis": 0,
+        "spine_lumbar": 0,
+        "spine_thoracic": 0,
+        "neck": 0,
+        "head": 0,
+        "shoulder_near": 0,
+        "elbow_near": 10,
+        "wrist_near": 0,
+        "shoulder_far": 0,
+        "elbow_far": 10,
+        "wrist_far": 0,
+        "hip_near": 0,
+        "knee_near": 3,
+        "ankle_near": 0,
+        "hip_far": 0,
+        "knee_far": 3,
+        "ankle_far": 0
+      },
+      "stance_foot": "both"
+    },
+    {
+      "name": "walk_contact",
+      "description": "Tiếp đất: chân gần trước, chân xa đẩy sau",
+      "root_pelvis_xy_H": [
+        0,
+        0.53
+      ],
+      "joint_angles_deg": {
+        "pelvis": 0,
+        "spine_lumbar": 0,
+        "spine_thoracic": 0,
+        "neck": 0,
+        "head": 0,
+        "shoulder_near": -20,
+        "elbow_near": 12,
+        "wrist_near": 0,
+        "shoulder_far": 25,
+        "elbow_far": 32,
+        "wrist_far": 0,
+        "hip_near": 30,
+        "knee_near": 5,
+        "ankle_near": 0,
+        "hip_far": -15,
+        "knee_far": 10,
+        "ankle_far": -18
+      },
+      "stance_foot": "both"
+    },
+    {
+      "name": "walk_loading",
+      "description": "Chịu lực: trọng tâm thấp nhất",
+      "root_pelvis_xy_H": [
+        0,
+        0.505
+      ],
+      "joint_angles_deg": {
+        "pelvis": 0,
+        "spine_lumbar": 0,
+        "spine_thoracic": 0,
+        "neck": 0,
+        "head": 0,
+        "shoulder_near": -12,
+        "elbow_near": 16,
+        "wrist_near": 0,
+        "shoulder_far": 16,
+        "elbow_far": 28,
+        "wrist_far": 0,
+        "hip_near": 25,
+        "knee_near": 18,
+        "ankle_near": -8,
+        "hip_far": -10,
+        "knee_far": 25,
+        "ankle_far": -12
+      },
+      "stance_foot": "near"
+    },
+    {
+      "name": "walk_passing",
+      "description": "Qua trục: chân lăng gối cao nhất",
+      "root_pelvis_xy_H": [
+        0,
+        0.555
+      ],
+      "joint_angles_deg": {
+        "pelvis": 0,
+        "spine_lumbar": 0,
+        "spine_thoracic": 0,
+        "neck": 0,
+        "head": 0,
+        "shoulder_near": 0,
+        "elbow_near": 20,
+        "wrist_near": 0,
+        "shoulder_far": 0,
+        "elbow_far": 20,
+        "wrist_far": 0,
+        "hip_near": 0,
+        "knee_near": 5,
+        "ankle_near": 5,
+        "hip_far": 25,
+        "knee_far": 60,
+        "ankle_far": -5
+      },
+      "stance_foot": "near"
+    },
+    {
+      "name": "walk_push_off",
+      "description": "Đẩy mũi chân, chân kia vươn tới",
+      "root_pelvis_xy_H": [
+        0,
+        0.53
+      ],
+      "joint_angles_deg": {
+        "pelvis": 0,
+        "spine_lumbar": 0,
+        "spine_thoracic": 0,
+        "neck": 0,
+        "head": 0,
+        "shoulder_near": 22,
+        "elbow_near": 30,
+        "wrist_near": 0,
+        "shoulder_far": -18,
+        "elbow_far": 12,
+        "wrist_far": 0,
+        "hip_near": -15,
+        "knee_near": 10,
+        "ankle_near": -18,
+        "hip_far": 28,
+        "knee_far": 8,
+        "ankle_far": 0
+      },
+      "stance_foot": "far"
+    },
+    {
+      "name": "bow_90",
+      "description": "Cúi 90 độ phân bổ hông lưng ngực cổ",
+      "root_pelvis_xy_H": [
+        -0.07,
+        0.53
+      ],
+      "joint_angles_deg": {
+        "pelvis": 45,
+        "spine_lumbar": 22,
+        "spine_thoracic": 14,
+        "neck": 9,
+        "head": 0,
+        "shoulder_near": 20,
+        "elbow_near": 25,
+        "wrist_near": 0,
+        "shoulder_far": 20,
+        "elbow_far": 25,
+        "wrist_far": 0,
+        "hip_near": 0,
+        "knee_near": 3,
+        "ankle_near": 0,
+        "hip_far": 0,
+        "knee_far": 3,
+        "ankle_far": 0
+      },
+      "stance_foot": "both"
+    },
+    {
+      "name": "raise_arm",
+      "description": "Giơ tay gần qua đầu, khuỷu trễ",
+      "root_pelvis_xy_H": [
+        0,
+        0.53
+      ],
+      "joint_angles_deg": {
+        "pelvis": 0,
+        "spine_lumbar": 0,
+        "spine_thoracic": 0,
+        "neck": -8,
+        "head": -5,
+        "shoulder_near": 150,
+        "elbow_near": 20,
+        "wrist_near": -10,
+        "shoulder_far": 0,
+        "elbow_far": 10,
+        "wrist_far": 0,
+        "hip_near": 0,
+        "knee_near": 3,
+        "ankle_near": 0,
+        "hip_far": 0,
+        "knee_far": 3,
+        "ankle_far": 0
+      },
+      "stance_foot": "both"
+    },
+    {
+      "name": "hold_lantern",
+      "description": "Tay gần cầm đèn trước thân",
+      "root_pelvis_xy_H": [
+        0,
+        0.53
+      ],
+      "joint_angles_deg": {
+        "pelvis": 0,
+        "spine_lumbar": 0,
+        "spine_thoracic": 0,
+        "neck": 0,
+        "head": 0,
+        "shoulder_near": 45,
+        "elbow_near": 90,
+        "wrist_near": 0,
+        "shoulder_far": -10,
+        "elbow_far": 18,
+        "wrist_far": 0,
+        "hip_near": 0,
+        "knee_near": 3,
+        "ankle_near": 0,
+        "hip_far": 0,
+        "knee_far": 3,
+        "ankle_far": 0
+      },
+      "stance_foot": "both"
+    },
+    {
+      "name": "reach_forward",
+      "description": "Vươn tay lấy vật phía trước",
+      "root_pelvis_xy_H": [
+        0,
+        0.53
+      ],
+      "joint_angles_deg": {
+        "pelvis": 0,
+        "spine_lumbar": 8,
+        "spine_thoracic": 6,
+        "neck": -6,
+        "head": 0,
+        "shoulder_near": 85,
+        "elbow_near": 15,
+        "wrist_near": 0,
+        "shoulder_far": 0,
+        "elbow_far": 10,
+        "wrist_far": 0,
+        "hip_near": 0,
+        "knee_near": 3,
+        "ankle_near": 0,
+        "hip_far": 0,
+        "knee_far": 3,
+        "ankle_far": 0
+      },
+      "stance_foot": "both"
+    },
+    {
+      "name": "sit",
+      "description": "Ngồi ghế, đùi ngang, ống chân đứng",
+      "root_pelvis_xy_H": [
+        -0.05,
+        0.3
+      ],
+      "joint_angles_deg": {
+        "pelvis": -5,
+        "spine_lumbar": 0,
+        "spine_thoracic": 0,
+        "neck": 0,
+        "head": 0,
+        "shoulder_near": 25,
+        "elbow_near": 35,
+        "wrist_near": 0,
+        "shoulder_far": 0,
+        "elbow_far": 10,
+        "wrist_far": 0,
+        "hip_near": 85,
+        "knee_near": 85,
+        "ankle_near": 0,
+        "hip_far": 85,
+        "knee_far": 85,
+        "ankle_far": 0
+      },
+      "stance_foot": "both"
+    },
+    {
+      "name": "squat",
+      "description": "Ngồi xổm sâu trong biên an toàn",
+      "root_pelvis_xy_H": [
+        -0.08,
+        0.28
+      ],
+      "joint_angles_deg": {
+        "pelvis": 35,
+        "spine_lumbar": 25,
+        "spine_thoracic": 15,
+        "neck": 0,
+        "head": 0,
+        "shoulder_near": 60,
+        "elbow_near": 30,
+        "wrist_near": 0,
+        "shoulder_far": 0,
+        "elbow_far": 10,
+        "wrist_far": 0,
+        "hip_near": 105,
+        "knee_near": 115,
+        "ankle_near": 18,
+        "hip_far": 105,
+        "knee_far": 115,
+        "ankle_far": 18
+      },
+      "stance_foot": "both"
+    },
+    {
+      "name": "turn_head",
+      "description": "Quay đầu kèm vai, không xoay cổ quá biên",
+      "root_pelvis_xy_H": [
+        0,
+        0.53
+      ],
+      "joint_angles_deg": {
+        "pelvis": 0,
+        "spine_lumbar": 0,
+        "spine_thoracic": 0,
+        "neck": 0,
+        "head": 0,
+        "shoulder_near": 15,
+        "elbow_near": 10,
+        "wrist_near": 0,
+        "shoulder_far": -10,
+        "elbow_far": 10,
+        "wrist_far": 0,
+        "hip_near": 0,
+        "knee_near": 3,
+        "ankle_near": 0,
+        "hip_far": 0,
+        "knee_far": 3,
+        "ankle_far": 0
+      },
+      "stance_foot": "both",
+      "yaw_deg": {
+        "spine_thoracic": 10,
+        "neck": 25,
+        "head": 20
+      }
+    },
+    {
+      "name": "look_down_lantern",
+      "description": "Cúi nhìn đèn cầm tay",
+      "root_pelvis_xy_H": [
+        0,
+        0.53
+      ],
+      "joint_angles_deg": {
+        "pelvis": 0,
+        "spine_lumbar": 0,
+        "spine_thoracic": 8,
+        "neck": 22,
+        "head": 15,
+        "shoulder_near": 40,
+        "elbow_near": 95,
+        "wrist_near": 0,
+        "shoulder_far": 0,
+        "elbow_far": 10,
+        "wrist_far": 0,
+        "hip_near": 0,
+        "knee_near": 3,
+        "ankle_near": 0,
+        "hip_far": 0,
+        "knee_far": 3,
+        "ankle_far": 0
+      },
+      "stance_foot": "both"
+    },
+    {
+      "name": "look_up",
+      "description": "Ngẩng đầu nhìn lên",
+      "root_pelvis_xy_H": [
+        0,
+        0.53
+      ],
+      "joint_angles_deg": {
+        "pelvis": 0,
+        "spine_lumbar": 0,
+        "spine_thoracic": -8,
+        "neck": -35,
+        "head": -20,
+        "shoulder_near": 0,
+        "elbow_near": 10,
+        "wrist_near": 0,
+        "shoulder_far": 0,
+        "elbow_far": 10,
+        "wrist_far": 0,
+        "hip_near": 0,
+        "knee_near": 3,
+        "ankle_near": 0,
+        "hip_far": 0,
+        "knee_far": 3,
+        "ankle_far": 0
+      },
+      "stance_foot": "both"
+    },
+    {
+      "name": "step_up",
+      "description": "Bước lên bậc, chân gần nâng cao",
+      "root_pelvis_xy_H": [
+        0,
+        0.56
+      ],
+      "joint_angles_deg": {
+        "pelvis": 0,
+        "spine_lumbar": 0,
+        "spine_thoracic": 0,
+        "neck": 0,
+        "head": 0,
+        "shoulder_near": -15,
+        "elbow_near": 25,
+        "wrist_near": 0,
+        "shoulder_far": 20,
+        "elbow_far": 30,
+        "wrist_far": 0,
+        "hip_near": 65,
+        "knee_near": 80,
+        "ankle_near": 10,
+        "hip_far": -8,
+        "knee_far": 5,
+        "ankle_far": -15
+      },
+      "stance_foot": "both"
+    },
+    {
+      "name": "kneel",
+      "description": "Quỳ một gối",
+      "root_pelvis_xy_H": [
+        -0.03,
+        0.34
+      ],
+      "joint_angles_deg": {
+        "pelvis": 0,
+        "spine_lumbar": 8,
+        "spine_thoracic": 0,
+        "neck": 10,
+        "head": 0,
+        "shoulder_near": 0,
+        "elbow_near": 10,
+        "wrist_near": 0,
+        "shoulder_far": 0,
+        "elbow_far": 10,
+        "wrist_far": 0,
+        "hip_near": 80,
+        "knee_near": 90,
+        "ankle_near": 0,
+        "hip_far": -10,
+        "knee_far": 110,
+        "ankle_far": -35
+      },
+      "stance_foot": "both"
+    }
+  ],
+  "physics_limits": {
+    "gravity_m_s2": 9.81,
+    "integration_hz": 120,
+    "output_fps": 12,
+    "integrator": "semi-implicit Euler or Verlet",
+    "joint_spring_damper": "F = k*delta_angle + c*angular_velocity",
+    "pendulum_equation": "theta_ddot = -(g/L_eff)*sin(theta) - c*theta_dot",
+    "pendulum_damping_c": [
+      0.15,
+      0.25
+    ],
+    "ground_friction_mu_static": [
+      0.6,
+      0.8
+    ],
+    "ground_reaction_vertical_Mg": {
+      "loading_peak": 1.15,
+      "midstance_valley": 0.8,
+      "push_off_peak": 1.15
+    },
+    "center_of_mass_rule": "standing projection inside [heel_min, toe_max]; warn beyond 0.02H for 3 frames, fail beyond 0.05H in hold",
+    "foot_lock": "stance ankle pinned to contact point, slide warn >0.004H/frame, fail >0.01H/frame",
+    "floor_penetration": "warn below -0.002H, fail below -0.005H",
+    "bone_stretch": "warn >1%, fail >2% unless intentional squash and stretch",
+    "joint_pop": "warn >20 deg/frame near 0 deg, fail >30 deg/frame near 0 deg",
+    "ik_reach_limit_ratio": 0.995,
+    "ik_rule": "never stretch bone; lower pelvis or move root instead",
+    "slow_motion_weighted_ratio": [
+      0.5,
+      0.75
+    ],
+    "slow_motion_judder_below_ratio": 0.4,
+    "segment_mass_source": "Winter segment parameters, total mass normalized to 1",
+    "scme_role": "calculator for pendulum, projectile, center of mass; not anatomy data source, not joint/layer validator"
+  },
+  "reference_height_m": 1.7,
+  "reference_mass_kg": 70.0,
+  "facing_sign": 1,
+  "shoulder_translate_y_max_H": 0.025,
+  "anatomical_bones_206": [
+    {
+      "index": 1,
+      "name_vn": "Xương trán",
+      "name_en": "Frontal",
+      "region": "skull_cranial",
+      "side": "midline",
+      "position_H": {
+        "y": 0.95
+      },
+      "capability": "Bảo vệ não, tạo hộp sọ",
+      "limit": "Cứng, không xoay độc lập",
+      "rig_bone_id": null
+    },
+    {
+      "index": 2,
+      "name_vn": "Xương chẩm",
+      "name_en": "Occipital",
+      "region": "skull_cranial",
+      "side": "midline",
+      "position_H": {
+        "y": 0.95
+      },
+      "capability": "Bảo vệ não, tạo hộp sọ",
+      "limit": "Cứng, không xoay độc lập",
+      "rig_bone_id": null
+    },
+    {
+      "index": 3,
+      "name_vn": "Xương bướm",
+      "name_en": "Sphenoid",
+      "region": "skull_cranial",
+      "side": "midline",
+      "position_H": {
+        "y": 0.95
+      },
+      "capability": "Bảo vệ não, tạo hộp sọ",
+      "limit": "Cứng, không xoay độc lập",
+      "rig_bone_id": null
+    },
+    {
+      "index": 4,
+      "name_vn": "Xương sàng",
+      "name_en": "Ethmoid",
+      "region": "skull_cranial",
+      "side": "midline",
+      "position_H": {
+        "y": 0.95
+      },
+      "capability": "Bảo vệ não, tạo hộp sọ",
+      "limit": "Cứng, không xoay độc lập",
+      "rig_bone_id": null
+    },
+    {
+      "index": 5,
+      "name_vn": "Xương đỉnh",
+      "name_en": "Parietal",
+      "region": "skull_cranial",
+      "side": "left",
+      "position_H": {
+        "y": 0.95
+      },
+      "capability": "Bảo vệ não",
+      "limit": "Cứng",
+      "rig_bone_id": null
+    },
+    {
+      "index": 6,
+      "name_vn": "Xương thái dương",
+      "name_en": "Temporal",
+      "region": "skull_cranial",
+      "side": "left",
+      "position_H": {
+        "y": 0.95
+      },
+      "capability": "Bảo vệ não",
+      "limit": "Cứng",
+      "rig_bone_id": null
+    },
+    {
+      "index": 7,
+      "name_vn": "Xương đỉnh",
+      "name_en": "Parietal",
+      "region": "skull_cranial",
+      "side": "right",
+      "position_H": {
+        "y": 0.95
+      },
+      "capability": "Bảo vệ não",
+      "limit": "Cứng",
+      "rig_bone_id": null
+    },
+    {
+      "index": 8,
+      "name_vn": "Xương thái dương",
+      "name_en": "Temporal",
+      "region": "skull_cranial",
+      "side": "right",
+      "position_H": {
+        "y": 0.95
+      },
+      "capability": "Bảo vệ não",
+      "limit": "Cứng",
+      "rig_bone_id": null
+    },
+    {
+      "index": 9,
+      "name_vn": "Xương lá mía",
+      "name_en": "Vomer",
+      "region": "skull_facial",
+      "side": "midline",
+      "position_H": {
+        "y": 0.88
+      },
+      "capability": "Vách ngăn mũi",
+      "limit": "Cứng",
+      "rig_bone_id": null
+    },
+    {
+      "index": 10,
+      "name_vn": "Xương hàm dưới",
+      "name_en": "Mandible",
+      "region": "skull_facial",
+      "side": "midline",
+      "position_H": {
+        "y": 0.88
+      },
+      "capability": "Tạo mặt, hàm dưới nhai nói",
+      "limit": "Hàm dưới xoay khớp thái dương hàm",
+      "rig_bone_id": null
+    },
+    {
+      "index": 11,
+      "name_vn": "Xương hàm trên",
+      "name_en": "Maxilla",
+      "region": "skull_facial",
+      "side": "left",
+      "position_H": {
+        "y": 0.89
+      },
+      "capability": "Tạo mặt, hốc mắt, khoang mũi",
+      "limit": "Cứng",
+      "rig_bone_id": null
+    },
+    {
+      "index": 12,
+      "name_vn": "Xương gò má",
+      "name_en": "Zygomatic",
+      "region": "skull_facial",
+      "side": "left",
+      "position_H": {
+        "y": 0.89
+      },
+      "capability": "Tạo mặt, hốc mắt, khoang mũi",
+      "limit": "Cứng",
+      "rig_bone_id": null
+    },
+    {
+      "index": 13,
+      "name_vn": "Xương mũi",
+      "name_en": "Nasal",
+      "region": "skull_facial",
+      "side": "left",
+      "position_H": {
+        "y": 0.89
+      },
+      "capability": "Tạo mặt, hốc mắt, khoang mũi",
+      "limit": "Cứng",
+      "rig_bone_id": null
+    },
+    {
+      "index": 14,
+      "name_vn": "Xương lệ",
+      "name_en": "Lacrimal",
+      "region": "skull_facial",
+      "side": "left",
+      "position_H": {
+        "y": 0.89
+      },
+      "capability": "Tạo mặt, hốc mắt, khoang mũi",
+      "limit": "Cứng",
+      "rig_bone_id": null
+    },
+    {
+      "index": 15,
+      "name_vn": "Xương khẩu cái",
+      "name_en": "Palatine",
+      "region": "skull_facial",
+      "side": "left",
+      "position_H": {
+        "y": 0.89
+      },
+      "capability": "Tạo mặt, hốc mắt, khoang mũi",
+      "limit": "Cứng",
+      "rig_bone_id": null
+    },
+    {
+      "index": 16,
+      "name_vn": "Cuốn mũi dưới",
+      "name_en": "Inferior nasal concha",
+      "region": "skull_facial",
+      "side": "left",
+      "position_H": {
+        "y": 0.89
+      },
+      "capability": "Tạo mặt, hốc mắt, khoang mũi",
+      "limit": "Cứng",
+      "rig_bone_id": null
+    },
+    {
+      "index": 17,
+      "name_vn": "Xương hàm trên",
+      "name_en": "Maxilla",
+      "region": "skull_facial",
+      "side": "right",
+      "position_H": {
+        "y": 0.89
+      },
+      "capability": "Tạo mặt, hốc mắt, khoang mũi",
+      "limit": "Cứng",
+      "rig_bone_id": null
+    },
+    {
+      "index": 18,
+      "name_vn": "Xương gò má",
+      "name_en": "Zygomatic",
+      "region": "skull_facial",
+      "side": "right",
+      "position_H": {
+        "y": 0.89
+      },
+      "capability": "Tạo mặt, hốc mắt, khoang mũi",
+      "limit": "Cứng",
+      "rig_bone_id": null
+    },
+    {
+      "index": 19,
+      "name_vn": "Xương mũi",
+      "name_en": "Nasal",
+      "region": "skull_facial",
+      "side": "right",
+      "position_H": {
+        "y": 0.89
+      },
+      "capability": "Tạo mặt, hốc mắt, khoang mũi",
+      "limit": "Cứng",
+      "rig_bone_id": null
+    },
+    {
+      "index": 20,
+      "name_vn": "Xương lệ",
+      "name_en": "Lacrimal",
+      "region": "skull_facial",
+      "side": "right",
+      "position_H": {
+        "y": 0.89
+      },
+      "capability": "Tạo mặt, hốc mắt, khoang mũi",
+      "limit": "Cứng",
+      "rig_bone_id": null
+    },
+    {
+      "index": 21,
+      "name_vn": "Xương khẩu cái",
+      "name_en": "Palatine",
+      "region": "skull_facial",
+      "side": "right",
+      "position_H": {
+        "y": 0.89
+      },
+      "capability": "Tạo mặt, hốc mắt, khoang mũi",
+      "limit": "Cứng",
+      "rig_bone_id": null
+    },
+    {
+      "index": 22,
+      "name_vn": "Cuốn mũi dưới",
+      "name_en": "Inferior nasal concha",
+      "region": "skull_facial",
+      "side": "right",
+      "position_H": {
+        "y": 0.89
+      },
+      "capability": "Tạo mặt, hốc mắt, khoang mũi",
+      "limit": "Cứng",
+      "rig_bone_id": null
+    },
+    {
+      "index": 23,
+      "name_vn": "Xương móng",
+      "name_en": "Hyoid",
+      "region": "neck",
+      "side": "midline",
+      "position_H": {
+        "y": 0.845
+      },
+      "capability": "Neo cơ lưỡi và nuốt",
+      "limit": "Di động nhỏ theo nuốt nói",
+      "rig_bone_id": null
+    },
+    {
+      "index": 24,
+      "name_vn": "Xương búa",
+      "name_en": "Malleus",
+      "region": "auditory_ossicles",
+      "side": "left",
+      "position_H": {
+        "y": 0.92
+      },
+      "capability": "Truyền âm thanh tai giữa",
+      "limit": "Rung vi mô, không rig hoạt hình",
+      "rig_bone_id": null
+    },
+    {
+      "index": 25,
+      "name_vn": "Xương đe",
+      "name_en": "Incus",
+      "region": "auditory_ossicles",
+      "side": "left",
+      "position_H": {
+        "y": 0.92
+      },
+      "capability": "Truyền âm thanh tai giữa",
+      "limit": "Rung vi mô, không rig hoạt hình",
+      "rig_bone_id": null
+    },
+    {
+      "index": 26,
+      "name_vn": "Xương bàn đạp",
+      "name_en": "Stapes",
+      "region": "auditory_ossicles",
+      "side": "left",
+      "position_H": {
+        "y": 0.92
+      },
+      "capability": "Truyền âm thanh tai giữa",
+      "limit": "Rung vi mô, không rig hoạt hình",
+      "rig_bone_id": null
+    },
+    {
+      "index": 27,
+      "name_vn": "Xương búa",
+      "name_en": "Malleus",
+      "region": "auditory_ossicles",
+      "side": "right",
+      "position_H": {
+        "y": 0.92
+      },
+      "capability": "Truyền âm thanh tai giữa",
+      "limit": "Rung vi mô, không rig hoạt hình",
+      "rig_bone_id": null
+    },
+    {
+      "index": 28,
+      "name_vn": "Xương đe",
+      "name_en": "Incus",
+      "region": "auditory_ossicles",
+      "side": "right",
+      "position_H": {
+        "y": 0.92
+      },
+      "capability": "Truyền âm thanh tai giữa",
+      "limit": "Rung vi mô, không rig hoạt hình",
+      "rig_bone_id": null
+    },
+    {
+      "index": 29,
+      "name_vn": "Xương bàn đạp",
+      "name_en": "Stapes",
+      "region": "auditory_ossicles",
+      "side": "right",
+      "position_H": {
+        "y": 0.92
+      },
+      "capability": "Truyền âm thanh tai giữa",
+      "limit": "Rung vi mô, không rig hoạt hình",
+      "rig_bone_id": null
+    },
+    {
+      "index": 30,
+      "name_vn": "Đốt sống cổ C1",
+      "name_en": "Cervical vertebra C1",
+      "region": "spine",
+      "side": "midline",
+      "position_H": {
+        "y": 0.855
+      },
+      "capability": "Nâng đầu, cúi ngửa xoay cổ",
+      "limit": "Mỗi đốt nhỏ, tổng cổ gập 50 ngửa 60 độ",
+      "rig_bone_id": null
+    },
+    {
+      "index": 31,
+      "name_vn": "Đốt sống cổ C2",
+      "name_en": "Cervical vertebra C2",
+      "region": "spine",
+      "side": "midline",
+      "position_H": {
+        "y": 0.848
+      },
+      "capability": "Nâng đầu, cúi ngửa xoay cổ",
+      "limit": "Mỗi đốt nhỏ, tổng cổ gập 50 ngửa 60 độ",
+      "rig_bone_id": null
+    },
+    {
+      "index": 32,
+      "name_vn": "Đốt sống cổ C3",
+      "name_en": "Cervical vertebra C3",
+      "region": "spine",
+      "side": "midline",
+      "position_H": {
+        "y": 0.841
+      },
+      "capability": "Nâng đầu, cúi ngửa xoay cổ",
+      "limit": "Mỗi đốt nhỏ, tổng cổ gập 50 ngửa 60 độ",
+      "rig_bone_id": null
+    },
+    {
+      "index": 33,
+      "name_vn": "Đốt sống cổ C4",
+      "name_en": "Cervical vertebra C4",
+      "region": "spine",
+      "side": "midline",
+      "position_H": {
+        "y": 0.834
+      },
+      "capability": "Nâng đầu, cúi ngửa xoay cổ",
+      "limit": "Mỗi đốt nhỏ, tổng cổ gập 50 ngửa 60 độ",
+      "rig_bone_id": null
+    },
+    {
+      "index": 34,
+      "name_vn": "Đốt sống cổ C5",
+      "name_en": "Cervical vertebra C5",
+      "region": "spine",
+      "side": "midline",
+      "position_H": {
+        "y": 0.827
+      },
+      "capability": "Nâng đầu, cúi ngửa xoay cổ",
+      "limit": "Mỗi đốt nhỏ, tổng cổ gập 50 ngửa 60 độ",
+      "rig_bone_id": null
+    },
+    {
+      "index": 35,
+      "name_vn": "Đốt sống cổ C6",
+      "name_en": "Cervical vertebra C6",
+      "region": "spine",
+      "side": "midline",
+      "position_H": {
+        "y": 0.82
+      },
+      "capability": "Nâng đầu, cúi ngửa xoay cổ",
+      "limit": "Mỗi đốt nhỏ, tổng cổ gập 50 ngửa 60 độ",
+      "rig_bone_id": null
+    },
+    {
+      "index": 36,
+      "name_vn": "Đốt sống cổ C7",
+      "name_en": "Cervical vertebra C7",
+      "region": "spine",
+      "side": "midline",
+      "position_H": {
+        "y": 0.813
+      },
+      "capability": "Nâng đầu, cúi ngửa xoay cổ",
+      "limit": "Mỗi đốt nhỏ, tổng cổ gập 50 ngửa 60 độ",
+      "rig_bone_id": null
+    },
+    {
+      "index": 37,
+      "name_vn": "Đốt sống ngực T1",
+      "name_en": "Thoracic vertebra T1",
+      "region": "spine",
+      "side": "midline",
+      "position_H": {
+        "y": 0.8
+      },
+      "capability": "Neo xương sườn, gập lưng trên",
+      "limit": "Mỗi đốt 1-6 độ",
+      "rig_bone_id": null
+    },
+    {
+      "index": 38,
+      "name_vn": "Đốt sống ngực T2",
+      "name_en": "Thoracic vertebra T2",
+      "region": "spine",
+      "side": "midline",
+      "position_H": {
+        "y": 0.786
+      },
+      "capability": "Neo xương sườn, gập lưng trên",
+      "limit": "Mỗi đốt 1-6 độ",
+      "rig_bone_id": null
+    },
+    {
+      "index": 39,
+      "name_vn": "Đốt sống ngực T3",
+      "name_en": "Thoracic vertebra T3",
+      "region": "spine",
+      "side": "midline",
+      "position_H": {
+        "y": 0.772
+      },
+      "capability": "Neo xương sườn, gập lưng trên",
+      "limit": "Mỗi đốt 1-6 độ",
+      "rig_bone_id": null
+    },
+    {
+      "index": 40,
+      "name_vn": "Đốt sống ngực T4",
+      "name_en": "Thoracic vertebra T4",
+      "region": "spine",
+      "side": "midline",
+      "position_H": {
+        "y": 0.758
+      },
+      "capability": "Neo xương sườn, gập lưng trên",
+      "limit": "Mỗi đốt 1-6 độ",
+      "rig_bone_id": null
+    },
+    {
+      "index": 41,
+      "name_vn": "Đốt sống ngực T5",
+      "name_en": "Thoracic vertebra T5",
+      "region": "spine",
+      "side": "midline",
+      "position_H": {
+        "y": 0.744
+      },
+      "capability": "Neo xương sườn, gập lưng trên",
+      "limit": "Mỗi đốt 1-6 độ",
+      "rig_bone_id": null
+    },
+    {
+      "index": 42,
+      "name_vn": "Đốt sống ngực T6",
+      "name_en": "Thoracic vertebra T6",
+      "region": "spine",
+      "side": "midline",
+      "position_H": {
+        "y": 0.73
+      },
+      "capability": "Neo xương sườn, gập lưng trên",
+      "limit": "Mỗi đốt 1-6 độ",
+      "rig_bone_id": null
+    },
+    {
+      "index": 43,
+      "name_vn": "Đốt sống ngực T7",
+      "name_en": "Thoracic vertebra T7",
+      "region": "spine",
+      "side": "midline",
+      "position_H": {
+        "y": 0.716
+      },
+      "capability": "Neo xương sườn, gập lưng trên",
+      "limit": "Mỗi đốt 1-6 độ",
+      "rig_bone_id": null
+    },
+    {
+      "index": 44,
+      "name_vn": "Đốt sống ngực T8",
+      "name_en": "Thoracic vertebra T8",
+      "region": "spine",
+      "side": "midline",
+      "position_H": {
+        "y": 0.702
+      },
+      "capability": "Neo xương sườn, gập lưng trên",
+      "limit": "Mỗi đốt 1-6 độ",
+      "rig_bone_id": null
+    },
+    {
+      "index": 45,
+      "name_vn": "Đốt sống ngực T9",
+      "name_en": "Thoracic vertebra T9",
+      "region": "spine",
+      "side": "midline",
+      "position_H": {
+        "y": 0.688
+      },
+      "capability": "Neo xương sườn, gập lưng trên",
+      "limit": "Mỗi đốt 1-6 độ",
+      "rig_bone_id": null
+    },
+    {
+      "index": 46,
+      "name_vn": "Đốt sống ngực T10",
+      "name_en": "Thoracic vertebra T10",
+      "region": "spine",
+      "side": "midline",
+      "position_H": {
+        "y": 0.674
+      },
+      "capability": "Neo xương sườn, gập lưng trên",
+      "limit": "Mỗi đốt 1-6 độ",
+      "rig_bone_id": null
+    },
+    {
+      "index": 47,
+      "name_vn": "Đốt sống ngực T11",
+      "name_en": "Thoracic vertebra T11",
+      "region": "spine",
+      "side": "midline",
+      "position_H": {
+        "y": 0.66
+      },
+      "capability": "Neo xương sườn, gập lưng trên",
+      "limit": "Mỗi đốt 1-6 độ",
+      "rig_bone_id": null
+    },
+    {
+      "index": 48,
+      "name_vn": "Đốt sống ngực T12",
+      "name_en": "Thoracic vertebra T12",
+      "region": "spine",
+      "side": "midline",
+      "position_H": {
+        "y": 0.646
+      },
+      "capability": "Neo xương sườn, gập lưng trên",
+      "limit": "Mỗi đốt 1-6 độ",
+      "rig_bone_id": null
+    },
+    {
+      "index": 49,
+      "name_vn": "Đốt sống thắt lưng L1",
+      "name_en": "Lumbar vertebra L1",
+      "region": "spine",
+      "side": "midline",
+      "position_H": {
+        "y": 0.63
+      },
+      "capability": "Chịu lực, gập lưng dưới",
+      "limit": "Mỗi đốt khoảng 6-7 độ khi cúi",
+      "rig_bone_id": null
+    },
+    {
+      "index": 50,
+      "name_vn": "Đốt sống thắt lưng L2",
+      "name_en": "Lumbar vertebra L2",
+      "region": "spine",
+      "side": "midline",
+      "position_H": {
+        "y": 0.612
+      },
+      "capability": "Chịu lực, gập lưng dưới",
+      "limit": "Mỗi đốt khoảng 6-7 độ khi cúi",
+      "rig_bone_id": null
+    },
+    {
+      "index": 51,
+      "name_vn": "Đốt sống thắt lưng L3",
+      "name_en": "Lumbar vertebra L3",
+      "region": "spine",
+      "side": "midline",
+      "position_H": {
+        "y": 0.594
+      },
+      "capability": "Chịu lực, gập lưng dưới",
+      "limit": "Mỗi đốt khoảng 6-7 độ khi cúi",
+      "rig_bone_id": null
+    },
+    {
+      "index": 52,
+      "name_vn": "Đốt sống thắt lưng L4",
+      "name_en": "Lumbar vertebra L4",
+      "region": "spine",
+      "side": "midline",
+      "position_H": {
+        "y": 0.576
+      },
+      "capability": "Chịu lực, gập lưng dưới",
+      "limit": "Mỗi đốt khoảng 6-7 độ khi cúi",
+      "rig_bone_id": null
+    },
+    {
+      "index": 53,
+      "name_vn": "Đốt sống thắt lưng L5",
+      "name_en": "Lumbar vertebra L5",
+      "region": "spine",
+      "side": "midline",
+      "position_H": {
+        "y": 0.558
+      },
+      "capability": "Chịu lực, gập lưng dưới",
+      "limit": "Mỗi đốt khoảng 6-7 độ khi cúi",
+      "rig_bone_id": null
+    },
+    {
+      "index": 54,
+      "name_vn": "Xương cùng",
+      "name_en": "Sacrum",
+      "region": "spine",
+      "side": "midline",
+      "position_H": {
+        "y": 0.53
+      },
+      "capability": "Truyền lực thân xuống chậu",
+      "limit": "Cứng với chậu",
+      "rig_bone_id": null
+    },
+    {
+      "index": 55,
+      "name_vn": "Xương cụt",
+      "name_en": "Coccyx",
+      "region": "spine",
+      "side": "midline",
+      "position_H": {
+        "y": 0.5
+      },
+      "capability": "Neo cơ sàn chậu",
+      "limit": "Di động rất nhỏ",
+      "rig_bone_id": null
+    },
+    {
+      "index": 56,
+      "name_vn": "Xương sườn 1",
+      "name_en": "Rib 1",
+      "region": "thorax",
+      "side": "left",
+      "position_H": {
+        "y": 0.8
+      },
+      "capability": "Bảo vệ tim phổi, hô hấp",
+      "limit": "Nâng hạ theo thở, không rig riêng",
+      "rig_bone_id": null
+    },
+    {
+      "index": 57,
+      "name_vn": "Xương sườn 2",
+      "name_en": "Rib 2",
+      "region": "thorax",
+      "side": "left",
+      "position_H": {
+        "y": 0.784
+      },
+      "capability": "Bảo vệ tim phổi, hô hấp",
+      "limit": "Nâng hạ theo thở, không rig riêng",
+      "rig_bone_id": null
+    },
+    {
+      "index": 58,
+      "name_vn": "Xương sườn 3",
+      "name_en": "Rib 3",
+      "region": "thorax",
+      "side": "left",
+      "position_H": {
+        "y": 0.768
+      },
+      "capability": "Bảo vệ tim phổi, hô hấp",
+      "limit": "Nâng hạ theo thở, không rig riêng",
+      "rig_bone_id": null
+    },
+    {
+      "index": 59,
+      "name_vn": "Xương sườn 4",
+      "name_en": "Rib 4",
+      "region": "thorax",
+      "side": "left",
+      "position_H": {
+        "y": 0.752
+      },
+      "capability": "Bảo vệ tim phổi, hô hấp",
+      "limit": "Nâng hạ theo thở, không rig riêng",
+      "rig_bone_id": null
+    },
+    {
+      "index": 60,
+      "name_vn": "Xương sườn 5",
+      "name_en": "Rib 5",
+      "region": "thorax",
+      "side": "left",
+      "position_H": {
+        "y": 0.736
+      },
+      "capability": "Bảo vệ tim phổi, hô hấp",
+      "limit": "Nâng hạ theo thở, không rig riêng",
+      "rig_bone_id": null
+    },
+    {
+      "index": 61,
+      "name_vn": "Xương sườn 6",
+      "name_en": "Rib 6",
+      "region": "thorax",
+      "side": "left",
+      "position_H": {
+        "y": 0.72
+      },
+      "capability": "Bảo vệ tim phổi, hô hấp",
+      "limit": "Nâng hạ theo thở, không rig riêng",
+      "rig_bone_id": null
+    },
+    {
+      "index": 62,
+      "name_vn": "Xương sườn 7",
+      "name_en": "Rib 7",
+      "region": "thorax",
+      "side": "left",
+      "position_H": {
+        "y": 0.704
+      },
+      "capability": "Bảo vệ tim phổi, hô hấp",
+      "limit": "Nâng hạ theo thở, không rig riêng",
+      "rig_bone_id": null
+    },
+    {
+      "index": 63,
+      "name_vn": "Xương sườn 8",
+      "name_en": "Rib 8",
+      "region": "thorax",
+      "side": "left",
+      "position_H": {
+        "y": 0.688
+      },
+      "capability": "Bảo vệ tim phổi, hô hấp",
+      "limit": "Nâng hạ theo thở, không rig riêng",
+      "rig_bone_id": null
+    },
+    {
+      "index": 64,
+      "name_vn": "Xương sườn 9",
+      "name_en": "Rib 9",
+      "region": "thorax",
+      "side": "left",
+      "position_H": {
+        "y": 0.672
+      },
+      "capability": "Bảo vệ tim phổi, hô hấp",
+      "limit": "Nâng hạ theo thở, không rig riêng",
+      "rig_bone_id": null
+    },
+    {
+      "index": 65,
+      "name_vn": "Xương sườn 10",
+      "name_en": "Rib 10",
+      "region": "thorax",
+      "side": "left",
+      "position_H": {
+        "y": 0.656
+      },
+      "capability": "Bảo vệ tim phổi, hô hấp",
+      "limit": "Nâng hạ theo thở, không rig riêng",
+      "rig_bone_id": null
+    },
+    {
+      "index": 66,
+      "name_vn": "Xương sườn 11",
+      "name_en": "Rib 11",
+      "region": "thorax",
+      "side": "left",
+      "position_H": {
+        "y": 0.64
+      },
+      "capability": "Bảo vệ tim phổi, hô hấp",
+      "limit": "Nâng hạ theo thở, không rig riêng",
+      "rig_bone_id": null
+    },
+    {
+      "index": 67,
+      "name_vn": "Xương sườn 12",
+      "name_en": "Rib 12",
+      "region": "thorax",
+      "side": "left",
+      "position_H": {
+        "y": 0.624
+      },
+      "capability": "Bảo vệ tim phổi, hô hấp",
+      "limit": "Nâng hạ theo thở, không rig riêng",
+      "rig_bone_id": null
+    },
+    {
+      "index": 68,
+      "name_vn": "Xương sườn 1",
+      "name_en": "Rib 1",
+      "region": "thorax",
+      "side": "right",
+      "position_H": {
+        "y": 0.8
+      },
+      "capability": "Bảo vệ tim phổi, hô hấp",
+      "limit": "Nâng hạ theo thở, không rig riêng",
+      "rig_bone_id": null
+    },
+    {
+      "index": 69,
+      "name_vn": "Xương sườn 2",
+      "name_en": "Rib 2",
+      "region": "thorax",
+      "side": "right",
+      "position_H": {
+        "y": 0.784
+      },
+      "capability": "Bảo vệ tim phổi, hô hấp",
+      "limit": "Nâng hạ theo thở, không rig riêng",
+      "rig_bone_id": null
+    },
+    {
+      "index": 70,
+      "name_vn": "Xương sườn 3",
+      "name_en": "Rib 3",
+      "region": "thorax",
+      "side": "right",
+      "position_H": {
+        "y": 0.768
+      },
+      "capability": "Bảo vệ tim phổi, hô hấp",
+      "limit": "Nâng hạ theo thở, không rig riêng",
+      "rig_bone_id": null
+    },
+    {
+      "index": 71,
+      "name_vn": "Xương sườn 4",
+      "name_en": "Rib 4",
+      "region": "thorax",
+      "side": "right",
+      "position_H": {
+        "y": 0.752
+      },
+      "capability": "Bảo vệ tim phổi, hô hấp",
+      "limit": "Nâng hạ theo thở, không rig riêng",
+      "rig_bone_id": null
+    },
+    {
+      "index": 72,
+      "name_vn": "Xương sườn 5",
+      "name_en": "Rib 5",
+      "region": "thorax",
+      "side": "right",
+      "position_H": {
+        "y": 0.736
+      },
+      "capability": "Bảo vệ tim phổi, hô hấp",
+      "limit": "Nâng hạ theo thở, không rig riêng",
+      "rig_bone_id": null
+    },
+    {
+      "index": 73,
+      "name_vn": "Xương sườn 6",
+      "name_en": "Rib 6",
+      "region": "thorax",
+      "side": "right",
+      "position_H": {
+        "y": 0.72
+      },
+      "capability": "Bảo vệ tim phổi, hô hấp",
+      "limit": "Nâng hạ theo thở, không rig riêng",
+      "rig_bone_id": null
+    },
+    {
+      "index": 74,
+      "name_vn": "Xương sườn 7",
+      "name_en": "Rib 7",
+      "region": "thorax",
+      "side": "right",
+      "position_H": {
+        "y": 0.704
+      },
+      "capability": "Bảo vệ tim phổi, hô hấp",
+      "limit": "Nâng hạ theo thở, không rig riêng",
+      "rig_bone_id": null
+    },
+    {
+      "index": 75,
+      "name_vn": "Xương sườn 8",
+      "name_en": "Rib 8",
+      "region": "thorax",
+      "side": "right",
+      "position_H": {
+        "y": 0.688
+      },
+      "capability": "Bảo vệ tim phổi, hô hấp",
+      "limit": "Nâng hạ theo thở, không rig riêng",
+      "rig_bone_id": null
+    },
+    {
+      "index": 76,
+      "name_vn": "Xương sườn 9",
+      "name_en": "Rib 9",
+      "region": "thorax",
+      "side": "right",
+      "position_H": {
+        "y": 0.672
+      },
+      "capability": "Bảo vệ tim phổi, hô hấp",
+      "limit": "Nâng hạ theo thở, không rig riêng",
+      "rig_bone_id": null
+    },
+    {
+      "index": 77,
+      "name_vn": "Xương sườn 10",
+      "name_en": "Rib 10",
+      "region": "thorax",
+      "side": "right",
+      "position_H": {
+        "y": 0.656
+      },
+      "capability": "Bảo vệ tim phổi, hô hấp",
+      "limit": "Nâng hạ theo thở, không rig riêng",
+      "rig_bone_id": null
+    },
+    {
+      "index": 78,
+      "name_vn": "Xương sườn 11",
+      "name_en": "Rib 11",
+      "region": "thorax",
+      "side": "right",
+      "position_H": {
+        "y": 0.64
+      },
+      "capability": "Bảo vệ tim phổi, hô hấp",
+      "limit": "Nâng hạ theo thở, không rig riêng",
+      "rig_bone_id": null
+    },
+    {
+      "index": 79,
+      "name_vn": "Xương sườn 12",
+      "name_en": "Rib 12",
+      "region": "thorax",
+      "side": "right",
+      "position_H": {
+        "y": 0.624
+      },
+      "capability": "Bảo vệ tim phổi, hô hấp",
+      "limit": "Nâng hạ theo thở, không rig riêng",
+      "rig_bone_id": null
+    },
+    {
+      "index": 80,
+      "name_vn": "Xương ức",
+      "name_en": "Sternum",
+      "region": "thorax",
+      "side": "midline",
+      "position_H": {
+        "y": 0.76
+      },
+      "capability": "Neo sườn và xương đòn",
+      "limit": "Cứng",
+      "rig_bone_id": null
+    },
+    {
+      "index": 81,
+      "name_vn": "Xương đòn",
+      "name_en": "Clavicle",
+      "region": "upper_limb",
+      "side": "left",
+      "position_H": {
+        "y": 0.825
+      },
+      "capability": "Nâng vai khi giơ tay trên 120 độ",
+      "limit": "Dịch lên tối đa 0,025H",
+      "rig_bone_id": null
+    },
+    {
+      "index": 82,
+      "name_vn": "Xương bả vai",
+      "name_en": "Scapula",
+      "region": "upper_limb",
+      "side": "left",
+      "position_H": {
+        "y": 0.8
+      },
+      "capability": "Xoay lên khi giơ tay, tỉ lệ vai bả 2:1",
+      "limit": "Xoay theo cánh tay sau 30 độ",
+      "rig_bone_id": null
+    },
+    {
+      "index": 83,
+      "name_vn": "Xương cánh tay",
+      "name_en": "Humerus",
+      "region": "upper_limb",
+      "side": "left",
+      "position_H": {
+        "y": 0.72
+      },
+      "capability": "Vung vai, giơ tay",
+      "limit": "Vai gập tối đa 165 độ hoạt hình",
+      "rig_bone_id": null
+    },
+    {
+      "index": 84,
+      "name_vn": "Xương quay",
+      "name_en": "Radius",
+      "region": "upper_limb",
+      "side": "left",
+      "position_H": {
+        "y": 0.56
+      },
+      "capability": "Gập khuỷu, sấp ngửa cẳng tay",
+      "limit": "Khuỷu chỉ gập trước 0-145 độ",
+      "rig_bone_id": null
+    },
+    {
+      "index": 85,
+      "name_vn": "Xương trụ",
+      "name_en": "Ulna",
+      "region": "upper_limb",
+      "side": "left",
+      "position_H": {
+        "y": 0.56
+      },
+      "capability": "Bản lề khuỷu",
+      "limit": "Cấm bẻ ngược",
+      "rig_bone_id": null
+    },
+    {
+      "index": 86,
+      "name_vn": "Xương thuyền",
+      "name_en": "Scaphoid",
+      "region": "carpals",
+      "side": "left",
+      "position_H": {
+        "y": 0.485
+      },
+      "capability": "Khớp cổ tay",
+      "limit": "Cổ tay -70 tới 80 độ",
+      "rig_bone_id": null
+    },
+    {
+      "index": 87,
+      "name_vn": "Xương nguyệt",
+      "name_en": "Lunate",
+      "region": "carpals",
+      "side": "left",
+      "position_H": {
+        "y": 0.485
+      },
+      "capability": "Khớp cổ tay",
+      "limit": "Cổ tay -70 tới 80 độ",
+      "rig_bone_id": null
+    },
+    {
+      "index": 88,
+      "name_vn": "Xương tháp",
+      "name_en": "Triquetrum",
+      "region": "carpals",
+      "side": "left",
+      "position_H": {
+        "y": 0.485
+      },
+      "capability": "Khớp cổ tay",
+      "limit": "Cổ tay -70 tới 80 độ",
+      "rig_bone_id": null
+    },
+    {
+      "index": 89,
+      "name_vn": "Xương đậu",
+      "name_en": "Pisiform",
+      "region": "carpals",
+      "side": "left",
+      "position_H": {
+        "y": 0.485
+      },
+      "capability": "Khớp cổ tay",
+      "limit": "Cổ tay -70 tới 80 độ",
+      "rig_bone_id": null
+    },
+    {
+      "index": 90,
+      "name_vn": "Xương thang",
+      "name_en": "Trapezium",
+      "region": "carpals",
+      "side": "left",
+      "position_H": {
+        "y": 0.485
+      },
+      "capability": "Khớp cổ tay",
+      "limit": "Cổ tay -70 tới 80 độ",
+      "rig_bone_id": null
+    },
+    {
+      "index": 91,
+      "name_vn": "Xương thê",
+      "name_en": "Trapezoid",
+      "region": "carpals",
+      "side": "left",
+      "position_H": {
+        "y": 0.485
+      },
+      "capability": "Khớp cổ tay",
+      "limit": "Cổ tay -70 tới 80 độ",
+      "rig_bone_id": null
+    },
+    {
+      "index": 92,
+      "name_vn": "Xương cả",
+      "name_en": "Capitate",
+      "region": "carpals",
+      "side": "left",
+      "position_H": {
+        "y": 0.485
+      },
+      "capability": "Khớp cổ tay",
+      "limit": "Cổ tay -70 tới 80 độ",
+      "rig_bone_id": null
+    },
+    {
+      "index": 93,
+      "name_vn": "Xương móc",
+      "name_en": "Hamate",
+      "region": "carpals",
+      "side": "left",
+      "position_H": {
+        "y": 0.485
+      },
+      "capability": "Khớp cổ tay",
+      "limit": "Cổ tay -70 tới 80 độ",
+      "rig_bone_id": null
+    },
+    {
+      "index": 94,
+      "name_vn": "Xương bàn tay 1",
+      "name_en": "Metacarpal 1",
+      "region": "hand",
+      "side": "left",
+      "position_H": {
+        "y": 0.44
+      },
+      "capability": "Lòng bàn tay, nắm vật",
+      "limit": "Gập nhẹ theo nắm",
+      "rig_bone_id": null
+    },
+    {
+      "index": 95,
+      "name_vn": "Xương bàn tay 2",
+      "name_en": "Metacarpal 2",
+      "region": "hand",
+      "side": "left",
+      "position_H": {
+        "y": 0.44
+      },
+      "capability": "Lòng bàn tay, nắm vật",
+      "limit": "Gập nhẹ theo nắm",
+      "rig_bone_id": null
+    },
+    {
+      "index": 96,
+      "name_vn": "Xương bàn tay 3",
+      "name_en": "Metacarpal 3",
+      "region": "hand",
+      "side": "left",
+      "position_H": {
+        "y": 0.44
+      },
+      "capability": "Lòng bàn tay, nắm vật",
+      "limit": "Gập nhẹ theo nắm",
+      "rig_bone_id": null
+    },
+    {
+      "index": 97,
+      "name_vn": "Xương bàn tay 4",
+      "name_en": "Metacarpal 4",
+      "region": "hand",
+      "side": "left",
+      "position_H": {
+        "y": 0.44
+      },
+      "capability": "Lòng bàn tay, nắm vật",
+      "limit": "Gập nhẹ theo nắm",
+      "rig_bone_id": null
+    },
+    {
+      "index": 98,
+      "name_vn": "Xương bàn tay 5",
+      "name_en": "Metacarpal 5",
+      "region": "hand",
+      "side": "left",
+      "position_H": {
+        "y": 0.44
+      },
+      "capability": "Lòng bàn tay, nắm vật",
+      "limit": "Gập nhẹ theo nắm",
+      "rig_bone_id": null
+    },
+    {
+      "index": 99,
+      "name_vn": "Xương ngón tay 1 đốt 1",
+      "name_en": "Finger 1 phalanx 1",
+      "region": "hand",
+      "side": "left",
+      "position_H": {
+        "y": 0.4
+      },
+      "capability": "Nắm, chỉ, cầm đèn",
+      "limit": "Chỉ gập về lòng bàn tay",
+      "rig_bone_id": null
+    },
+    {
+      "index": 100,
+      "name_vn": "Xương ngón tay 1 đốt 2",
+      "name_en": "Finger 1 phalanx 2",
+      "region": "hand",
+      "side": "left",
+      "position_H": {
+        "y": 0.4
+      },
+      "capability": "Nắm, chỉ, cầm đèn",
+      "limit": "Chỉ gập về lòng bàn tay",
+      "rig_bone_id": null
+    },
+    {
+      "index": 101,
+      "name_vn": "Xương ngón tay 2 đốt 1",
+      "name_en": "Finger 2 phalanx 1",
+      "region": "hand",
+      "side": "left",
+      "position_H": {
+        "y": 0.4
+      },
+      "capability": "Nắm, chỉ, cầm đèn",
+      "limit": "Chỉ gập về lòng bàn tay",
+      "rig_bone_id": null
+    },
+    {
+      "index": 102,
+      "name_vn": "Xương ngón tay 2 đốt 2",
+      "name_en": "Finger 2 phalanx 2",
+      "region": "hand",
+      "side": "left",
+      "position_H": {
+        "y": 0.4
+      },
+      "capability": "Nắm, chỉ, cầm đèn",
+      "limit": "Chỉ gập về lòng bàn tay",
+      "rig_bone_id": null
+    },
+    {
+      "index": 103,
+      "name_vn": "Xương ngón tay 2 đốt 3",
+      "name_en": "Finger 2 phalanx 3",
+      "region": "hand",
+      "side": "left",
+      "position_H": {
+        "y": 0.4
+      },
+      "capability": "Nắm, chỉ, cầm đèn",
+      "limit": "Chỉ gập về lòng bàn tay",
+      "rig_bone_id": null
+    },
+    {
+      "index": 104,
+      "name_vn": "Xương ngón tay 3 đốt 1",
+      "name_en": "Finger 3 phalanx 1",
+      "region": "hand",
+      "side": "left",
+      "position_H": {
+        "y": 0.4
+      },
+      "capability": "Nắm, chỉ, cầm đèn",
+      "limit": "Chỉ gập về lòng bàn tay",
+      "rig_bone_id": null
+    },
+    {
+      "index": 105,
+      "name_vn": "Xương ngón tay 3 đốt 2",
+      "name_en": "Finger 3 phalanx 2",
+      "region": "hand",
+      "side": "left",
+      "position_H": {
+        "y": 0.4
+      },
+      "capability": "Nắm, chỉ, cầm đèn",
+      "limit": "Chỉ gập về lòng bàn tay",
+      "rig_bone_id": null
+    },
+    {
+      "index": 106,
+      "name_vn": "Xương ngón tay 3 đốt 3",
+      "name_en": "Finger 3 phalanx 3",
+      "region": "hand",
+      "side": "left",
+      "position_H": {
+        "y": 0.4
+      },
+      "capability": "Nắm, chỉ, cầm đèn",
+      "limit": "Chỉ gập về lòng bàn tay",
+      "rig_bone_id": null
+    },
+    {
+      "index": 107,
+      "name_vn": "Xương ngón tay 4 đốt 1",
+      "name_en": "Finger 4 phalanx 1",
+      "region": "hand",
+      "side": "left",
+      "position_H": {
+        "y": 0.4
+      },
+      "capability": "Nắm, chỉ, cầm đèn",
+      "limit": "Chỉ gập về lòng bàn tay",
+      "rig_bone_id": null
+    },
+    {
+      "index": 108,
+      "name_vn": "Xương ngón tay 4 đốt 2",
+      "name_en": "Finger 4 phalanx 2",
+      "region": "hand",
+      "side": "left",
+      "position_H": {
+        "y": 0.4
+      },
+      "capability": "Nắm, chỉ, cầm đèn",
+      "limit": "Chỉ gập về lòng bàn tay",
+      "rig_bone_id": null
+    },
+    {
+      "index": 109,
+      "name_vn": "Xương ngón tay 4 đốt 3",
+      "name_en": "Finger 4 phalanx 3",
+      "region": "hand",
+      "side": "left",
+      "position_H": {
+        "y": 0.4
+      },
+      "capability": "Nắm, chỉ, cầm đèn",
+      "limit": "Chỉ gập về lòng bàn tay",
+      "rig_bone_id": null
+    },
+    {
+      "index": 110,
+      "name_vn": "Xương ngón tay 5 đốt 1",
+      "name_en": "Finger 5 phalanx 1",
+      "region": "hand",
+      "side": "left",
+      "position_H": {
+        "y": 0.4
+      },
+      "capability": "Nắm, chỉ, cầm đèn",
+      "limit": "Chỉ gập về lòng bàn tay",
+      "rig_bone_id": null
+    },
+    {
+      "index": 111,
+      "name_vn": "Xương ngón tay 5 đốt 2",
+      "name_en": "Finger 5 phalanx 2",
+      "region": "hand",
+      "side": "left",
+      "position_H": {
+        "y": 0.4
+      },
+      "capability": "Nắm, chỉ, cầm đèn",
+      "limit": "Chỉ gập về lòng bàn tay",
+      "rig_bone_id": null
+    },
+    {
+      "index": 112,
+      "name_vn": "Xương ngón tay 5 đốt 3",
+      "name_en": "Finger 5 phalanx 3",
+      "region": "hand",
+      "side": "left",
+      "position_H": {
+        "y": 0.4
+      },
+      "capability": "Nắm, chỉ, cầm đèn",
+      "limit": "Chỉ gập về lòng bàn tay",
+      "rig_bone_id": null
+    },
+    {
+      "index": 113,
+      "name_vn": "Xương đòn",
+      "name_en": "Clavicle",
+      "region": "upper_limb",
+      "side": "right",
+      "position_H": {
+        "y": 0.825
+      },
+      "capability": "Nâng vai khi giơ tay trên 120 độ",
+      "limit": "Dịch lên tối đa 0,025H",
+      "rig_bone_id": null
+    },
+    {
+      "index": 114,
+      "name_vn": "Xương bả vai",
+      "name_en": "Scapula",
+      "region": "upper_limb",
+      "side": "right",
+      "position_H": {
+        "y": 0.8
+      },
+      "capability": "Xoay lên khi giơ tay, tỉ lệ vai bả 2:1",
+      "limit": "Xoay theo cánh tay sau 30 độ",
+      "rig_bone_id": null
+    },
+    {
+      "index": 115,
+      "name_vn": "Xương cánh tay",
+      "name_en": "Humerus",
+      "region": "upper_limb",
+      "side": "right",
+      "position_H": {
+        "y": 0.72
+      },
+      "capability": "Vung vai, giơ tay",
+      "limit": "Vai gập tối đa 165 độ hoạt hình",
+      "rig_bone_id": null
+    },
+    {
+      "index": 116,
+      "name_vn": "Xương quay",
+      "name_en": "Radius",
+      "region": "upper_limb",
+      "side": "right",
+      "position_H": {
+        "y": 0.56
+      },
+      "capability": "Gập khuỷu, sấp ngửa cẳng tay",
+      "limit": "Khuỷu chỉ gập trước 0-145 độ",
+      "rig_bone_id": null
+    },
+    {
+      "index": 117,
+      "name_vn": "Xương trụ",
+      "name_en": "Ulna",
+      "region": "upper_limb",
+      "side": "right",
+      "position_H": {
+        "y": 0.56
+      },
+      "capability": "Bản lề khuỷu",
+      "limit": "Cấm bẻ ngược",
+      "rig_bone_id": null
+    },
+    {
+      "index": 118,
+      "name_vn": "Xương thuyền",
+      "name_en": "Scaphoid",
+      "region": "carpals",
+      "side": "right",
+      "position_H": {
+        "y": 0.485
+      },
+      "capability": "Khớp cổ tay",
+      "limit": "Cổ tay -70 tới 80 độ",
+      "rig_bone_id": null
+    },
+    {
+      "index": 119,
+      "name_vn": "Xương nguyệt",
+      "name_en": "Lunate",
+      "region": "carpals",
+      "side": "right",
+      "position_H": {
+        "y": 0.485
+      },
+      "capability": "Khớp cổ tay",
+      "limit": "Cổ tay -70 tới 80 độ",
+      "rig_bone_id": null
+    },
+    {
+      "index": 120,
+      "name_vn": "Xương tháp",
+      "name_en": "Triquetrum",
+      "region": "carpals",
+      "side": "right",
+      "position_H": {
+        "y": 0.485
+      },
+      "capability": "Khớp cổ tay",
+      "limit": "Cổ tay -70 tới 80 độ",
+      "rig_bone_id": null
+    },
+    {
+      "index": 121,
+      "name_vn": "Xương đậu",
+      "name_en": "Pisiform",
+      "region": "carpals",
+      "side": "right",
+      "position_H": {
+        "y": 0.485
+      },
+      "capability": "Khớp cổ tay",
+      "limit": "Cổ tay -70 tới 80 độ",
+      "rig_bone_id": null
+    },
+    {
+      "index": 122,
+      "name_vn": "Xương thang",
+      "name_en": "Trapezium",
+      "region": "carpals",
+      "side": "right",
+      "position_H": {
+        "y": 0.485
+      },
+      "capability": "Khớp cổ tay",
+      "limit": "Cổ tay -70 tới 80 độ",
+      "rig_bone_id": null
+    },
+    {
+      "index": 123,
+      "name_vn": "Xương thê",
+      "name_en": "Trapezoid",
+      "region": "carpals",
+      "side": "right",
+      "position_H": {
+        "y": 0.485
+      },
+      "capability": "Khớp cổ tay",
+      "limit": "Cổ tay -70 tới 80 độ",
+      "rig_bone_id": null
+    },
+    {
+      "index": 124,
+      "name_vn": "Xương cả",
+      "name_en": "Capitate",
+      "region": "carpals",
+      "side": "right",
+      "position_H": {
+        "y": 0.485
+      },
+      "capability": "Khớp cổ tay",
+      "limit": "Cổ tay -70 tới 80 độ",
+      "rig_bone_id": null
+    },
+    {
+      "index": 125,
+      "name_vn": "Xương móc",
+      "name_en": "Hamate",
+      "region": "carpals",
+      "side": "right",
+      "position_H": {
+        "y": 0.485
+      },
+      "capability": "Khớp cổ tay",
+      "limit": "Cổ tay -70 tới 80 độ",
+      "rig_bone_id": null
+    },
+    {
+      "index": 126,
+      "name_vn": "Xương bàn tay 1",
+      "name_en": "Metacarpal 1",
+      "region": "hand",
+      "side": "right",
+      "position_H": {
+        "y": 0.44
+      },
+      "capability": "Lòng bàn tay, nắm vật",
+      "limit": "Gập nhẹ theo nắm",
+      "rig_bone_id": null
+    },
+    {
+      "index": 127,
+      "name_vn": "Xương bàn tay 2",
+      "name_en": "Metacarpal 2",
+      "region": "hand",
+      "side": "right",
+      "position_H": {
+        "y": 0.44
+      },
+      "capability": "Lòng bàn tay, nắm vật",
+      "limit": "Gập nhẹ theo nắm",
+      "rig_bone_id": null
+    },
+    {
+      "index": 128,
+      "name_vn": "Xương bàn tay 3",
+      "name_en": "Metacarpal 3",
+      "region": "hand",
+      "side": "right",
+      "position_H": {
+        "y": 0.44
+      },
+      "capability": "Lòng bàn tay, nắm vật",
+      "limit": "Gập nhẹ theo nắm",
+      "rig_bone_id": null
+    },
+    {
+      "index": 129,
+      "name_vn": "Xương bàn tay 4",
+      "name_en": "Metacarpal 4",
+      "region": "hand",
+      "side": "right",
+      "position_H": {
+        "y": 0.44
+      },
+      "capability": "Lòng bàn tay, nắm vật",
+      "limit": "Gập nhẹ theo nắm",
+      "rig_bone_id": null
+    },
+    {
+      "index": 130,
+      "name_vn": "Xương bàn tay 5",
+      "name_en": "Metacarpal 5",
+      "region": "hand",
+      "side": "right",
+      "position_H": {
+        "y": 0.44
+      },
+      "capability": "Lòng bàn tay, nắm vật",
+      "limit": "Gập nhẹ theo nắm",
+      "rig_bone_id": null
+    },
+    {
+      "index": 131,
+      "name_vn": "Xương ngón tay 1 đốt 1",
+      "name_en": "Finger 1 phalanx 1",
+      "region": "hand",
+      "side": "right",
+      "position_H": {
+        "y": 0.4
+      },
+      "capability": "Nắm, chỉ, cầm đèn",
+      "limit": "Chỉ gập về lòng bàn tay",
+      "rig_bone_id": null
+    },
+    {
+      "index": 132,
+      "name_vn": "Xương ngón tay 1 đốt 2",
+      "name_en": "Finger 1 phalanx 2",
+      "region": "hand",
+      "side": "right",
+      "position_H": {
+        "y": 0.4
+      },
+      "capability": "Nắm, chỉ, cầm đèn",
+      "limit": "Chỉ gập về lòng bàn tay",
+      "rig_bone_id": null
+    },
+    {
+      "index": 133,
+      "name_vn": "Xương ngón tay 2 đốt 1",
+      "name_en": "Finger 2 phalanx 1",
+      "region": "hand",
+      "side": "right",
+      "position_H": {
+        "y": 0.4
+      },
+      "capability": "Nắm, chỉ, cầm đèn",
+      "limit": "Chỉ gập về lòng bàn tay",
+      "rig_bone_id": null
+    },
+    {
+      "index": 134,
+      "name_vn": "Xương ngón tay 2 đốt 2",
+      "name_en": "Finger 2 phalanx 2",
+      "region": "hand",
+      "side": "right",
+      "position_H": {
+        "y": 0.4
+      },
+      "capability": "Nắm, chỉ, cầm đèn",
+      "limit": "Chỉ gập về lòng bàn tay",
+      "rig_bone_id": null
+    },
+    {
+      "index": 135,
+      "name_vn": "Xương ngón tay 2 đốt 3",
+      "name_en": "Finger 2 phalanx 3",
+      "region": "hand",
+      "side": "right",
+      "position_H": {
+        "y": 0.4
+      },
+      "capability": "Nắm, chỉ, cầm đèn",
+      "limit": "Chỉ gập về lòng bàn tay",
+      "rig_bone_id": null
+    },
+    {
+      "index": 136,
+      "name_vn": "Xương ngón tay 3 đốt 1",
+      "name_en": "Finger 3 phalanx 1",
+      "region": "hand",
+      "side": "right",
+      "position_H": {
+        "y": 0.4
+      },
+      "capability": "Nắm, chỉ, cầm đèn",
+      "limit": "Chỉ gập về lòng bàn tay",
+      "rig_bone_id": null
+    },
+    {
+      "index": 137,
+      "name_vn": "Xương ngón tay 3 đốt 2",
+      "name_en": "Finger 3 phalanx 2",
+      "region": "hand",
+      "side": "right",
+      "position_H": {
+        "y": 0.4
+      },
+      "capability": "Nắm, chỉ, cầm đèn",
+      "limit": "Chỉ gập về lòng bàn tay",
+      "rig_bone_id": null
+    },
+    {
+      "index": 138,
+      "name_vn": "Xương ngón tay 3 đốt 3",
+      "name_en": "Finger 3 phalanx 3",
+      "region": "hand",
+      "side": "right",
+      "position_H": {
+        "y": 0.4
+      },
+      "capability": "Nắm, chỉ, cầm đèn",
+      "limit": "Chỉ gập về lòng bàn tay",
+      "rig_bone_id": null
+    },
+    {
+      "index": 139,
+      "name_vn": "Xương ngón tay 4 đốt 1",
+      "name_en": "Finger 4 phalanx 1",
+      "region": "hand",
+      "side": "right",
+      "position_H": {
+        "y": 0.4
+      },
+      "capability": "Nắm, chỉ, cầm đèn",
+      "limit": "Chỉ gập về lòng bàn tay",
+      "rig_bone_id": null
+    },
+    {
+      "index": 140,
+      "name_vn": "Xương ngón tay 4 đốt 2",
+      "name_en": "Finger 4 phalanx 2",
+      "region": "hand",
+      "side": "right",
+      "position_H": {
+        "y": 0.4
+      },
+      "capability": "Nắm, chỉ, cầm đèn",
+      "limit": "Chỉ gập về lòng bàn tay",
+      "rig_bone_id": null
+    },
+    {
+      "index": 141,
+      "name_vn": "Xương ngón tay 4 đốt 3",
+      "name_en": "Finger 4 phalanx 3",
+      "region": "hand",
+      "side": "right",
+      "position_H": {
+        "y": 0.4
+      },
+      "capability": "Nắm, chỉ, cầm đèn",
+      "limit": "Chỉ gập về lòng bàn tay",
+      "rig_bone_id": null
+    },
+    {
+      "index": 142,
+      "name_vn": "Xương ngón tay 5 đốt 1",
+      "name_en": "Finger 5 phalanx 1",
+      "region": "hand",
+      "side": "right",
+      "position_H": {
+        "y": 0.4
+      },
+      "capability": "Nắm, chỉ, cầm đèn",
+      "limit": "Chỉ gập về lòng bàn tay",
+      "rig_bone_id": null
+    },
+    {
+      "index": 143,
+      "name_vn": "Xương ngón tay 5 đốt 2",
+      "name_en": "Finger 5 phalanx 2",
+      "region": "hand",
+      "side": "right",
+      "position_H": {
+        "y": 0.4
+      },
+      "capability": "Nắm, chỉ, cầm đèn",
+      "limit": "Chỉ gập về lòng bàn tay",
+      "rig_bone_id": null
+    },
+    {
+      "index": 144,
+      "name_vn": "Xương ngón tay 5 đốt 3",
+      "name_en": "Finger 5 phalanx 3",
+      "region": "hand",
+      "side": "right",
+      "position_H": {
+        "y": 0.4
+      },
+      "capability": "Nắm, chỉ, cầm đèn",
+      "limit": "Chỉ gập về lòng bàn tay",
+      "rig_bone_id": null
+    },
+    {
+      "index": 145,
+      "name_vn": "Xương chậu",
+      "name_en": "Hip bone (os coxae)",
+      "region": "lower_limb",
+      "side": "left",
+      "position_H": {
+        "y": 0.53
+      },
+      "capability": "Gốc chịu lực, khớp hông",
+      "limit": "Nghiêng chậu tối đa 50 độ khi cúi",
+      "rig_bone_id": null
+    },
+    {
+      "index": 146,
+      "name_vn": "Xương đùi",
+      "name_en": "Femur",
+      "region": "lower_limb",
+      "side": "left",
+      "position_H": {
+        "y": 0.41
+      },
+      "capability": "Bước, chịu lực, gập hông",
+      "limit": "Hông -30 tới 120 độ",
+      "rig_bone_id": null
+    },
+    {
+      "index": 147,
+      "name_vn": "Xương bánh chè",
+      "name_en": "Patella",
+      "region": "lower_limb",
+      "side": "left",
+      "position_H": {
+        "y": 0.285
+      },
+      "capability": "Đòn bẩy gối",
+      "limit": "Trượt theo gối",
+      "rig_bone_id": null
+    },
+    {
+      "index": 148,
+      "name_vn": "Xương chày",
+      "name_en": "Tibia",
+      "region": "lower_limb",
+      "side": "left",
+      "position_H": {
+        "y": 0.16
+      },
+      "capability": "Chịu lực ống chân",
+      "limit": "Gối chỉ gập sau 0-135 độ",
+      "rig_bone_id": null
+    },
+    {
+      "index": 149,
+      "name_vn": "Xương mác",
+      "name_en": "Fibula",
+      "region": "lower_limb",
+      "side": "left",
+      "position_H": {
+        "y": 0.16
+      },
+      "capability": "Neo cơ, ổn định cổ chân",
+      "limit": "Không chịu lực chính",
+      "rig_bone_id": null
+    },
+    {
+      "index": 150,
+      "name_vn": "Xương sên",
+      "name_en": "Talus",
+      "region": "tarsals",
+      "side": "left",
+      "position_H": {
+        "y": 0.039
+      },
+      "capability": "Vòm bàn chân, tiếp đất đẩy",
+      "limit": "Cổ chân gập mu 20 duỗi bàn 50 độ",
+      "rig_bone_id": null
+    },
+    {
+      "index": 151,
+      "name_vn": "Xương gót",
+      "name_en": "Calcaneus",
+      "region": "tarsals",
+      "side": "left",
+      "position_H": {
+        "y": 0.039
+      },
+      "capability": "Vòm bàn chân, tiếp đất đẩy",
+      "limit": "Cổ chân gập mu 20 duỗi bàn 50 độ",
+      "rig_bone_id": null
+    },
+    {
+      "index": 152,
+      "name_vn": "Xương ghe",
+      "name_en": "Navicular",
+      "region": "tarsals",
+      "side": "left",
+      "position_H": {
+        "y": 0.039
+      },
+      "capability": "Vòm bàn chân, tiếp đất đẩy",
+      "limit": "Cổ chân gập mu 20 duỗi bàn 50 độ",
+      "rig_bone_id": null
+    },
+    {
+      "index": 153,
+      "name_vn": "Xương hộp",
+      "name_en": "Cuboid",
+      "region": "tarsals",
+      "side": "left",
+      "position_H": {
+        "y": 0.039
+      },
+      "capability": "Vòm bàn chân, tiếp đất đẩy",
+      "limit": "Cổ chân gập mu 20 duỗi bàn 50 độ",
+      "rig_bone_id": null
+    },
+    {
+      "index": 154,
+      "name_vn": "Xương chêm trong",
+      "name_en": "Medial cuneiform",
+      "region": "tarsals",
+      "side": "left",
+      "position_H": {
+        "y": 0.039
+      },
+      "capability": "Vòm bàn chân, tiếp đất đẩy",
+      "limit": "Cổ chân gập mu 20 duỗi bàn 50 độ",
+      "rig_bone_id": null
+    },
+    {
+      "index": 155,
+      "name_vn": "Xương chêm giữa",
+      "name_en": "Intermediate cuneiform",
+      "region": "tarsals",
+      "side": "left",
+      "position_H": {
+        "y": 0.039
+      },
+      "capability": "Vòm bàn chân, tiếp đất đẩy",
+      "limit": "Cổ chân gập mu 20 duỗi bàn 50 độ",
+      "rig_bone_id": null
+    },
+    {
+      "index": 156,
+      "name_vn": "Xương chêm ngoài",
+      "name_en": "Lateral cuneiform",
+      "region": "tarsals",
+      "side": "left",
+      "position_H": {
+        "y": 0.039
+      },
+      "capability": "Vòm bàn chân, tiếp đất đẩy",
+      "limit": "Cổ chân gập mu 20 duỗi bàn 50 độ",
+      "rig_bone_id": null
+    },
+    {
+      "index": 157,
+      "name_vn": "Xương bàn chân 1",
+      "name_en": "Metatarsal 1",
+      "region": "foot",
+      "side": "left",
+      "position_H": {
+        "y": 0.02
+      },
+      "capability": "Đẩy mũi chân",
+      "limit": "Khớp ức bàn chân khi đẩy",
+      "rig_bone_id": null
+    },
+    {
+      "index": 158,
+      "name_vn": "Xương bàn chân 2",
+      "name_en": "Metatarsal 2",
+      "region": "foot",
+      "side": "left",
+      "position_H": {
+        "y": 0.02
+      },
+      "capability": "Đẩy mũi chân",
+      "limit": "Khớp ức bàn chân khi đẩy",
+      "rig_bone_id": null
+    },
+    {
+      "index": 159,
+      "name_vn": "Xương bàn chân 3",
+      "name_en": "Metatarsal 3",
+      "region": "foot",
+      "side": "left",
+      "position_H": {
+        "y": 0.02
+      },
+      "capability": "Đẩy mũi chân",
+      "limit": "Khớp ức bàn chân khi đẩy",
+      "rig_bone_id": null
+    },
+    {
+      "index": 160,
+      "name_vn": "Xương bàn chân 4",
+      "name_en": "Metatarsal 4",
+      "region": "foot",
+      "side": "left",
+      "position_H": {
+        "y": 0.02
+      },
+      "capability": "Đẩy mũi chân",
+      "limit": "Khớp ức bàn chân khi đẩy",
+      "rig_bone_id": null
+    },
+    {
+      "index": 161,
+      "name_vn": "Xương bàn chân 5",
+      "name_en": "Metatarsal 5",
+      "region": "foot",
+      "side": "left",
+      "position_H": {
+        "y": 0.02
+      },
+      "capability": "Đẩy mũi chân",
+      "limit": "Khớp ức bàn chân khi đẩy",
+      "rig_bone_id": null
+    },
+    {
+      "index": 162,
+      "name_vn": "Xương ngón chân 1 đốt 1",
+      "name_en": "Toe 1 phalanx 1",
+      "region": "foot",
+      "side": "left",
+      "position_H": {
+        "y": 0.01
+      },
+      "capability": "Bám đất, đẩy bước",
+      "limit": "Chỉ gập xuống bám đất",
+      "rig_bone_id": null
+    },
+    {
+      "index": 163,
+      "name_vn": "Xương ngón chân 1 đốt 2",
+      "name_en": "Toe 1 phalanx 2",
+      "region": "foot",
+      "side": "left",
+      "position_H": {
+        "y": 0.01
+      },
+      "capability": "Bám đất, đẩy bước",
+      "limit": "Chỉ gập xuống bám đất",
+      "rig_bone_id": null
+    },
+    {
+      "index": 164,
+      "name_vn": "Xương ngón chân 2 đốt 1",
+      "name_en": "Toe 2 phalanx 1",
+      "region": "foot",
+      "side": "left",
+      "position_H": {
+        "y": 0.01
+      },
+      "capability": "Bám đất, đẩy bước",
+      "limit": "Chỉ gập xuống bám đất",
+      "rig_bone_id": null
+    },
+    {
+      "index": 165,
+      "name_vn": "Xương ngón chân 2 đốt 2",
+      "name_en": "Toe 2 phalanx 2",
+      "region": "foot",
+      "side": "left",
+      "position_H": {
+        "y": 0.01
+      },
+      "capability": "Bám đất, đẩy bước",
+      "limit": "Chỉ gập xuống bám đất",
+      "rig_bone_id": null
+    },
+    {
+      "index": 166,
+      "name_vn": "Xương ngón chân 2 đốt 3",
+      "name_en": "Toe 2 phalanx 3",
+      "region": "foot",
+      "side": "left",
+      "position_H": {
+        "y": 0.01
+      },
+      "capability": "Bám đất, đẩy bước",
+      "limit": "Chỉ gập xuống bám đất",
+      "rig_bone_id": null
+    },
+    {
+      "index": 167,
+      "name_vn": "Xương ngón chân 3 đốt 1",
+      "name_en": "Toe 3 phalanx 1",
+      "region": "foot",
+      "side": "left",
+      "position_H": {
+        "y": 0.01
+      },
+      "capability": "Bám đất, đẩy bước",
+      "limit": "Chỉ gập xuống bám đất",
+      "rig_bone_id": null
+    },
+    {
+      "index": 168,
+      "name_vn": "Xương ngón chân 3 đốt 2",
+      "name_en": "Toe 3 phalanx 2",
+      "region": "foot",
+      "side": "left",
+      "position_H": {
+        "y": 0.01
+      },
+      "capability": "Bám đất, đẩy bước",
+      "limit": "Chỉ gập xuống bám đất",
+      "rig_bone_id": null
+    },
+    {
+      "index": 169,
+      "name_vn": "Xương ngón chân 3 đốt 3",
+      "name_en": "Toe 3 phalanx 3",
+      "region": "foot",
+      "side": "left",
+      "position_H": {
+        "y": 0.01
+      },
+      "capability": "Bám đất, đẩy bước",
+      "limit": "Chỉ gập xuống bám đất",
+      "rig_bone_id": null
+    },
+    {
+      "index": 170,
+      "name_vn": "Xương ngón chân 4 đốt 1",
+      "name_en": "Toe 4 phalanx 1",
+      "region": "foot",
+      "side": "left",
+      "position_H": {
+        "y": 0.01
+      },
+      "capability": "Bám đất, đẩy bước",
+      "limit": "Chỉ gập xuống bám đất",
+      "rig_bone_id": null
+    },
+    {
+      "index": 171,
+      "name_vn": "Xương ngón chân 4 đốt 2",
+      "name_en": "Toe 4 phalanx 2",
+      "region": "foot",
+      "side": "left",
+      "position_H": {
+        "y": 0.01
+      },
+      "capability": "Bám đất, đẩy bước",
+      "limit": "Chỉ gập xuống bám đất",
+      "rig_bone_id": null
+    },
+    {
+      "index": 172,
+      "name_vn": "Xương ngón chân 4 đốt 3",
+      "name_en": "Toe 4 phalanx 3",
+      "region": "foot",
+      "side": "left",
+      "position_H": {
+        "y": 0.01
+      },
+      "capability": "Bám đất, đẩy bước",
+      "limit": "Chỉ gập xuống bám đất",
+      "rig_bone_id": null
+    },
+    {
+      "index": 173,
+      "name_vn": "Xương ngón chân 5 đốt 1",
+      "name_en": "Toe 5 phalanx 1",
+      "region": "foot",
+      "side": "left",
+      "position_H": {
+        "y": 0.01
+      },
+      "capability": "Bám đất, đẩy bước",
+      "limit": "Chỉ gập xuống bám đất",
+      "rig_bone_id": null
+    },
+    {
+      "index": 174,
+      "name_vn": "Xương ngón chân 5 đốt 2",
+      "name_en": "Toe 5 phalanx 2",
+      "region": "foot",
+      "side": "left",
+      "position_H": {
+        "y": 0.01
+      },
+      "capability": "Bám đất, đẩy bước",
+      "limit": "Chỉ gập xuống bám đất",
+      "rig_bone_id": null
+    },
+    {
+      "index": 175,
+      "name_vn": "Xương ngón chân 5 đốt 3",
+      "name_en": "Toe 5 phalanx 3",
+      "region": "foot",
+      "side": "left",
+      "position_H": {
+        "y": 0.01
+      },
+      "capability": "Bám đất, đẩy bước",
+      "limit": "Chỉ gập xuống bám đất",
+      "rig_bone_id": null
+    },
+    {
+      "index": 176,
+      "name_vn": "Xương chậu",
+      "name_en": "Hip bone (os coxae)",
+      "region": "lower_limb",
+      "side": "right",
+      "position_H": {
+        "y": 0.53
+      },
+      "capability": "Gốc chịu lực, khớp hông",
+      "limit": "Nghiêng chậu tối đa 50 độ khi cúi",
+      "rig_bone_id": null
+    },
+    {
+      "index": 177,
+      "name_vn": "Xương đùi",
+      "name_en": "Femur",
+      "region": "lower_limb",
+      "side": "right",
+      "position_H": {
+        "y": 0.41
+      },
+      "capability": "Bước, chịu lực, gập hông",
+      "limit": "Hông -30 tới 120 độ",
+      "rig_bone_id": null
+    },
+    {
+      "index": 178,
+      "name_vn": "Xương bánh chè",
+      "name_en": "Patella",
+      "region": "lower_limb",
+      "side": "right",
+      "position_H": {
+        "y": 0.285
+      },
+      "capability": "Đòn bẩy gối",
+      "limit": "Trượt theo gối",
+      "rig_bone_id": null
+    },
+    {
+      "index": 179,
+      "name_vn": "Xương chày",
+      "name_en": "Tibia",
+      "region": "lower_limb",
+      "side": "right",
+      "position_H": {
+        "y": 0.16
+      },
+      "capability": "Chịu lực ống chân",
+      "limit": "Gối chỉ gập sau 0-135 độ",
+      "rig_bone_id": null
+    },
+    {
+      "index": 180,
+      "name_vn": "Xương mác",
+      "name_en": "Fibula",
+      "region": "lower_limb",
+      "side": "right",
+      "position_H": {
+        "y": 0.16
+      },
+      "capability": "Neo cơ, ổn định cổ chân",
+      "limit": "Không chịu lực chính",
+      "rig_bone_id": null
+    },
+    {
+      "index": 181,
+      "name_vn": "Xương sên",
+      "name_en": "Talus",
+      "region": "tarsals",
+      "side": "right",
+      "position_H": {
+        "y": 0.039
+      },
+      "capability": "Vòm bàn chân, tiếp đất đẩy",
+      "limit": "Cổ chân gập mu 20 duỗi bàn 50 độ",
+      "rig_bone_id": null
+    },
+    {
+      "index": 182,
+      "name_vn": "Xương gót",
+      "name_en": "Calcaneus",
+      "region": "tarsals",
+      "side": "right",
+      "position_H": {
+        "y": 0.039
+      },
+      "capability": "Vòm bàn chân, tiếp đất đẩy",
+      "limit": "Cổ chân gập mu 20 duỗi bàn 50 độ",
+      "rig_bone_id": null
+    },
+    {
+      "index": 183,
+      "name_vn": "Xương ghe",
+      "name_en": "Navicular",
+      "region": "tarsals",
+      "side": "right",
+      "position_H": {
+        "y": 0.039
+      },
+      "capability": "Vòm bàn chân, tiếp đất đẩy",
+      "limit": "Cổ chân gập mu 20 duỗi bàn 50 độ",
+      "rig_bone_id": null
+    },
+    {
+      "index": 184,
+      "name_vn": "Xương hộp",
+      "name_en": "Cuboid",
+      "region": "tarsals",
+      "side": "right",
+      "position_H": {
+        "y": 0.039
+      },
+      "capability": "Vòm bàn chân, tiếp đất đẩy",
+      "limit": "Cổ chân gập mu 20 duỗi bàn 50 độ",
+      "rig_bone_id": null
+    },
+    {
+      "index": 185,
+      "name_vn": "Xương chêm trong",
+      "name_en": "Medial cuneiform",
+      "region": "tarsals",
+      "side": "right",
+      "position_H": {
+        "y": 0.039
+      },
+      "capability": "Vòm bàn chân, tiếp đất đẩy",
+      "limit": "Cổ chân gập mu 20 duỗi bàn 50 độ",
+      "rig_bone_id": null
+    },
+    {
+      "index": 186,
+      "name_vn": "Xương chêm giữa",
+      "name_en": "Intermediate cuneiform",
+      "region": "tarsals",
+      "side": "right",
+      "position_H": {
+        "y": 0.039
+      },
+      "capability": "Vòm bàn chân, tiếp đất đẩy",
+      "limit": "Cổ chân gập mu 20 duỗi bàn 50 độ",
+      "rig_bone_id": null
+    },
+    {
+      "index": 187,
+      "name_vn": "Xương chêm ngoài",
+      "name_en": "Lateral cuneiform",
+      "region": "tarsals",
+      "side": "right",
+      "position_H": {
+        "y": 0.039
+      },
+      "capability": "Vòm bàn chân, tiếp đất đẩy",
+      "limit": "Cổ chân gập mu 20 duỗi bàn 50 độ",
+      "rig_bone_id": null
+    },
+    {
+      "index": 188,
+      "name_vn": "Xương bàn chân 1",
+      "name_en": "Metatarsal 1",
+      "region": "foot",
+      "side": "right",
+      "position_H": {
+        "y": 0.02
+      },
+      "capability": "Đẩy mũi chân",
+      "limit": "Khớp ức bàn chân khi đẩy",
+      "rig_bone_id": null
+    },
+    {
+      "index": 189,
+      "name_vn": "Xương bàn chân 2",
+      "name_en": "Metatarsal 2",
+      "region": "foot",
+      "side": "right",
+      "position_H": {
+        "y": 0.02
+      },
+      "capability": "Đẩy mũi chân",
+      "limit": "Khớp ức bàn chân khi đẩy",
+      "rig_bone_id": null
+    },
+    {
+      "index": 190,
+      "name_vn": "Xương bàn chân 3",
+      "name_en": "Metatarsal 3",
+      "region": "foot",
+      "side": "right",
+      "position_H": {
+        "y": 0.02
+      },
+      "capability": "Đẩy mũi chân",
+      "limit": "Khớp ức bàn chân khi đẩy",
+      "rig_bone_id": null
+    },
+    {
+      "index": 191,
+      "name_vn": "Xương bàn chân 4",
+      "name_en": "Metatarsal 4",
+      "region": "foot",
+      "side": "right",
+      "position_H": {
+        "y": 0.02
+      },
+      "capability": "Đẩy mũi chân",
+      "limit": "Khớp ức bàn chân khi đẩy",
+      "rig_bone_id": null
+    },
+    {
+      "index": 192,
+      "name_vn": "Xương bàn chân 5",
+      "name_en": "Metatarsal 5",
+      "region": "foot",
+      "side": "right",
+      "position_H": {
+        "y": 0.02
+      },
+      "capability": "Đẩy mũi chân",
+      "limit": "Khớp ức bàn chân khi đẩy",
+      "rig_bone_id": null
+    },
+    {
+      "index": 193,
+      "name_vn": "Xương ngón chân 1 đốt 1",
+      "name_en": "Toe 1 phalanx 1",
+      "region": "foot",
+      "side": "right",
+      "position_H": {
+        "y": 0.01
+      },
+      "capability": "Bám đất, đẩy bước",
+      "limit": "Chỉ gập xuống bám đất",
+      "rig_bone_id": null
+    },
+    {
+      "index": 194,
+      "name_vn": "Xương ngón chân 1 đốt 2",
+      "name_en": "Toe 1 phalanx 2",
+      "region": "foot",
+      "side": "right",
+      "position_H": {
+        "y": 0.01
+      },
+      "capability": "Bám đất, đẩy bước",
+      "limit": "Chỉ gập xuống bám đất",
+      "rig_bone_id": null
+    },
+    {
+      "index": 195,
+      "name_vn": "Xương ngón chân 2 đốt 1",
+      "name_en": "Toe 2 phalanx 1",
+      "region": "foot",
+      "side": "right",
+      "position_H": {
+        "y": 0.01
+      },
+      "capability": "Bám đất, đẩy bước",
+      "limit": "Chỉ gập xuống bám đất",
+      "rig_bone_id": null
+    },
+    {
+      "index": 196,
+      "name_vn": "Xương ngón chân 2 đốt 2",
+      "name_en": "Toe 2 phalanx 2",
+      "region": "foot",
+      "side": "right",
+      "position_H": {
+        "y": 0.01
+      },
+      "capability": "Bám đất, đẩy bước",
+      "limit": "Chỉ gập xuống bám đất",
+      "rig_bone_id": null
+    },
+    {
+      "index": 197,
+      "name_vn": "Xương ngón chân 2 đốt 3",
+      "name_en": "Toe 2 phalanx 3",
+      "region": "foot",
+      "side": "right",
+      "position_H": {
+        "y": 0.01
+      },
+      "capability": "Bám đất, đẩy bước",
+      "limit": "Chỉ gập xuống bám đất",
+      "rig_bone_id": null
+    },
+    {
+      "index": 198,
+      "name_vn": "Xương ngón chân 3 đốt 1",
+      "name_en": "Toe 3 phalanx 1",
+      "region": "foot",
+      "side": "right",
+      "position_H": {
+        "y": 0.01
+      },
+      "capability": "Bám đất, đẩy bước",
+      "limit": "Chỉ gập xuống bám đất",
+      "rig_bone_id": null
+    },
+    {
+      "index": 199,
+      "name_vn": "Xương ngón chân 3 đốt 2",
+      "name_en": "Toe 3 phalanx 2",
+      "region": "foot",
+      "side": "right",
+      "position_H": {
+        "y": 0.01
+      },
+      "capability": "Bám đất, đẩy bước",
+      "limit": "Chỉ gập xuống bám đất",
+      "rig_bone_id": null
+    },
+    {
+      "index": 200,
+      "name_vn": "Xương ngón chân 3 đốt 3",
+      "name_en": "Toe 3 phalanx 3",
+      "region": "foot",
+      "side": "right",
+      "position_H": {
+        "y": 0.01
+      },
+      "capability": "Bám đất, đẩy bước",
+      "limit": "Chỉ gập xuống bám đất",
+      "rig_bone_id": null
+    },
+    {
+      "index": 201,
+      "name_vn": "Xương ngón chân 4 đốt 1",
+      "name_en": "Toe 4 phalanx 1",
+      "region": "foot",
+      "side": "right",
+      "position_H": {
+        "y": 0.01
+      },
+      "capability": "Bám đất, đẩy bước",
+      "limit": "Chỉ gập xuống bám đất",
+      "rig_bone_id": null
+    },
+    {
+      "index": 202,
+      "name_vn": "Xương ngón chân 4 đốt 2",
+      "name_en": "Toe 4 phalanx 2",
+      "region": "foot",
+      "side": "right",
+      "position_H": {
+        "y": 0.01
+      },
+      "capability": "Bám đất, đẩy bước",
+      "limit": "Chỉ gập xuống bám đất",
+      "rig_bone_id": null
+    },
+    {
+      "index": 203,
+      "name_vn": "Xương ngón chân 4 đốt 3",
+      "name_en": "Toe 4 phalanx 3",
+      "region": "foot",
+      "side": "right",
+      "position_H": {
+        "y": 0.01
+      },
+      "capability": "Bám đất, đẩy bước",
+      "limit": "Chỉ gập xuống bám đất",
+      "rig_bone_id": null
+    },
+    {
+      "index": 204,
+      "name_vn": "Xương ngón chân 5 đốt 1",
+      "name_en": "Toe 5 phalanx 1",
+      "region": "foot",
+      "side": "right",
+      "position_H": {
+        "y": 0.01
+      },
+      "capability": "Bám đất, đẩy bước",
+      "limit": "Chỉ gập xuống bám đất",
+      "rig_bone_id": null
+    },
+    {
+      "index": 205,
+      "name_vn": "Xương ngón chân 5 đốt 2",
+      "name_en": "Toe 5 phalanx 2",
+      "region": "foot",
+      "side": "right",
+      "position_H": {
+        "y": 0.01
+      },
+      "capability": "Bám đất, đẩy bước",
+      "limit": "Chỉ gập xuống bám đất",
+      "rig_bone_id": null
+    },
+    {
+      "index": 206,
+      "name_vn": "Xương ngón chân 5 đốt 3",
+      "name_en": "Toe 5 phalanx 3",
+      "region": "foot",
+      "side": "right",
+      "position_H": {
+        "y": 0.01
+      },
+      "capability": "Bám đất, đẩy bước",
+      "limit": "Chỉ gập xuống bám đất",
+      "rig_bone_id": null
+    }
+  ],
+  "bone_count": 206,
+  "red_team_patches_v1_0_1": [
+    "total height 1.000H",
+    "attach_at_parent_ratio shoulder hip",
+    "reference height mass and CFL-checked spring units",
+    "foot pivots heel ball toe",
+    "pelvis angle_max 50 for bow 90",
+    "reverse bend fail 0, forearm safe_min 6, shin safe_min 3, thigh bend_direction 1",
+    "facing_sign",
+    "rigid GP bind, noise exclude foot_contact, 5 GP layers",
+    "shoulder translate for clavicle lift"
+  ],
+  "templates": {
+    "adult_male": {
+      "label": "Nam trưởng thành",
+      "reference_height_m": 1.7,
+      "reference_mass_kg": 70,
+      "bone_count": 206,
+      "head_ratio_H": 0.13,
+      "shoulder_width_H": 0.259,
+      "hip_width_H": 0.191,
+      "pelvis": "hẹp, cao",
+      "com_height_H": 0.56,
+      "notes": "Chuẩn mặc định hiện tại"
+    },
+    "adult_female": {
+      "label": "Nữ trưởng thành",
+      "reference_height_m": 1.6,
+      "reference_mass_kg": 58,
+      "bone_count": 206,
+      "head_ratio_H": 0.13,
+      "shoulder_width_H": 0.23,
+      "hip_width_H": 0.2,
+      "pelvis": "rộng, thấp, góc dưới mu rộng",
+      "com_height_H": 0.55,
+      "notes": "Vai hẹp hơn, chậu rộng hơn nam"
+    },
+    "child": {
+      "label": "Trẻ em khoảng 6 tuổi",
+      "reference_height_m": 1.15,
+      "reference_mass_kg": 20,
+      "bone_count": 206,
+      "bone_count_note": "Xương trẻ em chưa hợp nhất, số mảnh thực tế nhiều hơn 206, đĩa tăng trưởng còn mở",
+      "head_ratio_H": 0.17,
+      "shoulder_width_H": 0.22,
+      "hip_width_H": 0.17,
+      "pelvis": "nhỏ, chưa phát triển",
+      "com_height_H": 0.57,
+      "leg_ratio_note": "Chân ngắn tương đối, thân và đầu lớn tương đối",
+      "notes": "Không dùng tỉ lệ người lớn thu nhỏ"
+    }
+  },
+  "blender_axis_map": {
+    "x": "X",
+    "y": "Z",
+    "z": "-Y"
+  },
+  "red_team_patches_v1_0_2": [
+    "length_H equals rest_position distance",
+    "pose roots recomputed with stance_foot",
+    "omega zeta physics no CFL explosion",
+    "Winter radius of gyration per group",
+    "removed duplicate motion branch",
+    "blender axis map Y-up to Z-up",
+    "turn_head yaw separate from pitch",
+    "three-quarter offset 0.08-0.09H",
+    "206 bones kept in same file per owner request with rig_bone_id link"
+  ]
+}
