@@ -7,7 +7,7 @@
 #buttons button.on{background:#8a2b12}</style>
 <script type="importmap">{"imports":{"three":"./three.module.js","three/addons/loaders/GLTFLoader.js":"./GLTFLoader.js","three/addons/loaders/DRACOLoader.js":"./DRACOLoader.js","three/addons/controls/OrbitControls.js":"./OrbitControls.js"}}</script>
 </head><body><h2>🦴 Khung xương người thật</h2>
-<div class="small">Mô hình giải phẫu Z-Anatomy / BodyParts3D, CC BY-SA 4.0, © The Database Center for Life Science. Hiển thị bằng three.js. Xương được gắn theo nhóm chi và xoay quanh khớp thật; chấm đỏ cam nằm tại khớp và đi theo xương. Kéo để xoay, cuộn hoặc chụm để phóng.</div>
+<div class="small">Z-Anatomy / BodyParts3D · CC BY-SA 4.0</div>
 <div class="small" id="status-top">Đang tải khung xương người thật…</div><div id="app"></div>
 <div id="buttons">
 <button data-mode="idle" class="on">Đứng</button><button data-mode="walk">Đi</button><button data-mode="lie">Nằm</button><button data-mode="sit">Ngồi</button><button data-mode="bend">Cúi</button><button data-mode="arm">Giơ tay</button><button data-mode="head">Quay đầu</button><button data-mode="squat">Xổm</button><button data-mode="kneel">Quỳ</button><button data-mode="reach">Vươn trước</button><button data-mode="twist">Xoay người</button><button data-mode="step">Bước lên</button><button data-mode="lamp">Cúi nhìn đèn</button><button data-mode="lookup">Ngẩng đầu</button><button data-mode="akimbo">Chống nạnh</button></div>
@@ -40,7 +40,7 @@ function targets(t){
   T.shL=0.06+0.95*Math.pow(Math.max(0,Math.sin(ph-2.35)),1.6)+0.12*Math.max(0,Math.sin(ph+0.4));
   T.shR=0.06+0.95*Math.pow(Math.max(0,Math.sin(ph+Math.PI-2.35)),1.6)+0.12*Math.max(0,Math.sin(ph+Math.PI+0.4));
   T.ftL=0.30*Math.sin(ph-0.9)-0.05;T.ftR=-0.30*Math.sin(ph-0.9)-0.05;
-  T.uaLx=-0.30*s;T.uaRx=0.30*s;T.faL=-0.32-0.22*Math.max(0,s);T.faR=-0.32-0.22*Math.max(0,-s);
+  T.uaLx=0.30*s;T.uaRx=-0.30*s;T.faL=0.35+0.20*Math.max(0,-s);T.faR=0.35+0.20*Math.max(0,s);
   T.torso=0.07;T.headX=-0.04;T.pelvisY=0.10*s;T.rootX=0.018*s;T.rootY=0.011*Math.abs(c)-0.007;}
  if(mode==='lie'){T.rootZ=1.52;T.rootY=-0.26;T.uaLz=0.25;T.uaRz=-0.25;T.faL=-0.2;T.faR=-0.2;}
  if(mode==='sit'){T.thL=T.thR=-1.45;T.shL=T.shR=1.45;T.rootY=-0.24;T.torso=0.08;T.faL=T.faR=-0.35;}
@@ -143,7 +143,7 @@ e=>{document.getElementById('status-top').textContent='Không tải được mô
 document.querySelectorAll('#buttons button').forEach(b=>b.onclick=()=>{
  mode=b.dataset.mode;t0=performance.now();
  document.querySelectorAll('#buttons button').forEach(x=>x.classList.toggle('on',x===b));
- document.getElementById('status-top').textContent='Tư thế: '+b.textContent+' — xương xoay quanh khớp thật, chấm khớp đi theo xương.';
+ document.getElementById('status-top').textContent=b.textContent;
 });
 let last=performance.now();
 function animate(){requestAnimationFrame(animate);
