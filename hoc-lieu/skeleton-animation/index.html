@@ -167,10 +167,11 @@ addEventListener('resize',()=>{camera.aspect=app.clientWidth/app.clientHeight;ca
 <button id="dbg-download">🐞 Tải debug JSON</button><button id="dbg-push">⬆️ Push log</button><button id="dbg-deo">🫆 DEO <span id="deo-badge">TẮT</span></button></div>
 <style>#debugtrio button{min-height:48px;font-size:15px;padding:10px 14px;border-radius:999px;border:1px solid #d8c9a3;background:#2a1608;color:#f2ead6}.deo-label{position:fixed;z-index:2147483000;background:#ff0;color:#000;font-size:10px;padding:1px 4px;pointer-events:none}</style>
 <script>
+window.__errors=[];window.__logs=[];addEventListener("error",e=>window.__errors.push({t:new Date().toISOString(),message:e.message,source:e.filename,line:e.lineno}));addEventListener("unhandledrejection",e=>window.__errors.push({t:new Date().toISOString(),message:String(e.reason)}));
 function buildDebug(){return {schema:'skeleton-debug/1',version:'2026-12-15',capturedAt:new Date().toISOString(),url:location.href,userAgent:navigator.userAgent,viewport:{w:innerWidth,h:innerHeight,dpr:devicePixelRatio},
 spatial:{buttons:[...document.querySelectorAll('button')].map(b=>{const r=b.getBoundingClientRect();return{label:b.textContent.trim(),x:r.x,y:r.y,w:r.width,h:r.height};}),
 groups:window.__G?Object.entries(window.__G).map(([name,g])=>{const p=new (g.position.constructor)();g.getWorldPosition(p);return{name,position:p.toArray(),rotation:[g.rotation.x,g.rotation.y,g.rotation.z]};}):[]},
-dom:{nodeCount:document.querySelectorAll('*').length}};}
+dom:{nodeCount:document.querySelectorAll('*').length},status:document.getElementById('status-top')?.textContent,mode:document.querySelector('#buttons button.on')?.textContent,errors:window.__errors||[],logs:window.__logs||[]};}
 document.getElementById('dbg-download').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(buildDebug(),null,2)],{type:'application/json'}));a.download='skeleton-debug-'+Date.now()+'.json';a.click();};
 document.getElementById('dbg-push').onclick=async()=>{const txt=JSON.stringify(buildDebug(),null,2),file=new File([txt],'skeleton-debug-'+Date.now()+'.json',{type:'application/json'});
 try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'Skeleton debug log',text:'Debug log kèm vị trí không gian khớp và nút'});return;}}catch(e){if(e.name==='AbortError')return;}
