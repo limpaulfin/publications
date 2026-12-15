@@ -6,7 +6,7 @@
 </head><body><h2>🦴 Khung xương người thật</h2>
 <div class="small">Mô hình giải phẫu người thật Z-Anatomy / BodyParts3D, CC BY-SA 4.0, © The Database Center for Life Science. Hiển thị bằng thư viện ngoài three.js GLTFLoader. Kéo để xoay, cuộn hoặc chụm để phóng.</div>
 <div id="app"></div><div id="buttons" style="padding:10px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
-<button data-mode="idle">Đứng yên</button><button data-mode="walk">Đi bộ</button><button data-mode="bend">Cúi người</button><button data-mode="arm">Giơ tay</button><button data-mode="head">Quay đầu</button><button data-mode="squat">Ngồi xổm</button></div>
+<button data-mode="idle">Đứng</button><button data-mode="walk">Đi</button><button data-mode="lie">Nằm</button><button data-mode="sit">Ngồi</button><button data-mode="bend">Cúi</button><button data-mode="arm">Giơ tay</button><button data-mode="head">Quay đầu</button><button data-mode="squat">Xổm</button><button data-mode="kneel">Quỳ</button></div>
 <style>#buttons button{font-size:16px;padding:10px 16px;border-radius:999px;border:1px solid #d8c9a3;background:#2a1608;color:#f2ead6}</style><div class="small" id="status">Đang tải khung xương người thật…</div>
 <script type="module">
 import * as THREE from 'three';
@@ -30,29 +30,38 @@ loader.load('https://raw.githubusercontent.com/JMK712/human-anatomy-online/e13af
  const _xs=_centers.map(x=>x.c.x).sort((a,b)=>a-b),_med=_xs[Math.floor(_xs.length/2)];
  _centers.forEach(x=>{if(Math.abs(x.c.x-_med)>1.2)x.o.visible=false;});
  const box=new THREE.Box3();model.traverse(o=>{if(o.isMesh&&o.visible)box.expandByObject(o);});const _b=box,size=box.getSize(new THREE.Vector3()),center=box.getCenter(new THREE.Vector3());
- model.position.sub(center);scene.add(model);
+ model.position.sub(center);scene.add(model);window.__model=model;
  const H=size.y;window.__H=H;const W=size.x,jointMat=new THREE.MeshBasicMaterial({color:0xff2a1a}),jointMat2=new THREE.MeshBasicMaterial({color:0xffa500});
  const joints=[['hàm',0,0.905,0],['cổ',0,0.875,0],['vai trái',-0.16,0.825,0],['vai phải',0.16,0.825,0],['khuỷu trái',-0.205,0.63,0],['khuỷu phải',0.205,0.63,0],['cổ tay trái',-0.235,0.485,0],['cổ tay phải',0.235,0.485,0],['hông trái',-0.085,0.53,0],['hông phải',0.085,0.53,0],['gối trái',-0.075,0.285,0],['gối phải',0.075,0.285,0],['cổ chân trái',-0.07,0.045,0],['cổ chân phải',0.07,0.045,0],['ức đòn trái',-0.045,0.835,0],['ức đòn phải',0.045,0.835,0]];
  window.__joints=[];const boneBox=n=>{let r=null;model.traverse(o=>{if(o.isMesh&&o.name===n)r=new THREE.Box3().setFromObject(o);});return r;};
  const topC=n=>{const b=boneBox(n);return b?new THREE.Vector3((b.min.x+b.max.x)/2-center.x,b.max.y-center.y,(b.min.z+b.max.z)/2-center.z):null;};
  const botC=n=>{const b=boneBox(n);return b?new THREE.Vector3((b.min.x+b.max.x)/2-center.x,b.min.y-center.y,(b.min.z+b.max.z)/2-center.z):null;};
  const derived={'hàm':topC('Mandible.001'),'cổ':topC('Vertebra C3.001'),'vai trái':topC('Humerus.l.001'),'vai phải':topC('Humerus.r.001'),'khuỷu trái':botC('Humerus.l.001'),'khuỷu phải':botC('Humerus.r.001'),'cổ tay trái':botC('Radius.l.001'),'cổ tay phải':botC('Radius.r.001'),'hông trái':topC('Femur.l.001'),'hông phải':topC('Femur.r.001'),'gối trái':botC('Femur.l.001'),'gối phải':botC('Femur.r.001'),'cổ chân trái':botC('Tibia.l.001'),'cổ chân phải':botC('Tibia.r.001'),'ức đòn trái':topC('Clavicle.l.001'),'ức đòn phải':topC('Clavicle.r.001')};
- joints.forEach((j,i)=>{const r=(j[0].includes('vai')||j[0].includes('hông')||j[0].includes('gối'))?0.016:0.012;const m=new THREE.Mesh(new THREE.SphereGeometry(H*r,20,20),i%2?jointMat2:jointMat);if(derived[j[0]])m.position.copy(derived[j[0]]);else m.position.set(j[1]*H,(j[2]-0.5)*H,j[3]*H+H*0.018);m.name='khớp '+j[0];m.userData.base=m.position.clone();m.userData.label=j[0];window.__joints.push(m);scene.add(m);});
+ joints.forEach((j,i)=>{const r=(j[0].includes('vai')||j[0].includes('hông')||j[0].includes('gối'))?0.016:0.012;const m=new THREE.Mesh(new THREE.SphereGeometry(H*r,20,20),i%2?jointMat2:jointMat);if(derived[j[0]])m.position.copy(derived[j[0]]);else m.position.set(j[1]*H,(j[2]-0.5)*H,j[3]*H+H*0.018);m.name='khớp '+j[0];m.userData.base=m.position.clone();m.userData.vel=new THREE.Vector3();m.userData.label=j[0];window.__joints.push(m);scene.add(m);});
  ['C3','C4','C5','C6','C7','T1','T2','T3','T4','T5','T6','T7','T8','T9','T10','T11','T12','L1','L2','L3','L4','L5'].forEach(v=>{const c=topC('Vertebra '+v+'.001');if(c){const m=new THREE.Mesh(new THREE.SphereGeometry(H*0.008,14,14),jointMat2);m.position.copy(c);scene.add(m);}});
  const maxDim=Math.max(size.x,size.y,size.z);
  camera.position.set(0,0,maxDim*2.05);controls.target.set(0,0,0);controls.update();
  document.getElementById('status').textContent='Đã tải khung xương người thật: '+meshes+' mesh xương giải phẫu, khớp tô đỏ cam ngay tại vị trí khớp, gồm hộp sọ Cranium, xương trán, đỉnh, chẩm, thái dương, hàm trên và hàm dưới. Nguồn Z-Anatomy / BodyParts3D CC BY-SA 4.0.';
 },xhr=>{if(xhr.total)document.getElementById('status').textContent='Đang tải '+Math.round(xhr.loaded/xhr.total*100)+'%';},
 e=>{document.getElementById('status').textContent='Không tải được mô hình: '+e.message;});
-let mode='idle',t0=performance.now();
+let mode='idle',t0=performance.now();window.__modelRot={x:0,vx:0};
 document.querySelectorAll('#buttons button').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;t0=performance.now();document.getElementById('status').textContent='Đang test khớp: '+b.textContent;});
 function animate(){requestAnimationFrame(animate);const t=(performance.now()-t0)/1000;
- if(window.__joints){const H=window.__H||1;window.__joints.forEach(m=>{m.position.copy(m.userData.base);const L=m.userData.label;
-  if(mode==='walk'){const ph=t*4.2;if(L.includes('gối')||L.includes('cổ chân')||L.includes('hông'))m.position.z+=Math.sin(ph+(L.includes('trái')?0:Math.PI))*H*0.045;if(L.includes('khuỷu')||L.includes('cổ tay'))m.position.z+=Math.sin(ph+(L.includes('trái')?Math.PI:0))*H*0.035;m.position.y+=Math.abs(Math.sin(ph))*H*0.008;}
-  if(mode==='bend'){const a=(Math.sin(t*1.6)*0.5+0.5);if(L==='hàm'||L==='cổ'||L.includes('vai')||L.includes('ức')){m.position.z+=a*H*0.16;m.position.y-=a*H*0.13;}if(L.includes('khuỷu')||L.includes('cổ tay')){m.position.z+=a*H*0.13;m.position.y-=a*H*0.18;}}
-  if(mode==='arm'){const a=(Math.sin(t*2)*0.5+0.5);if(L.includes('phải')&&(L.includes('khuỷu')||L.includes('cổ tay'))){m.position.y+=a*H*0.28;m.position.x-=a*H*0.08;}}
-  if(mode==='head'){if(L==='hàm')m.position.x+=Math.sin(t*2.2)*H*0.035;}
-  if(mode==='squat'){const a=(Math.sin(t*1.8)*0.5+0.5);if(!L.includes('cổ chân'))m.position.y-=a*H*0.16;if(L.includes('gối'))m.position.z+=a*H*0.09;if(L.includes('hông'))m.position.z-=a*H*0.05;}
+ if(window.__joints){const H=window.__H||1;const dt=Math.min(0.033,1/60);
+  const targetRot=(mode==='lie')?-Math.PI/2:(mode==='sit'?-0.18:0);
+  const mr=window.__modelRot;mr.vx+=((targetRot-mr.x)*28-mr.vx*7)*dt;mr.x+=mr.vx*dt;
+  if(window.__model){window.__model.rotation.x=mr.x;window.__model.position.y=(mode==='lie'?-H*0.18:mode==='sit'?-H*0.10:0);}
+  window.__joints.forEach(m=>{const target=m.userData.base.clone();const L=m.userData.label;
+  if(mode==='walk'){const ph=t*4.2;if(L.includes('gối')||L.includes('cổ chân')||L.includes('hông'))target.z+=Math.sin(ph+(L.includes('trái')?0:Math.PI))*H*0.045;if(L.includes('khuỷu')||L.includes('cổ tay'))target.z+=Math.sin(ph+(L.includes('trái')?Math.PI:0))*H*0.035;target.y+=Math.abs(Math.sin(ph))*H*0.008;}
+  if(mode==='bend'){const a=(Math.sin(t*1.6)*0.5+0.5);if(L==='hàm'||L==='cổ'||L.includes('vai')||L.includes('ức')){target.z+=a*H*0.16;target.y-=a*H*0.13;}if(L.includes('khuỷu')||L.includes('cổ tay')){target.z+=a*H*0.13;target.y-=a*H*0.18;}}
+  if(mode==='arm'){const a=(Math.sin(t*2)*0.5+0.5);if(L.includes('phải')&&(L.includes('khuỷu')||L.includes('cổ tay'))){target.y+=a*H*0.28;target.x-=a*H*0.08;}}
+  if(mode==='head'){if(L==='hàm')target.x+=Math.sin(t*2.2)*H*0.035;}
+  if(mode==='squat'){const a=(Math.sin(t*1.8)*0.5+0.5);if(!L.includes('cổ chân'))target.y-=a*H*0.16;if(L.includes('gối'))target.z+=a*H*0.09;if(L.includes('hông'))target.z-=a*H*0.05;}
+  if(mode==='sit'){const a=1;if(L.includes('gối'))target.z+=H*0.20;if(L.includes('cổ chân'))target.z+=H*0.02;if(!L.includes('cổ chân'))target.y-=H*0.24;if(L.includes('hông'))target.z-=H*0.04;}
+  if(mode==='kneel'){if(!L.includes('gối')&&!L.includes('cổ chân'))target.y-=H*0.30;if(L.includes('gối'))target.y-=H*0.24;if(L.includes('cổ chân'))target.z-=H*0.16;}
+  if(mode==='lie'){target.y-=H*0.05;}
+  const k=42,c=9.5;m.userData.vel.x+=((target.x-m.position.x)*k-m.userData.vel.x*c)*dt;m.userData.vel.y+=((target.y-m.position.y)*k-m.userData.vel.y*c)*dt;m.userData.vel.z+=((target.z-m.position.z)*k-m.userData.vel.z*c)*dt;
+  m.position.addScaledVector(m.userData.vel,dt);
  });}
  controls.update();renderer.render(scene,camera);}
 animate();
