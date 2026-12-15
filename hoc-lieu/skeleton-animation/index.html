@@ -40,8 +40,8 @@ function targets(t){
   T.shL=0.05+0.75*Math.pow(Math.max(0,Math.sin(ph-2.35)),1.6)+0.10*Math.max(0,Math.sin(ph+0.4));
   T.shR=0.05+0.75*Math.pow(Math.max(0,Math.sin(ph+Math.PI-2.35)),1.6)+0.10*Math.max(0,Math.sin(ph+Math.PI+0.4));
   T.ftL=0.22*Math.sin(ph-0.9)-0.04;T.ftR=-0.22*Math.sin(ph-0.9)-0.04;
-  T.uaLx=0.20*Math.sin(ph-0.35);T.uaRx=-0.20*Math.sin(ph-0.35);T.faL=-0.20-0.18*Math.max(0,Math.sin(ph-0.9));T.faR=-0.20-0.18*Math.max(0,-Math.sin(ph-0.9));
-  T.torso=0.05;T.torsoY=-0.08*s;T.headX=-0.03;T.pelvisY=0.08*s;T.rootZ=0.03*s;T.rootX=0.015*s;T.rootY=0.009*Math.abs(c)-0.006;}
+  T.uaLx=0.36*Math.sin(ph-0.35);T.uaRx=-0.36*Math.sin(ph-0.35);T.faL=-0.30-0.22*Math.max(0,Math.sin(ph-0.9));T.faR=-0.30-0.22*Math.max(0,-Math.sin(ph-0.9));
+  T.torso=0.05;T.torsoY=-0.11*s;T.headX=-0.03;T.pelvisY=0.08*s;T.rootZ=0.03*s;T.rootX=0.015*s;T.rootY=0.009*Math.abs(c)-0.006;}
  if(mode==='lie'){T.rootZ=1.52;T.rootY=-0.26;T.uaLz=0.25;T.uaRz=-0.25;T.faL=-0.2;T.faR=-0.2;}
  if(mode==='sit'){T.thL=T.thR=-1.45;T.shL=T.shR=1.45;T.rootY=-0.24;T.torso=0.08;T.faL=T.faR=-0.35;}
  if(mode==='bend'){T.torso=0.85;T.headX=-0.35;T.uaLx=T.uaRx=-0.75;T.faL=T.faR=-0.1;}
