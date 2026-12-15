@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Skeleton Animation — khung xương người thật</title>
 <style>body{margin:0;background:#111;color:#f2ead6;font-family:system-ui,sans-serif;text-align:center}
-#app{width:100vw;height:78vh}.small{font-size:13px;padding:8px;line-height:1.5}
+#app{width:100vw;height:58vh}body{padding-bottom:76px}.small{font-size:13px;padding:8px;line-height:1.5}
 #buttons{padding:10px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
 #buttons button{font-size:16px;padding:10px 16px;border-radius:999px;border:1px solid #d8c9a3;background:#2a1608;color:#f2ead6}
 #buttons button.on{background:#8a2b12}</style>
@@ -56,6 +56,7 @@ function targets(t){
  if(mode==='akimbo'){T.uaLz=1.05;T.uaRz=-1.05;T.faL=T.faR=0;T.faLz=-2.0;T.faRz=2.0;T.headY=0.15*Math.sin(t*1.2);}
  return T;
 }
+setTimeout(()=>{if(!ready)document.getElementById('status').textContent='Mô hình đang tải chậm, kiểm mạng rồi tải lại trang.';},15000);
 loader.load('https://raw.githubusercontent.com/JMK712/human-anatomy-online/e13af7f4dfbe3336b7b588b8458805cd2971ef4e/public/models/skeleton.glb',gltf=>{
  const model=gltf.scene;const meshes=[];
  model.traverse(o=>{if(o.isMesh){if(/skeletalsystem|label|text/i.test((o.name||'').replace(/[^a-z0-9]/gi,''))){o.visible=false;}else{meshes.push(o);o.material=new THREE.MeshStandardMaterial({color:0xe8dcc0,roughness:0.65,metalness:0.02});}}});
